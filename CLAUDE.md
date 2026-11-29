@@ -1,15 +1,16 @@
 # Baltic Nuoma — architecture & conventions
 
-Car rental website for **Baltic Nuoma** (Birutės g. 21, Klaipėda, Lithuania).
+Car rental website for **Baltic Nuoma** (office: Birutės g. 14, LT-91204 Klaipėda, Lithuania).
 **Positioning (owner's decision, overrides the original brief): rentals of cars of every class
 for personal use** — economy today (5 × Toyota Prius). Premium & luxury are not planned in the near
 future (owner, 2026-11), so the public copy talks about economy cars ("Jūsų ekonomija", unlimited
 mileage); every data model, filter and UI must still support all classes.
 
 **Contacts (owner, 2026-11):** no WhatsApp as a company contact anywhere on the site (phone, email,
-optional Telegram only). The office is temporarily closed: `settings.contacts.office_open` (missing =
-closed, admin → Nustatymai → Kontaktai) switches the address / directions to "Biuras laikinai
-uždarytas" and the terms to "handover at an agreed place"; the map stays.
+optional Telegram only). The office at **Birutės g. 14** is open (owner, 2026-11-29). The switch
+`settings.contacts.office_open` (missing = closed, admin → Nustatymai → Kontaktai) shows the address,
+directions and a map pin; when off, the site says "Biuras laikinai uždarytas", the terms say "handover at
+an agreed place" and the map shows the city without a pin.
 
 **No ride-hailing / taxi content anywhere for now** — no Bolt, "pavežėjimas", passenger-transport
 permits, earnings, platform questions in forms. The taxi offering will be revisited as a separate
@@ -100,7 +101,7 @@ components/
   legal/                LegalPage (createLegalPage: hero, TOC, numbered sections, draft HTML comment)
   ui/                   Button/ButtonLink/ButtonAnchor, BrandIcons, Reveal/RevealText, Spotlight,
                         SectionHeading
-  sections/             home sections: Hero, Advantages, HowItWorks, FleetPreview, Requirements, Faq,
+  sections/             home sections: Hero, Advantages + HowItWorks (side by side, row subgrid), FleetPreview, Requirements, Faq,
                         ContactSection (no pricing block on the home page — owner's request)
   cars/                 CarCard, CarPlaceholder (SVG silhouettes), CarGallery, CarSpecs, CarFeatures,
                         TariffList, RulesList, Catalog (client filters)
@@ -121,7 +122,7 @@ lib/
                         (next/og cards; fonts/ = merged Unbounded + Manrope WOFF, OFL)
   legal/context.ts      getLegalContext() (requisites → placeholders when empty), LEGAL_UPDATED
   consent.ts            consent cookie format (bn_consent, CONSENT_VERSION), GA id
-  fonts.ts              Unbounded (display) + Manrope (text), latin-ext subsets
+  fonts.ts              Manrope (headings + text) + Unbounded (logo wordmark only), latin-ext subsets
   motion/lenis.ts       root Lenis handle: getLenis(), lockScroll()
   utils/cn.ts           clsx + tailwind-merge
   supabase/             env.ts, public.ts (anon, cookie-less → static pages), server.ts (session,
@@ -335,25 +336,31 @@ utilities and as CSS variables (read them from JS/WebGL with `getComputedStyle`)
 
 | Token                                              | Value                                         | Utility examples                         |
 | -------------------------------------------------- | --------------------------------------------- | ---------------------------------------- |
-| `--color-bg`                                       | `#0A0B0D` graphite                            | `bg-bg`                                  |
-| `--color-surface` / `--color-surface-2`            | `#121418` / `#1A1D23`                         | `bg-surface`                             |
-| `--color-fg` / `--color-muted`                     | `#F2F3F5` / `#8A8F98`                         | `text-fg`, `text-muted`                  |
-| `--color-line` / `--color-line-strong`             | white 8% / 16%                                | `border-line` (1px dividers)             |
-| `--color-amber` (+`-soft`, `-strong`)              | `#FFB547` Baltic amber                        | CTA, glow, hover, focus ring             |
-| `--color-silver`                                   | `#C9D1DC`                                     | end of amber→silver gradients            |
+| `--color-bg`                                       | `#F3F6F4` grey-green page                     | `bg-bg`                                  |
+| `--color-surface` / `--color-surface-2`            | `#FFFFFF` / `#E7EDE9`                         | `bg-surface`                             |
+| `--color-fg` / `--color-muted`                     | `#111A15` / `#526159`                         | `text-fg`, `text-muted`                  |
+| `--color-line` / `--color-line-strong`             | ink 10% / 18%                                 | `border-line` (1px dividers)             |
+| `--color-amber` (+`-soft`, `-strong`)              | `#0B7A4B` emerald (the accent; old name kept) | CTA, links, highlights, focus ring       |
+| `--color-on-amber`                                 | `#FFFFFF`                                     | text on accent buttons                   |
+| `--color-silver`                                   | `#1F5F7A` petrol                              | end of accent gradients                  |
 | `--color-free` / `-busy` / `-pending` / `-blocked` | `#22C55E` / `#EF4444` / `#F59E0B` / `#6B7280` | calendar statuses (`pending` admin-only) |
 
-- Fonts: `font-display` = **Unbounded** (headings), `font-sans` = **Manrope** (body).
-  Both load `latin-ext` — required for ą č ę ė į š ų ū ž.
+- Fonts: `font-display` = `font-sans` = **Manrope** (display headings `font-extrabold`); `font-logo` =
+  **Unbounded**, only for the wordmark in `Logo`. Both load `latin-ext` — required for ą č ę ė į š ų ū ž.
 - Type scale: `text-display-xl | -lg | -md` (fluid clamp) for headings.
 - Custom utilities: `container-site`, `glass` (pair with `border border-line`),
   `text-gradient`, `hairline-accent`, `eyebrow`, `bg-aurora`.
-- **No Bolt green and no Bolt logos anywhere.** Brand accents are amber → silver only.
+- **Light theme with an emerald accent** (owner chose it 2026-11-29 from the "Для водителей Bolt" variants).
+  The `amber` tokens keep their names but hold the emerald accent. Not Bolt's own brand green and no Bolt
+  logos (trademark) unless the owner becomes an official Bolt partner and provides their brand rules.
+- Contrast: accent text ≥ 4.5:1 on bg / surface / surface-2 — never put `text-amber/80` or `text-muted/70`
+  on text (axe fails); opacity is fine on icons and decoration.
 - Glassmorphism only on the navbar, floating contacts and small overlays (badges on photos).
 - Buttons are static (owner's request): no magnetic pull, sweep, glow or moving icons —
   only a short color transition on hover.
-- Dark theme only for now; to add a light theme, override the same tokens under a
-  `[data-theme="light"]` selector.
+- Dark bands are the same tokens redefined: `theme-dark-band` (footer: dark green, mint accent) and
+  `theme-admin` on the admin `<html>` (the admin keeps the original graphite + amber look). OG cards
+  (`lib/seo/og-image.tsx`) and emails (`lib/email/templates.tsx`) carry their own literal copies of the palette.
 
 ## Motion & performance rules
 

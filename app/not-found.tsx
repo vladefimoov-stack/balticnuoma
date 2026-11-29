@@ -14,7 +14,7 @@ export default function GlobalNotFound() {
             <p className="text-gradient font-display text-[clamp(5rem,18vw,14rem)] leading-none font-semibold tracking-[-0.05em]">
               404
             </p>
-            <h1 className="mt-4 text-display-md font-semibold">Kelias čia baigiasi</h1>
+            <h1 className="mt-4 text-display-md font-extrabold">Kelias čia baigiasi</h1>
             <p className="mt-4 max-w-lg text-muted">Puslapis nerastas. · Page not found.</p>
             <Link
               href="/"

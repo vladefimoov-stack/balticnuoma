@@ -70,7 +70,7 @@ function useVilniusToday() {
 }
 
 const inputClass =
-  "h-12 w-full rounded-xl border border-line-strong bg-bg/60 px-4 text-[0.95rem] text-fg [color-scheme:dark] transition-colors placeholder:text-muted/60 hover:border-white/25 focus:border-amber focus:outline-none aria-[invalid=true]:border-busy/80";
+  "h-12 w-full rounded-xl border border-line-strong bg-bg/60 px-4 text-[0.95rem] text-fg transition-colors placeholder:text-muted/60 hover:border-fg/25 focus:border-amber focus:outline-none aria-[invalid=true]:border-busy/80";
 
 export function BookingWidget({ locale, car, contacts }: Props) {
   const t = useTranslations("booking");
@@ -335,7 +335,7 @@ export function BookingWidget({ locale, car, contacts }: Props) {
                 onSelect={selectDay}
               />
             ) : (
-              <div className="h-[22rem] animate-pulse rounded-xl bg-white/[0.03]" aria-hidden />
+              <div className="h-[22rem] animate-pulse rounded-xl bg-fg/[0.04]" aria-hidden />
             )}
 
             <Legend hourly={modes.hourly} />
@@ -549,7 +549,7 @@ export function BookingWidget({ locale, car, contacts }: Props) {
             <Field
               label={
                 <>
-                  {t("form.comment")} <span className="text-muted/70">({t("form.optional")})</span>
+                  {t("form.comment")} <span className="text-muted">({t("form.optional")})</span>
                 </>
               }
               error={errorText("comment")}

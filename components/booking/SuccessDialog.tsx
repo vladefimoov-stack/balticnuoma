@@ -44,7 +44,7 @@ export function SuccessDialog({ result, onClose }: { result: BookingSuccess | nu
         // The dialog element itself is only hit on the backdrop (content fills the box).
         if (event.target === event.currentTarget) ref.current?.close();
       }}
-      className="m-auto w-[min(26rem,calc(100vw-2rem))] overflow-visible rounded-card border border-line-strong bg-surface p-0 text-fg shadow-card transition-[opacity,scale] duration-200 ease-out backdrop:bg-black/70 backdrop:backdrop-blur-sm starting:open:scale-95 starting:open:opacity-0"
+      className="m-auto w-[min(26rem,calc(100vw-2rem))] overflow-visible rounded-card border border-line-strong bg-surface p-0 text-fg shadow-card transition-[opacity,scale] duration-200 ease-out backdrop:bg-black/50 backdrop:backdrop-blur-sm starting:open:scale-95 starting:open:opacity-0"
     >
       {result && (
         <div className="flex flex-col items-center gap-4 px-6 py-8 text-center sm:px-8">

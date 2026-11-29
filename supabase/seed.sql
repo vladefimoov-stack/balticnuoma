@@ -27,7 +27,8 @@ insert into public.settings (key, value, is_public, description) values
      "whatsapp_url": "https://wa.me/37065437549",
      "telegram_username": "",
      "email": "",
-     "address": "Birutės g. 21, Klaipėda, Lietuva"
+     "address": "Birutės g. 14, Klaipėda",
+     "office_open": true
    }', true, 'Kontaktai, rodomi svetainėje.'),
   ('opening_hours', '[
      {"days": [1, 2, 3, 4, 5], "opens": "09:00", "closes": "18:00"}

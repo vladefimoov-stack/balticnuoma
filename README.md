@@ -132,5 +132,5 @@ Accessibility / Best Practices 100. Бюджеты — в `CLAUDE.md`.
 ## Бренд
 
 Логотипы — в `public/brand/`: `logo.svg` (горизонтальный), `logo-stacked.svg`, `logo-mark.svg`
-(знак), `logo-mono-light.svg` / `logo-mono-dark.svg` (одноцветные). Текст переведён в кривые,
-шрифт — Unbounded (SIL OFL).
+(знак), `logo-mono-light.svg` / `logo-mono-dark.svg` (одноцветные). Цветные версии — изумрудный знак
+и тёмный текст для светлого фона (с 2026-11-29). Текст переведён в кривые, шрифт — Unbounded (SIL OFL).

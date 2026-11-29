@@ -20,7 +20,7 @@ export function PageHero({ eyebrow, title, description, children, className }: P
     >
       <div className="container-site">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1 className="mt-4 max-w-4xl text-display-lg font-semibold">{title}</h1>
+        <h1 className="mt-4 max-w-4xl text-display-lg font-extrabold">{title}</h1>
         {description && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{description}</p>}
         {children && <div className="mt-10">{children}</div>}
       </div>

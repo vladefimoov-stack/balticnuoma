@@ -19,9 +19,9 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         <p className="text-gradient font-display text-[clamp(5rem,18vw,14rem)] leading-none font-semibold tracking-[-0.05em]">
           500
         </p>
-        <h1 className="mt-4 text-display-md font-semibold">{t("title")}</h1>
+        <h1 className="mt-4 text-display-md font-extrabold">{t("title")}</h1>
         <p className="mt-4 max-w-lg text-muted">{t("text")}</p>
-        {error.digest && <p className="mt-2 font-mono text-xs text-muted/70">ID: {error.digest}</p>}
+        {error.digest && <p className="mt-2 font-mono text-xs text-muted">ID: {error.digest}</p>}
         <div className="mt-10 flex flex-wrap gap-4">
           <Button onClick={reset}>
             <RotateCcw className="size-4" aria-hidden />

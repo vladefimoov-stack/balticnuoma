@@ -32,7 +32,7 @@ export function businessSchema(settings: PublicSettings, locale: Locale, fromPer
     ...(contacts.email && { email: contacts.email }),
     address: {
       "@type": "PostalAddress",
-      // Street from the admin-edited address ("Birutės g. 21, Klaipėda" → "Birutės g. 21").
+      // Street from the admin-edited address ("Birutės g. 14, Klaipėda" → "Birutės g. 14").
       streetAddress: contacts.address.split(",")[0]?.trim() || site.address.street,
       addressLocality: site.address.city,
       ...(site.address.postalCode ? { postalCode: site.address.postalCode } : {}),

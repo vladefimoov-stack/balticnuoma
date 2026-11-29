@@ -27,7 +27,7 @@ export function SectionHeading({
   return (
     <div className={cn("flex flex-col gap-5", align === "center" && "items-center text-center", className)}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <RevealText as={as} text={title} highlight={highlight} className="max-w-3xl text-display-lg font-semibold" />
+      <RevealText as={as} text={title} highlight={highlight} className="max-w-3xl text-display-lg font-extrabold" />
       {description && (
         <Reveal
           delay={2}

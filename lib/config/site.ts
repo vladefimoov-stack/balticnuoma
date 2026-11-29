@@ -13,13 +13,13 @@ export const site = {
   /** Telegram username without `@`. Empty → the Telegram button is hidden. */
   telegramUsername: (process.env.NEXT_PUBLIC_TELEGRAM_USERNAME ?? "").replace(/^@/, ""),
   address: {
-    street: "Birutės g. 21",
+    street: "Birutės g. 14",
     city: "Klaipėda",
-    postalCode: "", // TODO: owner to confirm postal code
+    postalCode: "LT-91204",
     country: "LT",
     countryName: "Lietuva",
-    /** Approximate — used only for JSON-LD / map pin, refine if needed. */
-    geo: { lat: 55.7126, lng: 21.1347 },
+    /** Office building (OpenStreetMap) — used for JSON-LD. */
+    geo: { lat: 55.69818, lng: 21.14153 },
   },
   /** Fallback opening hours (I–V 9:00–18:00). Editable later in admin settings. */
   openingHours: [{ days: ["Mo", "Tu", "We", "Th", "Fr"], opens: "09:00", closes: "18:00" }],

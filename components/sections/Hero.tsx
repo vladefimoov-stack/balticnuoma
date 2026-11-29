@@ -15,7 +15,7 @@ export async function Hero() {
       <HeroBackdrop />
       <div className="container-site pt-(--nav-height)">
         <p className="eyebrow">{t("eyebrow")}</p>
-        <h1 className="mt-5 max-w-5xl text-display-xl font-semibold">
+        <h1 className="mt-5 max-w-5xl text-display-xl font-extrabold">
           {first}
           {rest.length > 0 && (
             <>
@@ -39,25 +39,25 @@ export async function Hero() {
   );
 }
 
-/** Lightweight CSS/SVG backdrop: amber light-trails on a perspective floor. */
+/** Lightweight CSS/SVG backdrop: accent light-trails on a perspective floor. */
 function HeroBackdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
       <svg
-        className="absolute inset-x-0 bottom-0 h-[55%] w-full opacity-70"
+        className="absolute inset-x-0 bottom-0 h-[55%] w-full opacity-40"
         viewBox="0 0 1440 500"
         preserveAspectRatio="none"
         fill="none"
       >
         <defs>
           <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#FFB547" stopOpacity="0" />
-            <stop offset=".5" stopColor="#FFB547" stopOpacity=".9" />
-            <stop offset="1" stopColor="#C9D1DC" stopOpacity="0" />
+            <stop offset="0" style={{ stopColor: "var(--color-amber)" }} stopOpacity="0" />
+            <stop offset=".5" style={{ stopColor: "var(--color-amber)" }} stopOpacity=".9" />
+            <stop offset="1" style={{ stopColor: "var(--color-silver)" }} stopOpacity="0" />
           </linearGradient>
           <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#0A0B0D" stopOpacity="1" />
-            <stop offset=".35" stopColor="#0A0B0D" stopOpacity="0" />
+            <stop offset="0" style={{ stopColor: "var(--color-bg)" }} stopOpacity="1" />
+            <stop offset=".35" style={{ stopColor: "var(--color-bg)" }} stopOpacity="0" />
           </linearGradient>
         </defs>
         {[0, 1, 2, 3, 4, 5].map((i) => (

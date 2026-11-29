@@ -222,7 +222,7 @@ export function BookingCalendar(props: Props) {
                         "relative grid h-10 w-full place-items-center overflow-hidden rounded-lg text-sm tabular-nums transition-colors sm:h-11",
                         "focus-visible:z-10",
                         !inBounds && "cursor-default text-muted/35",
-                        inBounds && !status && "animate-pulse bg-white/[0.03] text-muted",
+                        inBounds && !status && "animate-pulse bg-fg/[0.04] text-muted",
                         // Status colours only on days that are not part of the selection.
                         !highlighted && status === "free" && "bg-free/12 text-fg",
                         !highlighted && status === "free" && selectable && "hover:bg-free/25",

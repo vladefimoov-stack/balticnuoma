@@ -41,7 +41,7 @@ Search Console показывает, по каким запросам наход
 
 Карточка компании в Картах и в поиске «automobilių nuoma Klaipėda» даёт больше звонков, чем сам сайт.
 https://business.google.com → добавьте компанию: категория **Car rental agency** (Automobilių nuomos
-agentūra), адрес Birutės g. 21, Klaipėda, телефон, часы работы, сайт `https://www.balticnuoma.lt`,
+agentūra), адрес Birutės g. 14, LT-91204 Klaipėda, телефон, часы работы, сайт `https://www.balticnuoma.lt`,
 фото автомобилей и офиса. Google подтвердит адрес (письмо / видео / звонок).
 
 ## 3. Аналитика (по желанию)

@@ -148,7 +148,7 @@ export function SettingsForms({ initial }: { initial: SettingsValues }) {
           {contactField("telegram_username", "Telegram vardas (be @)", { placeholder: "balticnuoma" })}
           {contactField("email", "El. paštas klientams", { type: "email", placeholder: "info@balticnuoma.lt" })}
           <div className="sm:col-span-2">
-            {contactField("address", "Adresas", { placeholder: "Birutės g. 21, Klaipėda" })}
+            {contactField("address", "Adresas", { placeholder: "Birutės g. 14, Klaipėda" })}
           </div>
           <label className="flex items-start gap-3 sm:col-span-2">
             <input

@@ -42,7 +42,7 @@ export function Logo({ className, markClassName }: LogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark className={cn("size-8", markClassName)} />
-      <span className="translate-y-[0.12em] font-display text-[0.95rem] leading-none tracking-[0.06em] whitespace-nowrap">
+      <span className="translate-y-[0.12em] font-logo text-[0.95rem] leading-none tracking-[0.06em] whitespace-nowrap">
         <span className="font-semibold text-fg">BALTIC</span> <span className="font-medium text-muted">NUOMA</span>
       </span>
     </span>

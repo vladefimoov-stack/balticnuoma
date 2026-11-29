@@ -7,23 +7,24 @@
    (bg-surface, text-muted, border-line, text-amber …).
    ────────────────────────────────────────────────────────────────────────── */
 @theme {
-  /* Surfaces */
-  --color-bg: #0a0b0d;
-  --color-surface: #121418;
-  --color-surface-2: #1a1d23;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.16);
+  /* Surfaces — light theme (2026-11-29): soft grey-green page, white cards */
+  --color-bg: #f3f6f4;
+  --color-surface: #ffffff;
+  --color-surface-2: #e7ede9;
+  --color-line: rgb(16 34 25 / 0.1);
+  --color-line-strong: rgb(16 34 25 / 0.18);
 
   /* Text */
-  --color-fg: #f2f3f5;
-  --color-muted: #8a8f98;
+  --color-fg: #111a15;
+  --color-muted: #526159;
 
-  /* Accent — Baltic amber → cold silver */
-  --color-amber: #ffb547;
-  --color-amber-strong: #ffa41f;
-  --color-amber-soft: #ffd08a;
-  --color-silver: #c9d1dc;
-  --color-on-amber: #14100a;
+  /* Accent — deep emerald → petrol blue. The tokens keep their historical "amber" names
+     (text-amber, bg-amber, …): they ARE the brand accent, whatever its colour. */
+  --color-amber: #0b7a4b;
+  --color-amber-strong: #096a41;
+  --color-amber-soft: #0f6b45;
+  --color-silver: #1f5f7a;
+  --color-on-amber: #ffffff;
 
   /* Availability statuses */
   --color-free: #22c55e;
@@ -34,10 +35,10 @@
   /* Typography */
   --text-display-xl: clamp(2.5rem, 1.6rem + 4.2vw, 5.75rem);
   --text-display-xl--line-height: 1.02;
-  --text-display-xl--letter-spacing: -0.035em;
+  --text-display-xl--letter-spacing: -0.03em;
   --text-display-lg: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
   --text-display-lg--line-height: 1.06;
-  --text-display-lg--letter-spacing: -0.03em;
+  --text-display-lg--letter-spacing: -0.025em;
   --text-display-md: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
   --text-display-md--line-height: 1.15;
   --text-display-md--letter-spacing: -0.02em;
@@ -51,25 +52,70 @@
   --container-site: 88rem;
 
   /* Radii */
-  --radius-card: 1.25rem;
+  --radius-card: 1rem;
   --radius-pill: 999px;
 
-  /* Glow */
-  --shadow-glow: 0 0 0 1px rgb(255 181 71 / 0.35), 0 8px 32px -8px rgb(255 181 71 / 0.45);
-  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -24px rgb(0 0 0 / 0.6);
+  /* Shadows */
+  --shadow-glow: 0 8px 22px -10px rgb(11 122 75 / 0.5);
+  --shadow-card: 0 1px 2px rgb(16 34 25 / 0.05), 0 14px 30px -18px rgb(16 34 25 / 0.22);
 }
 
-/* Font families come from next/font CSS variables set on <html>. */
+/* Font families come from next/font CSS variables set on <html>.
+   Headings use bold Manrope; Unbounded is kept only for the logo wordmark (font-logo). */
 @theme inline {
-  --font-display: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-logo: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Dark band inside the light site (footer): the same tokens, redefined. Light accents keep
+   AA contrast on the dark green ground. */
+@utility theme-dark-band {
+  --color-bg: #0f1712;
+  --color-surface: #16201a;
+  --color-surface-2: #1d2a22;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-line-strong: rgb(255 255 255 / 0.17);
+  --color-fg: #eef3f0;
+  --color-muted: #a2b0a8;
+  --color-amber: #9ee0c0;
+  --color-amber-strong: #84d4ad;
+  --color-amber-soft: #c9f0dc;
+  --color-silver: #b5d8e6;
+  --color-on-amber: #062012;
+  --glass-bg: rgb(15 23 18 / 0.78);
+  color-scheme: dark;
+  color: var(--color-fg);
+  background-color: var(--color-bg);
+}
+
+/* Admin panel: keeps the original dark graphite + amber look. */
+@utility theme-admin {
+  --color-bg: #0a0b0d;
+  --color-surface: #121418;
+  --color-surface-2: #1a1d23;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+  --color-fg: #f2f3f5;
+  --color-muted: #8a8f98;
+  --color-amber: #ffb547;
+  --color-amber-strong: #ffa41f;
+  --color-amber-soft: #ffd08a;
+  --color-silver: #c9d1dc;
+  --color-on-amber: #14100a;
+  --radius-card: 1.25rem;
+  --shadow-glow: 0 0 0 1px rgb(255 181 71 / 0.35), 0 8px 32px -8px rgb(255 181 71 / 0.45);
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -24px rgb(0 0 0 / 0.6);
+  --glass-bg: rgb(18 20 24 / 0.62);
+  color-scheme: dark;
 }
 
 /* ── Base ─────────────────────────────────────────────────────────────── */
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
     --nav-height: 4.5rem;
+    --glass-bg: rgb(255 255 255 / 0.88);
   }
 
   html {
@@ -89,6 +135,7 @@
   h3,
   h4 {
     @apply font-display;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
@@ -97,7 +144,7 @@
   }
 
   ::selection {
-    background: rgb(255 181 71 / 0.28);
+    background: color-mix(in srgb, var(--color-amber) 22%, transparent);
     color: var(--color-fg);
   }
 
@@ -128,12 +175,12 @@
 
 /* Glassmorphism — use sparingly (navbar, cards over 3D). Pair with `border border-line`. */
 @utility glass {
-  background: rgb(18 20 24 / 0.62);
+  background: var(--glass-bg);
   /* Lightning CSS adds the -webkit- prefix; writing both makes it drop one. */
   backdrop-filter: blur(18px) saturate(140%);
 }
 
-/* Amber → silver gradient text. */
+/* Accent gradient text (emerald → petrol). */
 @utility text-gradient {
   background: linear-gradient(100deg, var(--color-amber) 0%, var(--color-amber-soft) 35%, var(--color-silver) 100%);
   -webkit-background-clip: text;
@@ -141,7 +188,7 @@
   color: transparent;
 }
 
-/* 1px amber → silver hairline (for dividers / accents). */
+/* 1px accent hairline (for dividers / accents). */
 @utility hairline-accent {
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--color-amber) 30%, var(--color-silver) 70%, transparent);
@@ -170,8 +217,9 @@
 
 @utility bg-aurora {
   background:
-    radial-gradient(60% 50% at 70% 0%, rgb(255 181 71 / 0.1), transparent 70%),
-    radial-gradient(50% 40% at 10% 20%, rgb(201 209 220 / 0.06), transparent 70%), var(--color-bg);
+    radial-gradient(60% 55% at 75% 0%, color-mix(in srgb, var(--color-amber) 10%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 10% 20%, color-mix(in srgb, var(--color-silver) 5%, transparent), transparent 70%),
+    var(--color-bg);
 }
 
 /* ── Scroll reveal (components/ui/Reveal.tsx) ─────────────────────────── */
@@ -219,7 +267,7 @@
     pointer-events: none;
     background: radial-gradient(
       360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-      rgb(255 181 71 / 0.09),
+      color-mix(in srgb, var(--color-amber) 8%, transparent),
       transparent 65%
     );
     opacity: 0;

@@ -40,7 +40,7 @@ export function LanguageSwitcher({ className, onNavigate }: { className?: string
             aria-current={active ? "true" : undefined}
             className={cn(
               "rounded-pill px-2.5 py-1.5 uppercase transition-colors duration-300",
-              active ? "bg-white/[0.08] text-fg" : "text-muted hover:text-fg",
+              active ? "bg-fg/[0.08] text-fg" : "text-muted hover:text-fg",
             )}
           >
             {/* Visible code + hidden hint: the accessible name must contain the visible text (WCAG 2.5.3). */}

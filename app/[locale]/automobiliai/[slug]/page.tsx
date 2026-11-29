@@ -110,7 +110,7 @@ export default async function CarPage({ params }: Params) {
             <span className="self-start rounded-pill border border-line px-3 py-1 text-xs font-medium glass">
               {pick(car.category.name, locale)}
             </span>
-            <h1 className="text-display-lg font-semibold">{title}</h1>
+            <h1 className="text-display-lg font-extrabold">{title}</h1>
             {subtitle && <p className="text-lg text-muted">{subtitle}</p>}
           </header>
         </div>
@@ -164,7 +164,7 @@ export default async function CarPage({ params }: Params) {
         <div className="flex min-w-0 flex-col gap-14 lg:col-start-1 lg:row-start-2">
           {description && (
             <Reveal as="section" className="flex flex-col gap-5">
-              <h2 className="text-display-md font-semibold">{t("about")}</h2>
+              <h2 className="text-display-md font-extrabold">{t("about")}</h2>
               <div
                 className="flex max-w-3xl flex-col gap-4 text-lg leading-relaxed text-muted [&_a]:text-amber [&_a]:underline [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-fg"
                 dangerouslySetInnerHTML={{ __html: description }}
@@ -173,13 +173,13 @@ export default async function CarPage({ params }: Params) {
           )}
 
           <Reveal as="section" className="flex flex-col gap-5">
-            <h2 className="text-display-md font-semibold">{t("specs")}</h2>
+            <h2 className="text-display-md font-extrabold">{t("specs")}</h2>
             <CarSpecs car={car} locale={locale} />
           </Reveal>
 
           {car.features.length > 0 && (
             <Reveal as="section" className="flex flex-col gap-5">
-              <h2 className="text-display-md font-semibold">{t("features")}</h2>
+              <h2 className="text-display-md font-extrabold">{t("features")}</h2>
               <CarFeatures features={car.features} locale={locale} />
             </Reveal>
           )}
@@ -188,7 +188,7 @@ export default async function CarPage({ params }: Params) {
 
       {others.length > 0 && (
         <section className="container-site border-t border-line py-20">
-          <h2 className="text-display-md font-semibold">{t("others")}</h2>
+          <h2 className="text-display-md font-extrabold">{t("others")}</h2>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {others.map((c, i) => (
               <Reveal as="li" key={c.id} delay={i}>

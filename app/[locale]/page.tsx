@@ -51,8 +51,12 @@ export default async function HomePage({ params }: Params) {
     <>
       <JsonLd data={businessSchema(settings, locale, cheapest(cars))} />
       <Hero />
-      <Advantages />
-      <HowItWorks />
+      {/* Advantages (left) and the three steps (right) side by side; stacked on phones. Both sections are
+          row subgrids, so the two lists start on the same line whatever the heading lengths. */}
+      <div className="container-site grid gap-20 py-24 md:py-32 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-0 xl:gap-x-20">
+        <Advantages />
+        <HowItWorks />
+      </div>
       <FleetPreview cars={cars} locale={locale} />
       <Requirements rules={rules} deposit={pricing.deposit} contacts={settings.contacts} />
       <Faq deposit={pricing.deposit} rules={rules} />

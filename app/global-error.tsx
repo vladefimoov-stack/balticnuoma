@@ -15,7 +15,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
         <main className="flex min-h-svh items-center bg-aurora">
           <div className="container-site">
             <p className="text-gradient text-[clamp(5rem,18vw,14rem)] leading-none font-bold tracking-[-0.05em]">500</p>
-            <h1 className="mt-4 text-3xl font-semibold">Kažkas nutiko · Something went wrong</h1>
+            <h1 className="mt-4 text-3xl font-extrabold">Kažkas nutiko · Something went wrong</h1>
             <p className="mt-4 max-w-lg text-muted">
               Įvyko netikėta klaida. Bandykite dar kartą. · An unexpected error occurred. Please try again.
             </p>

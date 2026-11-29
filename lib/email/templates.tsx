@@ -2,20 +2,22 @@ import { Body, Button, Container, Head, Hr, Html, Link, Preview, Section, Text }
 import type { CSSProperties, ReactNode } from "react";
 
 /**
- * Transactional emails (react-email). Light layout with the graphite/amber brand —
+ * Transactional emails (react-email). Light layout with the site's emerald brand —
  * readable in every client, including dark-mode inversions. All copy arrives
  * already translated; templates only lay it out.
  */
 
 const color = {
-  page: "#F2F3F5",
+  page: "#F3F6F4",
   card: "#FFFFFF",
-  ink: "#0A0B0D",
-  text: "#1A1D23",
-  muted: "#5B616B",
-  line: "#E3E5E9",
-  amber: "#FFB547",
-  amberSoft: "#FFF4E2",
+  ink: "#111A15",
+  header: "#0F1712",
+  text: "#1C2620",
+  muted: "#526159",
+  line: "#E1E8E4",
+  accent: "#0B7A4B",
+  accentOnDark: "#9EE0C0",
+  accentSoft: "#E7F3EC",
 };
 
 const font = "'Manrope', 'Segoe UI', Helvetica, Arial, sans-serif";
@@ -23,16 +25,20 @@ const font = "'Manrope', 'Segoe UI', Helvetica, Arial, sans-serif";
 const s = {
   body: { backgroundColor: color.page, margin: 0, padding: "24px 0", fontFamily: font } satisfies CSSProperties,
   container: { maxWidth: "560px", margin: "0 auto", padding: "0 12px" } satisfies CSSProperties,
-  header: { backgroundColor: color.ink, borderRadius: "14px 14px 0 0", padding: "22px 28px" } satisfies CSSProperties,
+  header: {
+    backgroundColor: color.header,
+    borderRadius: "14px 14px 0 0",
+    padding: "22px 28px",
+  } satisfies CSSProperties,
   brand: {
     margin: 0,
-    color: color.amber,
+    color: color.accentOnDark,
     fontSize: "15px",
     fontWeight: 800,
     letterSpacing: "0.18em",
     textTransform: "uppercase",
   } satisfies CSSProperties,
-  tagline: { margin: "4px 0 0", color: "#C9D1DC", fontSize: "12px" } satisfies CSSProperties,
+  tagline: { margin: "4px 0 0", color: "#A2B0A8", fontSize: "12px" } satisfies CSSProperties,
   card: { backgroundColor: color.card, borderRadius: "0 0 14px 14px", padding: "28px" } satisfies CSSProperties,
   h1: {
     margin: "0 0 16px",
@@ -46,7 +52,7 @@ const s = {
   note: {
     margin: "18px 0 0",
     padding: "12px 14px",
-    backgroundColor: color.amberSoft,
+    backgroundColor: color.accentSoft,
     borderRadius: "10px",
     color: color.text,
     fontSize: "14px",
@@ -83,9 +89,9 @@ const s = {
     display: "inline-block",
     marginTop: "20px",
     padding: "13px 22px",
-    backgroundColor: color.amber,
+    backgroundColor: color.accent,
     borderRadius: "10px",
-    color: color.ink,
+    color: "#FFFFFF",
     fontSize: "15px",
     fontWeight: 700,
     textDecoration: "none",

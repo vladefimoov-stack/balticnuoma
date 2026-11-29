@@ -20,7 +20,7 @@ export async function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-8 overflow-hidden border-t border-line bg-bg">
+    <footer className="relative mt-8 overflow-hidden border-t border-line theme-dark-band">
       <div aria-hidden className="absolute inset-x-0 top-0 hairline-accent opacity-60" />
 
       <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1fr] lg:gap-8">

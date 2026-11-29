@@ -19,16 +19,20 @@ import { OG_SIZE } from "./metadata";
  * Lithuanian letters live in latin-ext. Listed in next.config `outputFileTracingIncludes`.
  */
 
+/** The site's light theme: grey-green page, white panel, emerald → petrol accent. */
 const COLORS = {
-  bg: "#0A0B0D",
-  surface: "#121418",
-  fg: "#F2F3F5",
-  muted: "#8A8F98",
-  amber: "#FFB547",
-  amberSoft: "#FFD08A",
-  silver: "#C9D1DC",
-  line: "rgba(255,255,255,0.12)",
+  bg: "#F3F6F4",
+  surface: "#FFFFFF",
+  fg: "#111A15",
+  muted: "#526159",
+  amber: "#0B7A4B",
+  amberSoft: "#0D8A6A",
+  silver: "#1F5F7A",
+  line: "rgba(16,34,25,0.12)",
 };
+/** rgb triplets for translucent glows / silhouette lines. */
+const GLOW = "11,122,75";
+const STEEL = "31,95,122";
 
 const FONT_DIR = join(process.cwd(), "lib/seo/fonts");
 
@@ -68,11 +72,11 @@ function silhouette(bodyType: BodyType | null) {
   const wheels = [96, 306]
     .map(
       (cx) =>
-        `<circle cx="${cx}" cy="107" r="22" stroke="rgba(201,209,220,0.55)" stroke-width="1.4"/><circle cx="${cx}" cy="107" r="11" stroke="rgba(201,209,220,0.25)" stroke-width="1"/>`,
+        `<circle cx="${cx}" cy="107" r="22" stroke="rgba(${STEEL},0.55)" stroke-width="1.4"/><circle cx="${cx}" cy="107" r="11" stroke="rgba(${STEEL},0.25)" stroke-width="1"/>`,
     )
     .join("");
   return svgUri(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" width="800" height="320" fill="none"><defs><linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${COLORS.amber}"/><stop offset=".6" stop-color="${COLORS.amberSoft}"/><stop offset="1" stop-color="${COLORS.silver}"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${COLORS.amber}" stop-opacity="0"/><stop offset=".5" stop-color="${COLORS.amber}" stop-opacity=".7"/><stop offset="1" stop-color="${COLORS.amber}" stop-opacity="0"/></linearGradient></defs><path d="M10 129 H390" stroke="url(#f)" stroke-width="1"/><path d="${BODY[shape]}" stroke="url(#l)" stroke-width="1.6" stroke-linejoin="round" fill="rgba(255,255,255,0.02)"/><path d="${GLASS[shape]}" stroke="rgba(201,209,220,0.45)" stroke-width="1.2" fill="rgba(201,209,220,0.05)"/><path d="M${PILLAR[shape]} ${shape === "suv" ? 37 : 46} V${shape === "suv" ? 68 : 75}" stroke="rgba(201,209,220,0.35)" stroke-width="1.2"/>${wheels}<path d="M26 96 L44 92" stroke="${COLORS.amber}" stroke-width="2.2" stroke-linecap="round"/><path d="M372 88 L377 100" stroke="#EF4444" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" width="800" height="320" fill="none"><defs><linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${COLORS.amber}"/><stop offset=".6" stop-color="${COLORS.amberSoft}"/><stop offset="1" stop-color="${COLORS.silver}"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${COLORS.amber}" stop-opacity="0"/><stop offset=".5" stop-color="${COLORS.amber}" stop-opacity=".7"/><stop offset="1" stop-color="${COLORS.amber}" stop-opacity="0"/></linearGradient></defs><path d="M10 129 H390" stroke="url(#f)" stroke-width="1"/><path d="${BODY[shape]}" stroke="url(#l)" stroke-width="1.6" stroke-linejoin="round" fill="rgba(255,255,255,0.6)"/><path d="${GLASS[shape]}" stroke="rgba(${STEEL},0.45)" stroke-width="1.2" fill="rgba(${STEEL},0.05)"/><path d="M${PILLAR[shape]} ${shape === "suv" ? 37 : 46} V${shape === "suv" ? 68 : 75}" stroke="rgba(${STEEL},0.35)" stroke-width="1.2"/>${wheels}<path d="M26 96 L44 92" stroke="${COLORS.amber}" stroke-width="2.2" stroke-linecap="round"/><path d="M372 88 L377 100" stroke="#EF4444" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round"/></svg>`,
   );
 }
 
@@ -128,17 +132,15 @@ export async function renderSiteOgImage(locale: Locale) {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "60px 72px 52px",
-        backgroundImage:
-          "radial-gradient(circle at 88% 8%, rgba(255,181,71,0.26), rgba(255,181,71,0) 52%), radial-gradient(circle at 0% 100%, rgba(201,209,220,0.10), rgba(201,209,220,0) 45%)",
+        backgroundImage: `radial-gradient(circle at 88% 8%, rgba(${GLOW},0.14), rgba(${GLOW},0) 52%), radial-gradient(circle at 0% 100%, rgba(${STEEL},0.07), rgba(${STEEL},0) 45%)`,
       }}
     >
       <Brand />
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         <div
           style={{
-            fontFamily: "Unbounded",
             fontSize: 66,
-            fontWeight: 600,
+            fontWeight: 700,
             lineHeight: 1.08,
             letterSpacing: "-0.02em",
             maxWidth: 1000,
@@ -204,7 +206,7 @@ export async function renderCarOgImage(car: CarListItem, locale: Locale) {
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: COLORS.surface,
-          backgroundImage: "radial-gradient(circle at 50% 60%, rgba(255,181,71,0.16), rgba(255,181,71,0) 60%)",
+          backgroundImage: `radial-gradient(circle at 50% 60%, rgba(${GLOW},0.1), rgba(${GLOW},0) 60%)`,
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain <img> */}
@@ -224,7 +226,7 @@ export async function renderCarOgImage(car: CarListItem, locale: Locale) {
           justifyContent: "space-between",
           padding: "52px 60px 48px",
           borderLeft: `1px solid ${COLORS.line}`,
-          backgroundImage: "radial-gradient(circle at 100% 0%, rgba(255,181,71,0.18), rgba(255,181,71,0) 50%)",
+          backgroundImage: `radial-gradient(circle at 100% 0%, rgba(${GLOW},0.1), rgba(${GLOW},0) 50%)`,
         }}
       >
         <Brand size={24} />
@@ -242,9 +244,8 @@ export async function renderCarOgImage(car: CarListItem, locale: Locale) {
           </span>
           <div
             style={{
-              fontFamily: "Unbounded",
               fontSize: title.length > 26 ? 44 : 54,
-              fontWeight: 600,
+              fontWeight: 700,
               lineHeight: 1.1,
               letterSpacing: "-0.02em",
             }}

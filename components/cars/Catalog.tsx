@@ -51,7 +51,7 @@ function writeFiltersToUrl(f: Filters) {
 }
 
 const fieldClass =
-  "h-11 w-full rounded-xl border border-line bg-bg px-3 text-sm text-fg [color-scheme:dark] transition-colors hover:border-line-strong focus:border-amber focus:outline-none";
+  "h-11 w-full rounded-xl border border-line bg-bg px-3 text-sm text-fg transition-colors hover:border-line-strong focus:border-amber focus:outline-none";
 
 export function Catalog({ cars, categories, cards, today }: Props) {
   const t = useTranslations("catalog");

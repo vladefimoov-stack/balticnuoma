@@ -39,7 +39,7 @@ export function createLegalPage(key: PageKey, href: StaticPathname, docs: Record
         {sections.map((s, i) => (
           <li key={s.id}>
             <a href={`#${s.id}`} className="flex gap-2 text-muted transition-colors hover:text-fg">
-              <span className="w-5 shrink-0 text-right text-amber/80 tabular-nums">{i + 1}.</span>
+              <span className="w-5 shrink-0 text-right text-amber tabular-nums">{i + 1}.</span>
               <span>{s.title}</span>
             </a>
           </li>

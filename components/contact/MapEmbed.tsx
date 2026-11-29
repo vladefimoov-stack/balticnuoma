@@ -19,7 +19,7 @@ type MapEmbedProps = {
 };
 
 /**
- * Google Maps iframe (no API key) in a dark style via CSS filter. Google sets third-party
+ * Google Maps iframe (no API key), slightly desaturated to sit in the light theme. Google sets third-party
  * cookies, so the iframe loads only with the visitor's consent ("maps" category — banner or
  * the "Show map" button here) and only once the map scrolls near the viewport.
  */
@@ -99,7 +99,7 @@ export function MapEmbed({ query, title, locale, zoom = 16, badge, className }: 
             src={src}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="absolute inset-0 h-full w-full border-0 [filter:invert(0.92)_hue-rotate(180deg)_saturate(0.55)_brightness(0.95)_contrast(0.92)]"
+            className="absolute inset-0 h-full w-full border-0 [filter:saturate(0.85)]"
           />
         )}
       </div>

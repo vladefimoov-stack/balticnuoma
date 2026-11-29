@@ -240,6 +240,7 @@
     "eyebrow": "Kaip tai veikia",
     "title": "Trys žingsniai iki vairo",
     "highlight": "vairo",
+    "description": "Užklausą pateiksite per kelias minutes, o visa kita suderinsime su jumis telefonu.",
     "steps": {
       "choose": {
         "title": "Pasirinkite automobilį ir išsiųskite užklausą",

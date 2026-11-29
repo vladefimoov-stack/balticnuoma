@@ -15,7 +15,7 @@ export const viewport: Viewport = {
 
 export default function AdminRootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="lt" className={fontVariables}>
+    <html lang="lt" className={`${fontVariables} theme-admin`}>
       <body className="min-h-dvh bg-bg text-fg antialiased">{children}</body>
     </html>
   );
