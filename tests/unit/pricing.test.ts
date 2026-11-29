@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { DEFAULT_PRICING, DEFAULT_RENTAL_RULES } from "@/lib/data/defaults";
 import { resolvePricing, resolveRentalRules } from "@/lib/db/json";
 import { availableModes, quoteDays, quoteHours, type QuoteResult } from "@/lib/pricing/calculate";
-import { publicPricing } from "@/lib/config/rentals";
+import { publicPricing, wholeWeeksEnd } from "@/lib/config/rentals";
 import { fromPricePerWeek } from "@/lib/pricing/display";
 
 const economy = { pricing: DEFAULT_PRICING, rules: DEFAULT_RENTAL_RULES };
@@ -160,4 +160,10 @@ describe("publicPricing — the website rents by whole weeks only", () => {
     assert.equal(month.type, "long_term");
   });
   it("the from-price is the weekly tariff", () => assert.equal(fromPricePerWeek(site), 115));
+});
+
+describe("wholeWeeksEnd — picked last day rounded up to whole weeks", () => {
+  it("same day = one week", () => assert.equal(wholeWeeksEnd("2026-12-29", "2026-12-29"), "2027-01-04"));
+  it("13 days = two weeks", () => assert.equal(wholeWeeksEnd("2026-12-29", "2027-01-10"), "2027-01-11"));
+  it("exactly 4 weeks stays 4 weeks", () => assert.equal(wholeWeeksEnd("2026-12-01", "2026-12-28"), "2026-12-28"));
 });

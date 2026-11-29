@@ -20,6 +20,8 @@ type Props = {
   end: string | null;
   /** Show a hover preview of the range while choosing its last day. */
   rangePreview: boolean;
+  /** Turns the hovered day into the real last day of the range (e.g. rounded up to whole weeks). */
+  snapEnd?: (start: string, hovered: string) => string;
   onSelect: (iso: string) => void;
 };
 
@@ -39,7 +41,7 @@ const weekday = (date: string) => (utc(date).getUTCDay() + 6) % 7;
  * partly booked days are half red.
  */
 export function BookingCalendar(props: Props) {
-  const { locale, minDate, maxDate, statusOf, isSelectable, start, end, rangePreview, onSelect } = props;
+  const { locale, minDate, maxDate, statusOf, isSelectable, start, end, rangePreview, snapEnd, onSelect } = props;
   const t = useTranslations("booking");
   const [month, setMonth] = useState(() => monthOf(start ?? minDate));
   const [focused, setFocused] = useState(start ?? minDate);
@@ -120,7 +122,14 @@ export function BookingCalendar(props: Props) {
       ? focused
       : (cells.find((c) => c && c >= minDate && c <= maxDate) ?? null);
 
-  const previewEnd = rangePreview && start && !end && hovered && hovered > start ? hovered : null;
+  const previewEnd =
+    rangePreview && start && !end && hovered && hovered >= start
+      ? snapEnd
+        ? snapEnd(start, hovered)
+        : hovered > start
+          ? hovered
+          : null
+      : null;
   const rangeEnd = end ?? previewEnd;
 
   const weekdayHeaders = Array.from({ length: 7 }, (_, i) => utc(addDaysIso("2024-01-01", i))); // a Monday

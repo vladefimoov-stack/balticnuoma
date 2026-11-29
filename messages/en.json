@@ -407,7 +407,7 @@
   },
   "booking": {
     "title": "Booking",
-    "intro": "Choose the length and the start day — the price is calculated right away.",
+    "intro": "Pick the first and the last day — rentals are by whole weeks and the price is calculated right away.",
     "modeLabel": "Rental type",
     "modeDays": "By day",
     "modeHourly": "By hour",
@@ -429,10 +429,10 @@
       "dayPartial": "partly booked",
       "dayUnavailable": "not available"
     },
-    "hintStart": "Pick the first day of the rental in the calendar.",
-    "hintEnd": "Pick the last day of the rental, or the same day again for one day.",
+    "hintStart": "Pick the first day of the rental.",
+    "hintEnd": "Pick the last day — the length is rounded up to whole weeks. Click the same day for one week.",
     "hintDay": "Pick a day.",
-    "rangeBusy": "The car is already taken during this period. Pick another start day or a shorter length.",
+    "rangeBusy": "The car is already taken during this period. Pick other dates.",
     "clear": "Clear",
     "startHour": "Start",
     "hoursCount": "Duration",
@@ -511,10 +511,7 @@
       "emailCopy": "We have sent a copy of your request to {email}.",
       "close": "OK"
     },
-    "contactAlt": "In a hurry? Give us a call:",
-    "weeksLabel": "Rental length",
-    "weeksOption": "{count, plural, one {# week} other {# weeks}}",
-    "monthsApprox": "≈ {count, plural, one {# month} other {# months}}"
+    "contactAlt": "In a hurry? Give us a call:"
   },
   "emails": {
     "brandTagline": "Car rental for Bolt drivers",

@@ -126,7 +126,7 @@ i18n/                   routing.ts (locales + localized pathnames), navigation.t
 messages/               lt.json (source of truth), en.json
 lib/
   config/site.ts        compile-time fallbacks (phone, address, geo, site URL); requisites live in settings.company
-  config/rentals.ts     publicPricing() (website = weekly + long-term only), WEEK_OPTIONS for the widget
+  config/rentals.ts     publicPricing() (website = weekly + long-term only), wholeWeeksEnd() (last day → whole weeks)
   seo/                  urls.ts (localizedPath, absoluteUrl, alternatesFor), metadata.ts (pageMetadata, OG
                         sizes), schema.ts (AutoRental / Car + Offer / BreadcrumbList JSON-LD), og-image.tsx
                         (next/og cards; fonts/ = merged Unbounded + Manrope WOFF, OFL)
@@ -280,8 +280,9 @@ middleware.ts           /admin → Supabase session refresh + login gate (X-Robo
   `lib/booking/schema` (or `lib/db/json`) statically in public client components — types only.
 - Success is shown in a popup (`SuccessDialog`, native modal `<dialog>`); the widget goes back to the
   calendar. The manager email says how many other pending requests overlap the dates.
-- Website rentals: a start day + a length from `WEEK_OPTIONS` (1–26 weeks; 4 weeks ≈ a month) → the
-  selection is still days mode, first..last day inclusive, period `[first 00:00, last+1 00:00)` Vilnius.
+- Website rentals: the visitor clicks the first and the last day; the last day is rounded UP to whole weeks
+  (`wholeWeeksEnd`, also used for the hover preview; same day = 1 week). No length picker (owner's request).
+  Days mode, first..last day inclusive, period `[first 00:00, last+1 00:00)` Vilnius.
   Hourly rentals (staff-only): one day, start 7:00…, end ≤ 24:00, start ≥ now + 1 h. A day with hourly
   bookings is `partial` (half red) and can't be part of a day rental.
 - `price_breakdown` stores `{ version: 1, currency, selection, quote }` — enough to rebuild emails

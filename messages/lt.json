@@ -407,7 +407,7 @@
   },
   "booking": {
     "title": "Rezervacija",
-    "intro": "Pasirinkite trukmę ir pradžios dieną — kaina apskaičiuojama iš karto.",
+    "intro": "Pasirinkite pirmą ir paskutinę nuomos dieną — nuomojama visomis savaitėmis, kaina apskaičiuojama iš karto.",
     "modeLabel": "Nuomos būdas",
     "modeDays": "Paromis",
     "modeHourly": "Valandomis",
@@ -429,10 +429,10 @@
       "dayPartial": "dalinai užimta",
       "dayUnavailable": "negalima rinktis"
     },
-    "hintStart": "Pasirinkite nuomos pradžios dieną kalendoriuje.",
-    "hintEnd": "Pasirinkite paskutinę nuomos dieną arba spauskite tą pačią — vienai parai.",
+    "hintStart": "Pasirinkite pirmą nuomos dieną.",
+    "hintEnd": "Pasirinkite paskutinę dieną — trukmė suapvalinama iki visų savaičių. Spustelėkite tą pačią dieną — vienai savaitei.",
     "hintDay": "Pasirinkite dieną.",
-    "rangeBusy": "Šiuo laikotarpiu automobilis jau užimtas. Pasirinkite kitą pradžios dieną arba trumpesnę trukmę.",
+    "rangeBusy": "Šiuo laikotarpiu automobilis jau užimtas. Pasirinkite kitas datas.",
     "clear": "Išvalyti",
     "startHour": "Pradžia",
     "hoursCount": "Trukmė",
@@ -511,10 +511,7 @@
       "emailCopy": "Užklausos kopiją išsiuntėme adresu {email}.",
       "close": "Gerai"
     },
-    "contactAlt": "Norite greičiau? Paskambinkite:",
-    "weeksLabel": "Nuomos trukmė",
-    "weeksOption": "{count, plural, one {# savaitė} few {# savaitės} other {# savaičių}}",
-    "monthsApprox": "≈ {count} mėn."
+    "contactAlt": "Norite greičiau? Paskambinkite:"
   },
   "emails": {
     "brandTagline": "Automobilių nuoma Bolt vairuotojams",

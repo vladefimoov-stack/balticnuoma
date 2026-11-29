@@ -1,4 +1,5 @@
 import type { Pricing } from "@/lib/db/json";
+import { addDaysIso } from "@/lib/dates";
 
 /**
  * What the public site offers. The site is for Bolt drivers, who rent by whole weeks and months
@@ -13,5 +14,14 @@ export function publicPricing(pricing: Pricing): Pricing {
   };
 }
 
-/** Rental lengths offered in the booking widget, in weeks (4 weeks ≈ a month). */
-export const WEEK_OPTIONS = [1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 16, 20, 26] as const;
+const DAY_MS = 86_400_000;
+
+/**
+ * Last day of a website rental that starts on `start` and should reach `picked` (both ISO dates, inclusive),
+ * rounded UP to whole weeks — at least one: 29.12 → 10.01 (13 days) becomes 29.12 → 11.01 (2 weeks).
+ */
+export function wholeWeeksEnd(start: string, picked: string): string {
+  const days = Math.round((Date.parse(`${picked}T12:00:00Z`) - Date.parse(`${start}T12:00:00Z`)) / DAY_MS) + 1;
+  const weeks = Math.max(1, Math.ceil(days / 7));
+  return addDaysIso(start, weeks * 7 - 1);
+}
