@@ -1,11 +1,11 @@
 {
   "metadata": {
-    "title": "Baltic Nuoma — car rental in Klaipėda",
+    "title": "Baltic Nuoma — car rental for Bolt drivers in Klaipėda",
     "titleTemplate": "%s | Baltic Nuoma",
-    "description": "Car rental of every class in Klaipėda — for everyday driving, trips and special occasions. Clear prices, insurance and maintenance included. Book online.",
-    "descriptionFrom": "Car rental of every class in Klaipėda — for everyday driving, trips and special occasions. Prices from €{price} per day, insurance and maintenance included. Book online.",
-    "ogHeadline": "Car rental in Klaipėda",
-    "ogTagline": "Cars of every class for everyday driving, trips and special occasions. Book online."
+    "description": "Car rental for driving with Bolt in Klaipėda: fuel-efficient cars, unlimited mileage, insurance and maintenance included. Book online.",
+    "descriptionFrom": "Car rental for driving with Bolt in Klaipėda: fuel-efficient cars, unlimited mileage, insurance and maintenance included, from €{price} per week. Book online.",
+    "ogHeadline": "Cars for Bolt drivers in Klaipėda",
+    "ogTagline": "Fuel-efficient cars for driving with Bolt: unlimited mileage, insurance and maintenance included."
   },
   "common": {
     "skipToContent": "Skip to content",
@@ -36,14 +36,15 @@
     "officeClosed": "Office temporarily closed"
   },
   "home": {
-    "eyebrow": "Car rental in Klaipėda",
+    "eyebrow": "Car rental for Bolt drivers · Klaipėda",
     "title": "Your road. Your savings.",
-    "subtitle": "Fuel-efficient economy cars for everyday driving, work and trips. Insurance and maintenance are already included.",
-    "cta": "Book a car",
-    "ctaSecondary": "Contact us"
+    "subtitle": "Fuel-efficient cars ready for driving with Bolt: unlimited mileage, insurance and maintenance included. Less spent on fuel — more left for you.",
+    "priceFrom": "from €{price} / week",
+    "cta": "Get a car",
+    "ctaSecondary": "Call us"
   },
   "footer": {
-    "tagline": "Car rental of every class in Klaipėda.",
+    "tagline": "Car rental for Bolt drivers in Klaipėda.",
     "navigation": "Navigation",
     "legal": "Legal",
     "contacts": "Contacts",
@@ -58,9 +59,9 @@
   "pages": {
     "cars": {
       "title": "Cars",
-      "description": "Choose a car for your needs: everyday driving, a trip or a special occasion.",
+      "description": "Fuel-efficient cars for driving with Bolt — pick free dates and send a request.",
       "eyebrow": "Our fleet",
-      "metaTitle": "Car rental in Klaipėda — cars and prices"
+      "metaTitle": "Car rental for Bolt drivers — cars and prices"
     },
     "terms": {
       "title": "Rental terms",
@@ -68,11 +69,11 @@
     },
     "contacts": {
       "title": "Contacts",
-      "description": "Car rental in Klaipėda. Call or message us — we reply quickly.",
+      "description": "Car rental for Bolt drivers in Klaipėda. Call or message us — we reply quickly.",
       "eyebrow": "Contacts",
       "company": "Company",
       "registeredAddress": "Registered address",
-      "metaTitle": "Contacts — car rental in Klaipėda"
+      "metaTitle": "Contacts — car rental for Bolt drivers"
     },
     "privacy": {
       "title": "Privacy policy",
@@ -98,6 +99,7 @@
     "seats": "{count, plural, one {# seat} other {# seats}}",
     "from": "from",
     "day": "day",
+    "week": "week",
     "priceOnRequest": "Price on request",
     "details": "Details"
   },
@@ -188,7 +190,7 @@
     "perDay": "per day",
     "perWeek": "per week",
     "minHours": "Minimum {count} h",
-    "dailyNote": "Handy for short periods",
+    "dailyNote": "Handy for trying out driving with Bolt",
     "perDayEquivalent": "≈ €{price, number} per day",
     "fromWeeks": "From {count} weeks",
     "deposit": "Deposit",
@@ -210,29 +212,29 @@
   },
   "advantages": {
     "eyebrow": "Why us",
-    "title": "Everything you need for the road",
-    "highlight": "road",
-    "description": "Choose the car you need — we take care of insurance, maintenance and paperwork.",
+    "title": "Everything you need for work",
+    "highlight": "work",
+    "description": "You carry passengers — we take care of insurance, maintenance and paperwork.",
     "items": {
       "mileage": {
         "title": "Unlimited mileage",
-        "text": "Drive as far as you need — there's no kilometre limit."
+        "text": "Work as many shifts as you like — there's no kilometre limit."
       },
       "insurance": {
         "title": "Insurance included",
         "text": "Mandatory third-party liability insurance is already included in the rental price."
       },
       "maintained": {
-        "title": "Well-maintained cars",
-        "text": "Regular servicing, and every car is checked and cleaned before each rental."
+        "title": "Maintenance on us",
+        "text": "Scheduled maintenance is our job. If the car breaks down through no fault of yours, we give you another one or refund the unused time."
       },
       "flexible": {
         "title": "Flexible rental length",
-        "text": "From a few hours to several months — the longer you rent, the lower the daily price."
+        "text": "From one day to several months — the longer you rent, the cheaper the week."
       },
       "fast": {
-        "title": "Quick paperwork",
-        "text": "Send a request online in a few minutes and get confirmation the same working day."
+        "title": "Start driving tomorrow",
+        "text": "Send a request online in a few minutes, get confirmation the same working day and sign the agreement in 15 minutes."
       }
     }
   },
@@ -252,13 +254,13 @@
       },
       "handover": {
         "title": "Meeting and car handover",
-        "text": "When we meet, we sign the rental agreement and hand over the car — it takes about 15 minutes."
+        "text": "When we meet, we sign the rental agreement and hand over the car — 15 minutes later you can start driving."
       }
     }
   },
   "fleet": {
     "eyebrow": "Our fleet",
-    "title": "Ready for the road today",
+    "title": "Ready for work today",
     "highlight": "today",
     "all": "All cars",
     "empty": "The fleet list will be updated soon. Get in touch — we'll help you choose."
@@ -273,7 +275,7 @@
     },
     "age": {
       "title": "Aged {age}+",
-      "text": "Requirements may be stricter for luxury cars."
+      "text": "Only drivers named in the agreement may drive the car."
     },
     "documents": {
       "title": "Personal documents",
@@ -284,8 +286,8 @@
       "text": "Refunded when the car is returned without new damage."
     },
     "help": {
-      "title": "Have questions?",
-      "text": "We'll help you choose a car and answer any questions about terms, documents or the deposit.",
+      "title": "Ready to start?",
+      "text": "Give us a call — we'll help you choose a car and answer questions about the terms or the deposit.",
       "cta": "Call {phone}"
     }
   },
@@ -294,37 +296,57 @@
     "title": "Frequently asked questions",
     "description": "Didn't find an answer? Message us — we reply quickly.",
     "items": {
+      "bolt": {
+        "q": "Are the cars suitable for driving with Bolt?",
+        "a": "Yes. Our cars meet Bolt's vehicle requirements, and the rental agreement allows you to carry passengers with them via Bolt."
+      },
       "included": {
         "q": "What is included in the rental price?",
-        "a": "Mandatory third-party liability insurance and maintenance. Economy cars have unlimited mileage; other classes may have a daily mileage limit, shown on the car page. Fuel is paid by the renter."
+        "a": "Mandatory third-party liability insurance and scheduled maintenance. Mileage is unlimited. Fuel is paid by the renter."
       },
       "deposit": {
         "q": "How is the deposit returned?",
         "a": "The €{deposit} deposit is refunded when you return the car. We inspect it together and, if there is no new damage or fines, refund the deposit within 1–3 days. Late-return fines and costs such as dry cleaning or servicing are deducted from the deposit."
       },
-      "accident": {
-        "q": "What if I have an accident?",
-        "a": "Call the police (112) immediately and then call us. Take photos of the scene and, if needed, fill in the accident report. The cars have compulsory third-party liability insurance; liability for damage to the car itself is set by the rental agreement."
+      "breakdown": {
+        "q": "What if the car breaks down?",
+        "a": "Let us know right away. If the car broke down through no fault of yours, we give you another one or, if none is free, refund the unused time and tow the car at our expense."
       },
-      "abroad": {
-        "q": "Can I drive outside Lithuania?",
-        "a": "Only with our prior written consent. If you leave without it, the deposit is not returned. Tell us which country you plan to visit and for how long."
+      "maintenance": {
+        "q": "Who pays for maintenance?",
+        "a": "We pay for scheduled maintenance. For long-term rentals, you bring the car to the service at the time we set. Repairs of damaged tyres, wheels or other parts are paid by the renter."
+      },
+      "payment": {
+        "q": "How can I pay? Do you issue invoices?",
+        "a": "You can pay by card or in cash. Rentals of up to 2 months are paid at handover; longer ones — 2 months in advance, then monthly. We issue an invoice on request."
       },
       "extend": {
         "q": "How do I extend the rental?",
         "a": "Contact us before your rental period ends. If the car is free, we'll extend the rental and recalculate the price at the best tariff."
       },
-      "hourly": {
-        "q": "Can I rent by the hour?",
-        "a": "Yes, economy cars can be rented for a few hours. The minimum duration and price are shown on each car's page."
+      "personalUse": {
+        "q": "Can I also use the car for personal trips?",
+        "a": "Yes. Mileage is unlimited, so you can use the car after your shift too. Only drivers named in the agreement may drive it."
       },
-      "payment": {
-        "q": "How can I pay? Do you issue invoices?",
-        "a": "You can pay by card or in cash. Rentals of up to 2 months are paid at handover; longer ones — 2 months in advance, then monthly. We issue invoices to companies."
+      "fines": {
+        "q": "How are fines handled?",
+        "a": "Fines received during the rental (speed cameras, parking and so on) are paid by the renter. A €30 handling fee applies per fine."
+      },
+      "accident": {
+        "q": "What if I have an accident?",
+        "a": "Call the police (112) immediately and then call us. Take photos of the scene and, if needed, fill in the accident report. The cars have compulsory third-party liability insurance; liability for damage to the car itself is set by the rental agreement."
+      },
+      "platforms": {
+        "q": "Can I work with other platforms too?",
+        "a": "The rental agreement allows carrying passengers via Bolt. If you want to work with another platform too, agree it with us in advance."
+      },
+      "abroad": {
+        "q": "Can I drive outside Lithuania?",
+        "a": "Only with our prior written consent. If you leave without it, the deposit is not returned."
       },
       "requirements": {
         "q": "What are the driver requirements?",
-        "a": "At least {years} years of driving experience, aged {age}+, an ID document, a driving licence and a €{deposit} deposit. Requirements may be stricter for luxury cars."
+        "a": "At least {years} years of driving experience, aged {age}+, an ID document, a driving licence and a €{deposit} deposit."
       },
       "documents": {
         "q": "What should I bring when picking up the car?",
@@ -336,7 +358,7 @@
     "eyebrow": "Contacts",
     "title": "Call or message us",
     "highlight": "message",
-    "description": "We're in Klaipėda. We answer by phone and email.",
+    "description": "We're in Klaipėda. Call or message us — by arrangement, we also hand over cars outside opening hours.",
     "address": "Address",
     "phone": "Phone",
     "telegramValue": "Message us",
@@ -354,7 +376,7 @@
     "dates": "Available from–to",
     "from": "From",
     "to": "To",
-    "price": "Price per day",
+    "price": "Price per week",
     "upTo": "up to €{price}",
     "sort": "Sort by",
     "sorts": {
@@ -379,8 +401,8 @@
     "features": "Equipment",
     "requirements": "Driver requirements",
     "others": "Other cars",
-    "metaTitle": "{title} rental in Klaipėda",
-    "metaDescription": "{title} rental in Klaipėda: clear prices, insurance and maintenance included. Book online."
+    "metaTitle": "{title} rental for Bolt drivers",
+    "metaDescription": "{title} rental for driving with Bolt in Klaipėda: unlimited mileage, insurance and maintenance included. Book online."
   },
   "booking": {
     "title": "Booking",
@@ -489,7 +511,7 @@
     "contactAlt": "In a hurry? Give us a call:"
   },
   "emails": {
-    "brandTagline": "Car rental in Klaipėda",
+    "brandTagline": "Car rental for Bolt drivers",
     "summary": {
       "number": "Request no.",
       "car": "Car",

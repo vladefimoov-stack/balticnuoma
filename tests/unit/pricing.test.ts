@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import { DEFAULT_PRICING, DEFAULT_RENTAL_RULES } from "@/lib/data/defaults";
 import { resolvePricing, resolveRentalRules } from "@/lib/db/json";
 import { availableModes, quoteDays, quoteHours, type QuoteResult } from "@/lib/pricing/calculate";
+import { fromPricePerWeek } from "@/lib/pricing/display";
 
 const economy = { pricing: DEFAULT_PRICING, rules: DEFAULT_RENTAL_RULES };
 
@@ -120,5 +121,23 @@ describe("rental rules inheritance", () => {
       rentalRulesOverrideSchema.parse({ mileage_limit_km_per_day: null }),
     );
     assert.equal(rules.mileage_limit_km_per_day, null);
+  });
+});
+
+describe("fromPricePerWeek — the drivers' headline price", () => {
+  it("uses the weekly tariff (115 €)", () => assert.equal(fromPricePerWeek(economy.pricing), 115));
+  it("falls back to long-term, then to 7 × daily", () => {
+    const noWeekly = resolvePricing(DEFAULT_PRICING, { weekly: { enabled: false } });
+    assert.equal(fromPricePerWeek(noWeekly), 105);
+    const dailyOnly = resolvePricing(DEFAULT_PRICING, { weekly: { enabled: false }, long_term: { enabled: false } });
+    assert.equal(fromPricePerWeek(dailyOnly), 126);
+  });
+  it("is null when only hourly (or nothing) is enabled", () => {
+    const hourlyOnly = resolvePricing(DEFAULT_PRICING, {
+      daily: { enabled: false },
+      weekly: { enabled: false },
+      long_term: { enabled: false },
+    });
+    assert.equal(fromPricePerWeek(hourlyOnly), null);
   });
 });

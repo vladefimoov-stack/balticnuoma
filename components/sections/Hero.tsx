@@ -1,12 +1,13 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { ButtonLink } from "@/components/ui/Button";
+import { ButtonAnchor, ButtonLink } from "@/components/ui/Button";
 
 /**
- * Home hero with a lightweight SVG backdrop (amber light trails).
+ * Home hero with a lightweight SVG backdrop (accent light trails).
  * The H1 is plain server HTML (no reveal animation) — it is the LCP element.
+ * `priceFrom` = cheapest weekly price (hidden when nothing is priced); `phone` = E.164 for the call button.
  */
-export async function Hero() {
+export async function Hero({ priceFrom, phone }: { priceFrom: number | null; phone: string }) {
   const t = await getTranslations("home");
   const [first, ...rest] = t("title").split(". ");
 
@@ -25,14 +26,20 @@ export async function Hero() {
           )}
         </h1>
         <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">{t("subtitle")}</p>
+        {priceFrom !== null && (
+          <p className="mt-6 inline-flex rounded-pill border border-amber/30 bg-amber/8 px-4 py-2 font-display text-lg font-extrabold text-amber">
+            {t("priceFrom", { price: priceFrom })}
+          </p>
+        )}
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <ButtonLink href="/automobiliai" size="lg">
             {t("cta")}
             <ArrowRight className="size-4" aria-hidden />
           </ButtonLink>
-          <ButtonLink href="/kontaktai" size="lg" variant="secondary">
+          <ButtonAnchor href={`tel:${phone}`} size="lg" variant="secondary">
+            <Phone className="size-4" aria-hidden />
             {t("ctaSecondary")}
-          </ButtonLink>
+          </ButtonAnchor>
         </div>
       </div>
     </section>

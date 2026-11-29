@@ -5,13 +5,18 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { RentalRules } from "@/lib/db/json";
 
 export const FAQ_KEYS = [
+  "bolt",
   "included",
   "deposit",
-  "accident",
-  "abroad",
-  "extend",
-  "hourly",
+  "breakdown",
+  "maintenance",
   "payment",
+  "extend",
+  "personalUse",
+  "fines",
+  "accident",
+  "platforms",
+  "abroad",
   "requirements",
   "documents",
 ] as const;

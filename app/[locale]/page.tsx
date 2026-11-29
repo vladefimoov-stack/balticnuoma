@@ -18,9 +18,9 @@ export const revalidate = 300;
 
 type Params = { params: Promise<{ locale: Locale }> };
 
-/** Cheapest "from" day price across published cars (null when nothing is published / priced). */
-function cheapest(cars: Array<{ fromPerDay: number | null }>) {
-  const prices = cars.map((c) => c.fromPerDay).filter((p): p is number => p !== null);
+/** Cheapest "from" weekly price across published cars (null when nothing is published / priced). */
+function cheapest(cars: Array<{ fromPerWeek: number | null }>) {
+  const prices = cars.map((c) => c.fromPerWeek).filter((p): p is number => p !== null);
   return prices.length > 0 ? Math.min(...prices) : null;
 }
 
@@ -50,7 +50,7 @@ export default async function HomePage({ params }: Params) {
   return (
     <>
       <JsonLd data={businessSchema(settings, locale, cheapest(cars))} />
-      <Hero />
+      <Hero priceFrom={cheapest(cars)} phone={settings.contacts.phoneE164} />
       {/* Advantages (left) and the three steps (right) side by side; stacked on phones. Both sections are
           row subgrids, so the two lists start on the same line whatever the heading lengths. */}
       <div className="container-site grid gap-20 py-24 md:py-32 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-0 xl:gap-x-20">

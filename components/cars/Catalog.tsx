@@ -128,32 +128,37 @@ export function Catalog({ cars, categories, cards, today }: Props) {
         onSubmit={(e) => e.preventDefault()}
         className="grid gap-6 rounded-card border border-line bg-surface p-5 md:p-6 lg:grid-cols-[1.3fr_1.4fr_1fr_0.9fr]"
       >
-        <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 text-xs font-semibold tracking-[0.14em] text-muted uppercase">{t("category")}</legend>
-          <div className="flex flex-wrap gap-2">
-            {[{ slug: "all", name: t("allCategories"), count: cars.length }, ...categories].map((c) => (
-              <label
-                key={c.slug}
-                className={cn(
-                  "cursor-pointer rounded-pill border px-3.5 py-2 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-amber",
-                  filters.category === c.slug
-                    ? "border-amber bg-amber text-on-amber"
-                    : "border-line text-muted hover:border-line-strong hover:text-fg",
-                )}
-              >
-                <input
-                  type="radio"
-                  name="category"
-                  value={c.slug}
-                  checked={filters.category === c.slug}
-                  onChange={() => update({ category: c.slug })}
-                  className="sr-only"
-                />
-                {c.name} <span className="tabular-nums">({c.count})</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        {/* The class filter only makes sense with more than one class in the fleet. */}
+        {categories.length > 1 && (
+          <fieldset className="flex flex-col gap-2">
+            <legend className="mb-2 text-xs font-semibold tracking-[0.14em] text-muted uppercase">
+              {t("category")}
+            </legend>
+            <div className="flex flex-wrap gap-2">
+              {[{ slug: "all", name: t("allCategories"), count: cars.length }, ...categories].map((c) => (
+                <label
+                  key={c.slug}
+                  className={cn(
+                    "cursor-pointer rounded-pill border px-3.5 py-2 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-amber",
+                    filters.category === c.slug
+                      ? "border-amber bg-amber text-on-amber"
+                      : "border-line text-muted hover:border-line-strong hover:text-fg",
+                  )}
+                >
+                  <input
+                    type="radio"
+                    name="category"
+                    value={c.slug}
+                    checked={filters.category === c.slug}
+                    onChange={() => update({ category: c.slug })}
+                    className="sr-only"
+                  />
+                  {c.name} <span className="tabular-nums">({c.count})</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
 
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-2 text-xs font-semibold tracking-[0.14em] text-muted uppercase">{t("dates")}</legend>

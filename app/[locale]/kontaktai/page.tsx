@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { PageHero } from "@/components/layout/PageHero";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Reveal } from "@/components/ui/Reveal";
 import { getPublishedCars } from "@/lib/data/cars";
@@ -26,7 +25,7 @@ export default async function ContactsPage({ params }: Params) {
   const t = await getTranslations("pages.contacts");
   const tf = await getTranslations("footer");
   const [settings, cars] = await Promise.all([getPublicSettings(), getPublishedCars()]);
-  const prices = cars.map((c) => c.fromPerDay).filter((p): p is number => p !== null);
+  const prices = cars.map((c) => c.fromPerWeek).filter((p): p is number => p !== null);
   const { company } = settings;
   // Empty requisites (not filled in admin yet) are simply not shown.
   const requisites = (
@@ -41,8 +40,8 @@ export default async function ContactsPage({ params }: Params) {
   return (
     <>
       <JsonLd data={businessSchema(settings, locale, prices.length > 0 ? Math.min(...prices) : null)} />
-      <PageHero eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
-      <ContactSection contacts={settings.contacts} hours={settings.openingHours} locale={locale} />
+      {/* No page hero (owner's request): the contact section itself opens the page with the H1. */}
+      <ContactSection contacts={settings.contacts} hours={settings.openingHours} locale={locale} headingAs="h1" />
       <section className="container-site pb-8">
         <Reveal className="grid gap-6 rounded-card border border-line bg-surface p-7 text-sm md:grid-cols-4">
           {requisites.map(([label, value]) => (

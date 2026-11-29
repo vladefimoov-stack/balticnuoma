@@ -1,10 +1,17 @@
 # Baltic Nuoma — architecture & conventions
 
 Car rental website for **Baltic Nuoma** (office: Birutės g. 14, LT-91204 Klaipėda, Lithuania).
-**Positioning (owner's decision, overrides the original brief): rentals of cars of every class
-for personal use** — economy today (5 × Toyota Prius). Premium & luxury are not planned in the near
-future (owner, 2026-11), so the public copy talks about economy cars ("Jūsų ekonomija", unlimited
-mileage); every data model, filter and UI must still support all classes.
+**Positioning (owner, 2026-11-29): car rental for Bolt drivers in Klaipėda.** Copy rules:
+
+- "Bolt" only descriptively ("automobilių nuoma Bolt vairuotojams", "darbui su Bolt") — no Bolt logo,
+  no Bolt brand green, never "oficialus partneris" (no such agreement).
+- Never name the car model or year in marketing copy (the fleet may change): "taupūs automobiliai".
+  Car titles / specs come from the database and are fine.
+- Nothing about driver permits (LTSA, individuali veikla, licence country) or how the driver works with
+  Bolt (own account vs fleet) — that's between the driver and Bolt.
+- The headline price is per week (`fromPerWeek`); the public site offers no hourly rentals
+  (`PUBLIC_HOURLY_RENTALS`, `lib/config/rentals.ts`).
+- Every data model, filter and UI still supports all car classes.
 
 **Contacts (owner, 2026-11):** no WhatsApp as a company contact anywhere on the site (phone, email,
 optional Telegram only). The office at **Birutės g. 14** is open (owner, 2026-11-29). The switch
@@ -12,9 +19,9 @@ optional Telegram only). The office at **Birutės g. 14** is open (owner, 2026-1
 directions and a map pin; when off, the site says "Biuras laikinai uždarytas", the terms say "handover at
 an agreed place" and the map shows the city without a pin.
 
-**No ride-hailing / taxi content anywhere for now** — no Bolt, "pavežėjimas", passenger-transport
-permits, earnings, platform questions in forms. The taxi offering will be revisited as a separate
-project after launch (`bookings.platform_driver` is kept, nullable, for that).
+**Passenger transport:** the terms and the rental agreement allow carrying passengers via Bolt (other
+platforms by prior agreement). No earnings promises anywhere (misleading-advertising risk).
+`bookings.platform_driver` (nullable) is unused.
 
 **Requests don't hold the car (owner's decision, overrides the brief):** a booking sent from the
 website is only a request (`pending`). Its dates stay free in the public calendar and other visitors
@@ -78,7 +85,7 @@ app/
   [locale]/             PUBLIC SITE — <html> lives in [locale]/layout.tsx
     layout.tsx          fonts, NextIntlClientProvider (client namespaces only), Navbar, Footer, FloatingContacts
     page.tsx            home
-    automobiliai/ salygos/ kontaktai/ privatumo-politika/ slapukai/   (no separate prices page —
+    automobiliai/ salygos/ kontaktai/ privatumo-politika/ slapukai/   (kontaktai has no PageHero; no separate prices page —
                         removed by the owner; /kainos redirects to /automobiliai). The 3 legal pages are
                         createLegalPage() routes with texts in content/legal/
     [...rest]/page.tsx  → notFound() so unknown URLs get the localized 404
@@ -117,6 +124,7 @@ i18n/                   routing.ts (locales + localized pathnames), navigation.t
 messages/               lt.json (source of truth), en.json
 lib/
   config/site.ts        compile-time fallbacks (phone, address, geo, site URL); requisites live in settings.company
+  config/rentals.ts     PUBLIC_HOURLY_RENTALS (false: hourly is staff-only — widget, tariff list, submitBooking)
   seo/                  urls.ts (localizedPath, absoluteUrl, alternatesFor), metadata.ts (pageMetadata, OG
                         sizes), schema.ts (AutoRental / Car + Offer / BreadcrumbList JSON-LD), og-image.tsx
                         (next/og cards; fonts/ = merged Unbounded + Manrope WOFF, OFL)
@@ -131,7 +139,7 @@ lib/
   db/json.ts            zod contracts for JSONB columns + resolvePricing / resolveRentalRules
   data/                 server-only cached reads: settings.ts (getPublicSettings), cars.ts
                         (getPublishedCars, getCarBySlug, getCategories, pick()), defaults.ts, cache.ts
-  pricing/display.ts    "from" price, per-day equivalent, savings %
+  pricing/display.ts    "from" price per day / per week (headline), per-day equivalent, savings %
   pricing/calculate.ts  booking quote: quoteDays (cheapest of daily / weekly / long-term), quoteHours
   booking/              schema.ts (zod: selection + customer, error codes), selection.ts (interval,
                         quote, timing checks), availability.ts (Vilnius day maths, free hourly slots),
@@ -243,7 +251,7 @@ middleware.ts           /admin → Supabase session refresh + login gate (X-Robo
   one merged file per weight — Satori doesn't fall back between files of one family.
 - `robots.ts`: preview deployments (`VERCEL_ENV != production`) disallow everything. `/api/og/` stays
   crawlable for link previews. Search Console: `GOOGLE_SITE_VERIFICATION` (or DNS, `docs/SEO_SETUP.md`).
-- No taxi / ride-hailing keywords anywhere (brief's «Bolt», «pavežėjams» keywords are dropped).
+- Keywords target Bolt drivers in Klaipėda («automobilių nuoma Bolt vairuotojams»); `priceRange` / meta use the weekly price.
 - Legal texts are drafts (`<!-- ЧЕРНОВИК: требует юридической проверки -->` is emitted on each page).
   Edit `content/legal/*.{lt,en}.tsx`, then bump `LEGAL_UPDATED`. Requisites come from admin →
   Nustatymai → Įmonės rekvizitai; empty ones render as amber `[…]` placeholders (footer hides them).
@@ -271,7 +279,8 @@ middleware.ts           /admin → Supabase session refresh + login gate (X-Robo
 - Success is shown in a popup (`SuccessDialog`, native modal `<dialog>`); the widget goes back to the
   calendar. The manager email says how many other pending requests overlap the dates.
 - Day rentals select **first..last day inclusive**; the period is `[first 00:00, last+1 00:00)`
-  Vilnius. Hourly rentals: one day, start 7:00…, end ≤ 24:00, start ≥ now + 1 h. A day with hourly
+  Vilnius. Hourly rentals (staff-only since 2026-11-29, see `PUBLIC_HOURLY_RENTALS`): one day, start 7:00…,
+  end ≤ 24:00, start ≥ now + 1 h. A day with hourly
   bookings is `partial` (half red) and can't be part of a day rental.
 - `price_breakdown` stores `{ version: 1, currency, selection, quote }` — enough to rebuild emails
   and the admin view later. Booking reference = `bookingNumber(number)` → `BN-000123`.

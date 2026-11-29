@@ -5,7 +5,7 @@ import { getPublicSettings } from "@/lib/data/settings";
 import type { RentalRules } from "@/lib/db/json";
 
 /** Date of the current wording of the legal pages (shown as "Atnaujinta …"). Bump when texts change. */
-export const LEGAL_UPDATED = "2026-11-26";
+export const LEGAL_UPDATED = "2026-11-29";
 
 /** Everything the legal texts interpolate. Empty requisites become visible placeholders. */
 export type LegalContext = {

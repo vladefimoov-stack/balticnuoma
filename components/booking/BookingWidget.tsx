@@ -28,6 +28,7 @@ import type { BookingErrorCode, Customer, CustomerField, CustomerInput, Selectio
 import { BOOKING_HORIZON_DAYS, quoteSelection } from "@/lib/booking/selection";
 import { addDaysIso, vilniusToday } from "@/lib/dates";
 import type { Pricing, RentalRules } from "@/lib/db/json";
+import { PUBLIC_HOURLY_RENTALS } from "@/lib/config/rentals";
 import { availableModes, type QuoteResult } from "@/lib/pricing/calculate";
 import { getLenis } from "@/lib/motion/lenis";
 import { cn } from "@/lib/utils/cn";
@@ -77,7 +78,8 @@ export function BookingWidget({ locale, car, contacts }: Props) {
   const tt = useTranslations("tariffs");
   const today = useVilniusToday();
   const maxDate = today ? addDaysIso(today, BOOKING_HORIZON_DAYS) : null;
-  const modes = availableModes(car.pricing, car.rules);
+  const tariffModes = availableModes(car.pricing, car.rules);
+  const modes = { days: tariffModes.days, hourly: tariffModes.hourly && PUBLIC_HOURLY_RENTALS };
 
   const [mode, setMode] = useState<Mode>(modes.days ? "days" : "hourly");
   /** No tariff enabled (settings / category / car): don't offer a mode the server would reject. */

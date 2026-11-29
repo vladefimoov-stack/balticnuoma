@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import type { Pricing } from "@/lib/db/json";
+import { PUBLIC_HOURLY_RENTALS } from "@/lib/config/rentals";
 import { perDayEquivalent } from "@/lib/pricing/display";
 import { cn } from "@/lib/utils/cn";
 
@@ -17,7 +18,7 @@ export async function TariffList({ pricing, deposit, className }: TariffListProp
   const tc = await getTranslations("cars");
   const tariffs: Tariff[] = [];
 
-  if (pricing.hourly.enabled) {
+  if (pricing.hourly.enabled && PUBLIC_HOURLY_RENTALS) {
     tariffs.push({
       key: "hourly",
       name: t("hourly"),

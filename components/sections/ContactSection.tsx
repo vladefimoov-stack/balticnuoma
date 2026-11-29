@@ -5,6 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/lib/config/site";
 import type { Contacts, OpeningHours } from "@/lib/data/defaults";
+import { cn } from "@/lib/utils/cn";
 
 type Props = { contacts: Contacts; hours: OpeningHours; locale: string; headingAs?: "h1" | "h2" };
 
@@ -17,7 +18,14 @@ export async function ContactSection({ contacts, hours, locale, headingAs = "h2"
     : { query: site.address.city, title: t("mapCityTitle"), zoom: 12, badge: tc("officeClosed") };
 
   return (
-    <section id="kontaktai" className="container-site grid gap-12 py-24 md:py-32 lg:grid-cols-2 lg:gap-16">
+    <section
+      id="kontaktai"
+      className={cn(
+        "container-site grid gap-12 py-24 md:py-32 lg:grid-cols-2 lg:gap-16",
+        // As the first block of the contacts page it also clears the fixed navbar.
+        headingAs === "h1" && "pt-32 md:pt-40",
+      )}
+    >
       <div className="flex flex-col gap-10">
         <SectionHeading
           as={headingAs}

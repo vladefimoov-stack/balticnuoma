@@ -16,7 +16,7 @@ import {
   type RentalRules,
 } from "@/lib/db/json";
 import { cleanHtml } from "@/lib/content/html";
-import { fromPricePerDay } from "@/lib/pricing/display";
+import { fromPricePerDay, fromPricePerWeek } from "@/lib/pricing/display";
 import { isSupabaseConfigured, storagePublicUrl } from "@/lib/supabase/env";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { BodyType } from "@/lib/supabase/types";
@@ -67,6 +67,8 @@ export type CarListItem = {
   deposit: number;
   rules: RentalRules;
   fromPerDay: number | null;
+  /** Headline price for drivers ("from … € / week"). */
+  fromPerWeek: number | null;
   sort: number;
 };
 
@@ -163,6 +165,7 @@ async function toListItem(row: ListRow): Promise<CarListItem> {
     deposit,
     rules,
     fromPerDay: fromPricePerDay(pricing),
+    fromPerWeek: fromPricePerWeek(pricing),
     sort: row.sort,
   };
 }

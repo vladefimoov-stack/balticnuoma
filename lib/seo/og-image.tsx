@@ -265,11 +265,11 @@ export async function renderCarOgImage(car: CarListItem, locale: Locale) {
             paddingTop: 24,
           }}
         >
-          {car.fromPerDay !== null ? (
+          {car.fromPerWeek !== null ? (
             <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
               <span style={{ fontSize: 26, color: COLORS.muted }}>{t("from")}</span>
-              <span style={{ fontFamily: "Unbounded", fontSize: 60, fontWeight: 600 }}>{car.fromPerDay} €</span>
-              <span style={{ fontSize: 26, color: COLORS.muted }}>/ {t("day")}</span>
+              <span style={{ fontSize: 60, fontWeight: 700 }}>{car.fromPerWeek} €</span>
+              <span style={{ fontSize: 26, color: COLORS.muted }}>/ {t("week")}</span>
             </div>
           ) : (
             <span style={{ fontSize: 26, color: COLORS.muted }}>{t("priceOnRequest")}</span>

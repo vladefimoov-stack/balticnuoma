@@ -84,8 +84,8 @@ const terms: LegalDocument = (ctx) => [
     body: (
       <>
         <p>
-          The price is calculated from the tariffs shown on the car’s page (hourly, daily, weekly or long-term). When
-          several tariffs fit the rental period, the most favourable one is applied.
+          The price is calculated from the tariffs shown on the car’s page (daily, weekly or long-term). When several
+          tariffs fit the rental period, the most favourable one is applied.
         </p>
         <p>
           The price includes compulsory motor third-party liability insurance and scheduled maintenance. There is no
@@ -185,9 +185,17 @@ const terms: LegalDocument = (ctx) => [
             take part in races or training, give driving lessons, drive off-road or tow other vehicles or trailers;
           </li>
           <li>sublet the car or let persons not named in the agreement drive it;</li>
-          <li>use the car for courier services or other commercial activities without the Lessor’s written consent;</li>
+          <li>
+            use the car for courier services or other commercial activities without the Lessor’s written consent
+            (carrying passengers via Bolt is allowed — see below);
+          </li>
           <li>take the car outside Lithuania without a separate written agreement with the Lessor.</li>
         </ul>
+        <p>
+          The car may be used to carry passengers via the Bolt platform. The renter is responsible for the taxes and
+          fines related to this activity and for following the platform’s rules. Working with other platforms is allowed
+          only by prior agreement with the Lessor.
+        </p>
         <p>
           If a warning light comes on or a fault appears, tell us immediately and stop driving if continuing could
           damage the car. Repairing the car without the Lessor’s consent is prohibited. For long-term rentals, the

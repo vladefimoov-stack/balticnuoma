@@ -86,8 +86,8 @@ const terms: LegalDocument = (ctx) => [
     body: (
       <>
         <p>
-          Kaina skaičiuojama pagal prie automobilio nurodytus tarifus (valandinį, paros, savaitės ar ilgalaikės nuomos).
-          Kai nuomos trukmei tinka keli tarifai, taikomas palankiausias.
+          Kaina skaičiuojama pagal prie automobilio nurodytus tarifus (paros, savaitės ar ilgalaikės nuomos). Kai nuomos
+          trukmei tinka keli tarifai, taikomas palankiausias.
         </p>
         <p>
           Į kainą įskaičiuotas privalomasis transporto priemonių valdytojų civilinės atsakomybės draudimas ir planinė
@@ -191,9 +191,17 @@ const terms: LegalDocument = (ctx) => [
             priekabas;
           </li>
           <li>subnuomoti automobilį ar leisti jį vairuoti sutartyje nenurodytiems asmenims;</li>
-          <li>naudoti automobilį kurjerių paslaugoms ar kitai komercinei veiklai be raštiško Nuomotojo sutikimo;</li>
+          <li>
+            naudoti automobilį kurjerių paslaugoms ar kitai komercinei veiklai be raštiško Nuomotojo sutikimo (keleivių
+            vežimas per Bolt leidžiamas — žr. žemiau);
+          </li>
           <li>išvykti už Lietuvos ribų be atskiro rašytinio susitarimo su Nuomotoju.</li>
         </ul>
+        <p>
+          Automobilį leidžiama naudoti keleiviams vežti per Bolt platformą. Už su šia veikla susijusius mokesčius,
+          baudas ir platformos taisyklių laikymąsi atsako nuomininkas. Dirbti su kitomis platformomis galima tik iš
+          anksto suderinus su Nuomotoju.
+        </p>
         <p>
           Užsidegus įspėjamajai lemputei ar pastebėjus gedimą, nedelsdami praneškite mums ir nevažiuokite toliau, jei
           tai gali pakenkti automobiliui. Remontuoti automobilį be Nuomotojo sutikimo draudžiama. Ilgalaikės nuomos

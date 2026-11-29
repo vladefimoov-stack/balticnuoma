@@ -15,7 +15,7 @@ export const BUSINESS_ID = absoluteUrl("/#business");
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 /** `AutoRental` (a LocalBusiness) — home and contacts pages. */
-export function businessSchema(settings: PublicSettings, locale: Locale, fromPerDay: number | null) {
+export function businessSchema(settings: PublicSettings, locale: Locale, fromPerWeek: number | null) {
   const { contacts, openingHours, company } = settings;
   return {
     "@context": "https://schema.org",
@@ -48,8 +48,8 @@ export function businessSchema(settings: PublicSettings, locale: Locale, fromPer
       closes: row.closes,
     })),
     currenciesAccepted: "EUR",
-    ...(fromPerDay !== null && {
-      priceRange: locale === "en" ? `from €${fromPerDay}/day` : `nuo ${fromPerDay} €/parą`,
+    ...(fromPerWeek !== null && {
+      priceRange: locale === "en" ? `from €${fromPerWeek}/week` : `nuo ${fromPerWeek} €/savaitę`,
     }),
     ...(contacts.telegramUrl && { sameAs: [contacts.telegramUrl] }),
   };
