@@ -79,7 +79,7 @@ export function UsersManager({ users, meId }: { users: UserRow[]; meId: string }
                       disabled={pending}
                       aria-label={`Ištrinti ${u.email}`}
                       onClick={() => window.confirm(`Ištrinti naudotoją ${u.email}?`) && run(() => deleteUser(u.id))}
-                      className="hover:text-busy"
+                      className="hover:text-busy-ink"
                     >
                       <Trash2 className="size-4" aria-hidden />
                     </Button>

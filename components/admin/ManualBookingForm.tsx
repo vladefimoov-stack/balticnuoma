@@ -315,7 +315,7 @@ export function ManualBookingForm({ cars, defaults, emailsEnabled }: Props) {
               <>
                 {taken.length > 0 ? (
                   <div className="flex flex-col gap-2 rounded-xl border border-busy/35 bg-busy/10 p-3 text-sm">
-                    <p className="flex items-center gap-2 font-semibold text-busy">
+                    <p className="flex items-center gap-2 font-semibold text-busy-ink">
                       <AlertTriangle className="size-4" aria-hidden /> Datos užimtos
                     </p>
                     {taken.map((c, i) => (
@@ -332,13 +332,13 @@ export function ManualBookingForm({ cars, defaults, emailsEnabled }: Props) {
                     ))}
                   </div>
                 ) : (
-                  <p className="flex items-center gap-2 text-sm text-free">
+                  <p className="flex items-center gap-2 text-sm text-free-ink">
                     <CheckCircle2 className="size-4" aria-hidden /> Datos laisvos
                   </p>
                 )}
                 {requests.length > 0 && (
                   <div className="flex flex-col gap-1.5 rounded-xl border border-pending/35 bg-pending/10 p-3 text-sm">
-                    <p className="flex items-center gap-2 font-semibold text-pending">
+                    <p className="flex items-center gap-2 font-semibold text-pending-ink">
                       <Users className="size-4" aria-hidden /> Užklausos šioms datoms ({requests.length})
                     </p>
                     {requests.map((c, i) => (
@@ -366,7 +366,7 @@ export function ManualBookingForm({ cars, defaults, emailsEnabled }: Props) {
                     </>
                   ) : (
                     preview.quote.ok === false && (
-                      <p className="text-pending">
+                      <p className="text-pending-ink">
                         Pagal tarifus apskaičiuoti negalima:{" "}
                         {QUOTE_PROBLEM[preview.quote.reason] ?? preview.quote.reason}. Įveskite kainą žemiau.
                       </p>

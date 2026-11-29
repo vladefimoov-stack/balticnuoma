@@ -3,6 +3,7 @@ import { addDaysIso, vilniusDayStart, vilniusToday } from "@/lib/dates";
 import { DEFAULT_PRICING, DEFAULT_RENTAL_RULES } from "@/lib/data/defaults";
 import { pricingSchema, rentalRulesSchema, resolveCarTerms } from "@/lib/db/json";
 import { parseRange, rangeLiteral, type Range } from "@/lib/db/range";
+import { publicPricing } from "@/lib/config/rentals";
 import { availableModes } from "@/lib/pricing/calculate";
 import type { Staff } from "./auth";
 import { dayBoundsOf, isWholeDays } from "./format";
@@ -87,8 +88,9 @@ export async function getDashboard(db: Db) {
         carRules: car.rental_rules,
         carDeposit: car.deposit,
       });
-      const modes = availableModes(resolved.pricing, resolved.rules);
-      return !modes.days && !modes.hourly;
+      // What the website can actually sell: weeks / long-term only.
+      const modes = availableModes(publicPricing(resolved.pricing), resolved.rules);
+      return !modes.days;
     })
     .map((car) => ({ id: car.id, title: car.title_lt }));
 

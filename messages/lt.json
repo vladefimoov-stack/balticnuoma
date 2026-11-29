@@ -194,7 +194,8 @@
     "perDayEquivalent": "≈ {price, number} € per parą",
     "fromWeeks": "Nuo {count} savaičių",
     "deposit": "Užstatas",
-    "depositNote": "Grąžinamas grąžinus automobilį"
+    "depositNote": "Grąžinamas grąžinus automobilį",
+    "minWeek": "Mažiausiai 1 savaitė"
   },
   "rules": {
     "minAge": "Vairuotojo amžius nuo {age} metų",
@@ -230,7 +231,7 @@
       },
       "flexible": {
         "title": "Lanksti nuomos trukmė",
-        "text": "Nuo vienos dienos iki kelių mėnesių — kuo ilgiau nuomojatės, tuo pigesnė savaitė."
+        "text": "Nuo savaitės iki kelių mėnesių — kuo ilgiau nuomojatės, tuo pigesnė savaitė."
       },
       "fast": {
         "title": "Pradėkite dirbti jau rytoj",
@@ -322,7 +323,7 @@
       },
       "extend": {
         "q": "Kaip pratęsti nuomą?",
-        "a": "Susisiekite su mumis prieš baigiantis nuomos laikotarpiui. Jei automobilis laisvas, pratęsime nuomą ir perskaičiuosime kainą pagal palankiausią tarifą."
+        "a": "Susisiekite su mumis prieš baigiantis nuomos laikotarpiui. Jei automobilis laisvas, pratęsime nuomą dar savaitei ar ilgiau ir perskaičiuosime kainą pagal palankiausią tarifą."
       },
       "personalUse": {
         "q": "Ar automobiliu galima naudotis ir asmeniniams reikalams?",
@@ -406,7 +407,7 @@
   },
   "booking": {
     "title": "Rezervacija",
-    "intro": "Pasirinkite datas kalendoriuje — kaina apskaičiuojama iš karto.",
+    "intro": "Pasirinkite trukmę ir pradžios dieną — kaina apskaičiuojama iš karto.",
     "modeLabel": "Nuomos būdas",
     "modeDays": "Paromis",
     "modeHourly": "Valandomis",
@@ -428,10 +429,10 @@
       "dayPartial": "dalinai užimta",
       "dayUnavailable": "negalima rinktis"
     },
-    "hintStart": "Pasirinkite pirmą nuomos dieną.",
+    "hintStart": "Pasirinkite nuomos pradžios dieną kalendoriuje.",
     "hintEnd": "Pasirinkite paskutinę nuomos dieną arba spauskite tą pačią — vienai parai.",
     "hintDay": "Pasirinkite dieną.",
-    "rangeBusy": "Tarp pasirinktų dienų yra užimtų. Pasirinkite kitas datas.",
+    "rangeBusy": "Šiuo laikotarpiu automobilis jau užimtas. Pasirinkite kitą pradžios dieną arba trumpesnę trukmę.",
     "clear": "Išvalyti",
     "startHour": "Pradžia",
     "hoursCount": "Trukmė",
@@ -440,7 +441,8 @@
     "freeSlots": "Laisvi pradžios laikai",
     "duration": {
       "days": "{count, plural, one {# para} few {# paros} other {# parų}}",
-      "hours": "{count, plural, one {# valanda} few {# valandos} other {# valandų}}"
+      "hours": "{count, plural, one {# valanda} few {# valandos} other {# valandų}}",
+      "weeks": "{count, plural, one {# savaitė} few {# savaitės} other {# savaičių}}"
     },
     "lines": {
       "hours": "{count} val. × {price}",
@@ -499,7 +501,8 @@
       "license": "Šiam automobiliui reikalingas ne mažesnis kaip {min} m. vairavimo stažas.",
       "car_not_found": "Šis automobilis šiuo metu nerezervuojamas.",
       "unavailable": "Internetinė rezervacija laikinai neveikia. Paskambinkite arba parašykite mums.",
-      "network": "Nepavyko išsiųsti. Patikrinkite ryšį ir bandykite dar kartą."
+      "network": "Nepavyko išsiųsti. Patikrinkite ryšį ir bandykite dar kartą.",
+      "whole_weeks": "Automobiliai nuomojami tik visomis savaitėmis. Pasirinkite trukmę savaitėmis."
     },
     "success": {
       "title": "Užklausa išsiųsta!",
@@ -508,7 +511,10 @@
       "emailCopy": "Užklausos kopiją išsiuntėme adresu {email}.",
       "close": "Gerai"
     },
-    "contactAlt": "Norite greičiau? Paskambinkite:"
+    "contactAlt": "Norite greičiau? Paskambinkite:",
+    "weeksLabel": "Nuomos trukmė",
+    "weeksOption": "{count, plural, one {# savaitė} few {# savaitės} other {# savaičių}}",
+    "monthsApprox": "≈ {count} mėn."
   },
   "emails": {
     "brandTagline": "Automobilių nuoma Bolt vairuotojams",

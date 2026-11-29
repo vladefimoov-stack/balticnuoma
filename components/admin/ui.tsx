@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils/cn";
 /* Small building blocks of the admin panel (server-safe, no hooks). */
 
 export const adminInput =
-  "h-11 w-full rounded-xl border border-line-strong bg-bg/70 px-3.5 text-sm text-fg [color-scheme:dark] transition-colors placeholder:text-muted/60 hover:border-white/25 focus:border-amber focus:outline-none disabled:opacity-60 aria-[invalid=true]:border-busy/80";
+  "h-11 w-full rounded-xl border border-line-strong bg-bg/70 px-3.5 text-sm text-fg transition-colors placeholder:text-muted/60 hover:border-fg/25 focus:border-amber focus:outline-none disabled:opacity-60 aria-[invalid=true]:border-busy/80";
 
 export const adminLabel = "text-xs font-medium tracking-wide text-muted";
 
@@ -59,10 +59,10 @@ export const BOOKING_STATUS_LABEL: Record<BookingStatus, string> = {
 };
 
 const BOOKING_STATUS_CLASS: Record<BookingStatus, string> = {
-  pending: "bg-pending/15 text-pending ring-pending/30",
-  confirmed: "bg-free/15 text-free ring-free/30",
-  rejected: "bg-busy/15 text-busy ring-busy/30",
-  cancelled: "bg-blocked/20 text-silver ring-blocked/40",
+  pending: "bg-pending/15 text-pending-ink ring-pending/30",
+  confirmed: "bg-free/15 text-free-ink ring-free/30",
+  rejected: "bg-busy/15 text-busy-ink ring-busy/30",
+  cancelled: "bg-blocked/15 text-muted ring-blocked/40",
 };
 
 export function BookingStatusBadge({ status, className }: { status: BookingStatus; className?: string }) {
@@ -88,10 +88,10 @@ export const CAR_STATUS_LABEL: Record<CarStatus, string> = {
 };
 
 const CAR_STATUS_CLASS: Record<CarStatus, string> = {
-  draft: "bg-white/5 text-muted ring-line-strong",
-  published: "bg-free/15 text-free ring-free/30",
-  hidden: "bg-blocked/20 text-silver ring-blocked/40",
-  maintenance: "bg-pending/15 text-pending ring-pending/30",
+  draft: "bg-fg/5 text-muted ring-line-strong",
+  published: "bg-free/15 text-free-ink ring-free/30",
+  hidden: "bg-blocked/15 text-muted ring-blocked/40",
+  maintenance: "bg-pending/15 text-pending-ink ring-pending/30",
 };
 
 export function CarStatusBadge({ status }: { status: CarStatus }) {
@@ -118,7 +118,7 @@ export function Notice({
   className?: string;
 }) {
   const tones = {
-    info: "border-line-strong bg-white/[0.03] text-fg",
+    info: "border-line-strong bg-surface text-fg",
     success: "border-free/30 bg-free/10 text-fg",
     warning: "border-pending/35 bg-pending/10 text-fg",
     error: "border-busy/35 bg-busy/10 text-fg",

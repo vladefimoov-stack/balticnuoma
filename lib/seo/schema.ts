@@ -99,20 +99,20 @@ export function carSchema(car: CarDetail, locale: Locale, description: string) {
     ...(specs.transmission && { vehicleTransmission: specs.transmission === "manual" ? "Manual" : "Automatic" }),
     ...(specs.seats && { seatingCapacity: specs.seats }),
     ...(specs.doors && { numberOfDoors: specs.doors }),
-    ...(car.fromPerDay !== null && {
+    ...(car.fromPerWeek !== null && {
       offers: {
         "@type": "Offer",
         url,
-        price: car.fromPerDay,
+        price: car.fromPerWeek,
         priceCurrency: "EUR",
         availability: "https://schema.org/InStock",
         businessFunction: "http://purl.org/goodrelations/v1#LeaseOut",
         priceSpecification: {
           "@type": "UnitPriceSpecification",
-          price: car.fromPerDay,
+          price: car.fromPerWeek,
           priceCurrency: "EUR",
-          unitCode: "DAY",
-          referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "DAY" },
+          unitCode: "WEE",
+          referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "WEE" },
         },
         seller: { "@id": BUSINESS_ID },
       },

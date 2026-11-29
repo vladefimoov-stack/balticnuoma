@@ -20,7 +20,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           {isSupabaseConfigured ? (
             <LoginForm next={safeNextPath(next)} />
           ) : (
-            <p className="text-sm text-busy">Supabase nesukonfigūruotas — prisijungti negalima.</p>
+            <p className="text-sm text-busy-ink">Supabase nesukonfigūruotas — prisijungti negalima.</p>
           )}
         </div>
         <p className="text-center text-xs text-muted">

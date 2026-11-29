@@ -46,8 +46,8 @@ export function RichTextEditor({ id, label, value, onChange, placeholder }: Prop
       onMouseDown={(e) => e.preventDefault()}
       onClick={run ?? (() => exec(command))}
       className={cn(
-        "grid size-8 place-items-center rounded-lg text-muted transition-colors hover:bg-white/5 hover:text-fg",
-        active[command] && "bg-amber/15 text-amber",
+        "grid size-8 place-items-center rounded-lg text-muted transition-colors hover:bg-fg/5 hover:text-fg",
+        active[command] && "bg-amber/15 text-amber-strong",
       )}
     >
       {icon}

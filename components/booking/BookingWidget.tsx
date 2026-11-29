@@ -28,7 +28,7 @@ import type { BookingErrorCode, Customer, CustomerField, CustomerInput, Selectio
 import { BOOKING_HORIZON_DAYS, quoteSelection } from "@/lib/booking/selection";
 import { addDaysIso, vilniusToday } from "@/lib/dates";
 import type { Pricing, RentalRules } from "@/lib/db/json";
-import { PUBLIC_HOURLY_RENTALS } from "@/lib/config/rentals";
+import { WEEK_OPTIONS } from "@/lib/config/rentals";
 import { availableModes, type QuoteResult } from "@/lib/pricing/calculate";
 import { getLenis } from "@/lib/motion/lenis";
 import { cn } from "@/lib/utils/cn";
@@ -78,8 +78,8 @@ export function BookingWidget({ locale, car, contacts }: Props) {
   const tt = useTranslations("tariffs");
   const today = useVilniusToday();
   const maxDate = today ? addDaysIso(today, BOOKING_HORIZON_DAYS) : null;
-  const tariffModes = availableModes(car.pricing, car.rules);
-  const modes = { days: tariffModes.days, hourly: tariffModes.hourly && PUBLIC_HOURLY_RENTALS };
+  // car.pricing is already the public one (lib/config/rentals.ts): weeks and months only.
+  const modes = availableModes(car.pricing, car.rules);
 
   const [mode, setMode] = useState<Mode>(modes.days ? "days" : "hourly");
   /** No tariff enabled (settings / category / car): don't offer a mode the server would reject. */
@@ -87,8 +87,10 @@ export function BookingWidget({ locale, car, contacts }: Props) {
   const [step, setStep] = useState<Step>("select");
   const [busy, setBusy] = useState<Interval[] | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
-  const [range, setRange] = useState<{ start: string | null; end: string | null }>({ start: null, end: null });
-  const [rangeError, setRangeError] = useState(false);
+  // Day rentals = a start day + a length in whole weeks; the last day follows from them.
+  const [start, setStart] = useState<string | null>(null);
+  const [weeks, setWeeks] = useState<number>(WEEK_OPTIONS[0]);
+  const end = start ? addDaysIso(start, weeks * 7 - 1) : null;
   const [hourly, setHourly] = useState<{ date: string | null; hours: number; startHour: number | null }>({
     date: null,
     hours: car.pricing.hourly.min_hours,
@@ -123,6 +125,13 @@ export function BookingWidget({ locale, car, contacts }: Props) {
 
   const statusOf = useMemo(() => (busy ? (date: string) => dayStatus(date, busy) : null), [busy]);
 
+  /** Every day of the chosen weeks must be completely free. */
+  const rangeError = useMemo(() => {
+    if (!start || !end || !statusOf) return false;
+    for (let d = start; d <= end; d = addDaysIso(d, 1)) if (statusOf(d) !== "free") return true;
+    return false;
+  }, [start, end, statusOf]);
+
   // ── Selection ─────────────────────────────────────────────────────────────
   const hourOptions = useMemo(() => {
     const min = car.pricing.hourly.min_hours;
@@ -137,8 +146,8 @@ export function BookingWidget({ locale, car, contacts }: Props) {
 
   const selection: Selection | null =
     mode === "days"
-      ? range.start && range.end
-        ? { mode: "days", startDate: range.start, endDate: range.end }
+      ? start && end && !rangeError
+        ? { mode: "days", startDate: start, endDate: end }
         : null
       : hourly.date && hourly.startHour !== null
         ? { mode: "hourly", date: hourly.date, startHour: hourly.startHour, hours: hourly.hours }
@@ -159,26 +168,12 @@ export function BookingWidget({ locale, car, contacts }: Props) {
       setHourly((h) => ({ ...h, date, startHour: null }));
       return;
     }
-    setRangeError(false);
-    if (!range.start || range.end || date < range.start) {
-      setRange({ start: date, end: null });
-      return;
-    }
-    // Every day of a multi-day rental must be completely free.
-    for (let d = range.start; d <= date; d = addDaysIso(d, 1)) {
-      if (statusOf?.(d) !== "free") {
-        setRangeError(true);
-        setRange({ start: date, end: null });
-        return;
-      }
-    }
-    setRange({ start: range.start, end: date });
+    setStart(date);
   }
 
   function switchMode(next: Mode) {
     setMode(next);
     setProblem(null);
-    setRangeError(false);
   }
 
   function scrollToWidget() {
@@ -239,7 +234,7 @@ export function BookingWidget({ locale, car, contacts }: Props) {
         setResult({ number: res.number, email: res.emailed ? customer.email : null });
         setStep("select");
         form.reset();
-        setRange({ start: null, end: null });
+        setStart(null);
         setHourly((h) => ({ ...h, date: null, startHour: null }));
         void loadBusy();
         return;
@@ -323,6 +318,28 @@ export function BookingWidget({ locale, car, contacts }: Props) {
               </div>
             )}
 
+            {mode === "days" && (
+              <label className="flex flex-col gap-2">
+                <span className="text-sm text-muted">{t("weeksLabel")}</span>
+                <select
+                  id="bk-weeks"
+                  className={inputClass}
+                  value={weeks}
+                  onChange={(e) => {
+                    setWeeks(Number(e.target.value));
+                    setProblem(null);
+                  }}
+                >
+                  {WEEK_OPTIONS.map((n) => (
+                    <option key={n} value={n}>
+                      {t("weeksOption", { count: n })}
+                      {n % 4 === 0 ? ` · ${t("monthsApprox", { count: n / 4 })}` : ""}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+
             {today && maxDate ? (
               <BookingCalendar
                 key={mode}
@@ -331,9 +348,9 @@ export function BookingWidget({ locale, car, contacts }: Props) {
                 maxDate={maxDate}
                 statusOf={statusOf}
                 isSelectable={isSelectable}
-                start={mode === "days" ? range.start : hourly.date}
-                end={mode === "days" ? range.end : null}
-                rangePreview={mode === "days"}
+                start={mode === "days" ? start : hourly.date}
+                end={mode === "days" ? end : null}
+                rangePreview={false}
                 onSelect={selectDay}
               />
             ) : (
@@ -343,7 +360,7 @@ export function BookingWidget({ locale, car, contacts }: Props) {
             <Legend hourly={modes.hourly} />
 
             {loadFailed && (
-              <p className="flex flex-wrap items-center gap-3 text-sm text-busy" role="alert">
+              <p className="flex flex-wrap items-center gap-3 text-sm text-busy-ink" role="alert">
                 {t("calendar.loadError")}
                 <button
                   type="button"
@@ -358,14 +375,12 @@ export function BookingWidget({ locale, car, contacts }: Props) {
 
             <p className="text-sm text-muted empty:hidden" aria-live="polite">
               {rangeError ? (
-                <span className="text-busy" role="alert">
+                <span className="text-busy-ink" role="alert">
                   {t("rangeBusy")}
                 </span>
               ) : mode === "days" ? (
-                !range.start ? (
+                !start ? (
                   t("hintStart")
-                ) : !range.end ? (
-                  t("hintEnd")
                 ) : null
               ) : !hourly.date ? (
                 t("hintDay")
@@ -410,7 +425,7 @@ export function BookingWidget({ locale, car, contacts }: Props) {
                       ))}
                     </div>
                   ) : (
-                    <p className="text-sm text-busy">{t("noSlots")}</p>
+                    <p className="text-sm text-busy-ink">{t("noSlots")}</p>
                   )}
                 </fieldset>
               </div>
@@ -458,7 +473,9 @@ export function BookingWidget({ locale, car, contacts }: Props) {
                   <span className="text-sm font-semibold">{formatSelection(selection, locale)}</span>
                   <span className="text-xs text-muted">
                     {selection.mode === "days"
-                      ? t("duration.days", { count: quote.quote.days ?? 0 })
+                      ? (quote.quote.days ?? 0) % 7 === 0
+                        ? t("duration.weeks", { count: (quote.quote.days ?? 0) / 7 })
+                        : t("duration.days", { count: quote.quote.days ?? 0 })
                       : t("duration.hours", { count: selection.hours })}{" "}
                     · {tt(TARIFF_KEY[quote.quote.rentalType])}
                   </span>
@@ -708,7 +725,7 @@ function QuoteSummary(props: {
           </div>
         </>
       ) : (
-        <p className="text-sm text-busy">{props.problem}</p>
+        <p className="text-sm text-busy-ink">{props.problem}</p>
       )}
     </div>
   );
@@ -722,7 +739,7 @@ function Field(props: { id: string; label: ReactNode; error: string | null; chil
       </label>
       {props.children}
       {props.error && (
-        <p id={`${props.id}-error`} className="text-xs text-busy">
+        <p id={`${props.id}-error`} className="text-xs text-busy-ink">
           {props.error}
         </p>
       )}
@@ -750,7 +767,7 @@ function Checkbox({
         <span>{children}</span>
       </label>
       {error && (
-        <p id={`${id}-error`} className="pl-8 text-xs text-busy">
+        <p id={`${id}-error`} className="pl-8 text-xs text-busy-ink">
           {error}
         </p>
       )}

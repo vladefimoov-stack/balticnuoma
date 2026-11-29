@@ -238,7 +238,7 @@ export function SettingsForms({ initial }: { initial: SettingsValues }) {
                           }
                           className={cn(
                             "h-10 w-10 rounded-lg border text-xs font-semibold transition-colors",
-                            on ? "border-amber bg-amber/15 text-amber" : "border-line text-muted hover:text-fg",
+                            on ? "border-amber bg-amber/15 text-amber-strong" : "border-line text-muted hover:text-fg",
                           )}
                         >
                           {label}
@@ -269,7 +269,7 @@ export function SettingsForms({ initial }: { initial: SettingsValues }) {
                   type="button"
                   aria-label="Pašalinti eilutę"
                   onClick={() => setHours(hours.filter((_, k) => k !== i))}
-                  className="grid size-11 place-items-center rounded-xl border border-line text-muted hover:border-busy/50 hover:text-busy"
+                  className="grid size-11 place-items-center rounded-xl border border-line text-muted hover:border-busy/50 hover:text-busy-ink"
                 >
                   <Trash2 className="size-4" aria-hidden />
                 </button>

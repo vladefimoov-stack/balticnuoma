@@ -37,7 +37,7 @@ export function DeleteCarButton({
         disabled={pending}
         aria-label={`Ištrinti ${title}`}
         title={canDelete ? "Ištrinti" : "Ištrinti gali tik administratorius"}
-        className={compact ? "px-2.5 hover:text-busy" : "hover:border-busy/60 hover:text-busy"}
+        className={compact ? "px-2.5 hover:text-busy-ink" : "hover:border-busy/60 hover:text-busy-ink"}
         onClick={() => {
           if (!canDelete) {
             setResult(result ? null : { ok: false, error: NOT_ADMIN });

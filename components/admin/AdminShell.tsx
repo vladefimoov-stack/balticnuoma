@@ -62,7 +62,7 @@ export function AdminShell({ user, pendingCount, children }: Props) {
           aria-current={isActive(item.href) ? "page" : undefined}
           className={cn(
             "flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors",
-            isActive(item.href) ? "bg-amber/12 text-amber" : "text-muted hover:bg-white/[0.04] hover:text-fg",
+            isActive(item.href) ? "bg-amber/12 text-amber-strong" : "text-muted hover:bg-fg/[0.04] hover:text-fg",
           )}
         >
           <item.icon className="size-[18px] shrink-0" aria-hidden />
@@ -101,7 +101,7 @@ export function AdminShell({ user, pendingCount, children }: Props) {
             type="submit"
             aria-label="Atsijungti"
             title="Atsijungti"
-            className="grid size-10 place-items-center rounded-xl border border-line text-muted transition-colors hover:border-busy/50 hover:text-busy"
+            className="grid size-10 place-items-center rounded-xl border border-line text-muted transition-colors hover:border-busy/50 hover:text-busy-ink"
           >
             <LogOut className="size-4" aria-hidden />
           </button>

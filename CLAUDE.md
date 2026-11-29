@@ -9,8 +9,10 @@ Car rental website for **Baltic Nuoma** (office: Birutės g. 14, LT-91204 Klaip�
   Car titles / specs come from the database and are fine.
 - Nothing about driver permits (LTSA, individuali veikla, licence country) or how the driver works with
   Bolt (own account vs fleet) — that's between the driver and Bolt.
-- The headline price is per week (`fromPerWeek`); the public site offers no hourly rentals
-  (`PUBLIC_HOURLY_RENTALS`, `lib/config/rentals.ts`).
+- **Website rentals are whole weeks only** (owner, 2026-11-29): `publicPricing()` (`lib/config/rentals.ts`)
+  switches the hourly and daily tariffs off for visitors — car data (`lib/data/cars.ts`), the widget, the
+  tariff list and `submitBooking` (rejects anything but N × 7 days → `whole_weeks`). The headline price is
+  per week (`fromPerWeek`). Staff manual bookings keep every tariff; admin tariff editors say so.
 - Every data model, filter and UI still supports all car classes.
 
 **Contacts (owner, 2026-11):** no WhatsApp as a company contact anywhere on the site (phone, email,
@@ -124,7 +126,7 @@ i18n/                   routing.ts (locales + localized pathnames), navigation.t
 messages/               lt.json (source of truth), en.json
 lib/
   config/site.ts        compile-time fallbacks (phone, address, geo, site URL); requisites live in settings.company
-  config/rentals.ts     PUBLIC_HOURLY_RENTALS (false: hourly is staff-only — widget, tariff list, submitBooking)
+  config/rentals.ts     publicPricing() (website = weekly + long-term only), WEEK_OPTIONS for the widget
   seo/                  urls.ts (localizedPath, absoluteUrl, alternatesFor), metadata.ts (pageMetadata, OG
                         sizes), schema.ts (AutoRental / Car + Offer / BreadcrumbList JSON-LD), og-image.tsx
                         (next/og cards; fonts/ = merged Unbounded + Manrope WOFF, OFL)
@@ -244,7 +246,7 @@ middleware.ts           /admin → Supabase session refresh + login gate (X-Robo
   (`lib/seo/metadata.ts`): canonical + hreflang (lt / en / x-default) from `i18n/routing`, OG + Twitter
   with the site card `/api/og/{locale}` (car pages: `/api/og/{locale}/cars/{slug}`). New public routes:
   add them to `routing.ts`, `app/sitemap.ts` and give them `pageMetadata`.
-- JSON-LD: `AutoRental` (home + contacts, `@id` `/#business`), `Car` + daily `Offer` + `BreadcrumbList`
+- JSON-LD: `AutoRental` (home + contacts, `@id` `/#business`), `Car` + weekly `Offer` + `BreadcrumbList`
   (car page), `BreadcrumbList` (catalog) — builders in `lib/seo/schema.ts`, rendered with `<JsonLd>`.
 - OG cards are rendered by `next/og` (Satori): it can't read WebP, so the car cover goes through `sharp`
   (explicit dependency). Fonts are read from `lib/seo/fonts` (listed in `outputFileTracingIncludes`);
@@ -278,9 +280,9 @@ middleware.ts           /admin → Supabase session refresh + login gate (X-Robo
   `lib/booking/schema` (or `lib/db/json`) statically in public client components — types only.
 - Success is shown in a popup (`SuccessDialog`, native modal `<dialog>`); the widget goes back to the
   calendar. The manager email says how many other pending requests overlap the dates.
-- Day rentals select **first..last day inclusive**; the period is `[first 00:00, last+1 00:00)`
-  Vilnius. Hourly rentals (staff-only since 2026-11-29, see `PUBLIC_HOURLY_RENTALS`): one day, start 7:00…,
-  end ≤ 24:00, start ≥ now + 1 h. A day with hourly
+- Website rentals: a start day + a length from `WEEK_OPTIONS` (1–26 weeks; 4 weeks ≈ a month) → the
+  selection is still days mode, first..last day inclusive, period `[first 00:00, last+1 00:00)` Vilnius.
+  Hourly rentals (staff-only): one day, start 7:00…, end ≤ 24:00, start ≥ now + 1 h. A day with hourly
   bookings is `partial` (half red) and can't be part of a day rental.
 - `price_breakdown` stores `{ version: 1, currency, selection, quote }` — enough to rebuild emails
   and the admin view later. Booking reference = `bookingNumber(number)` → `BN-000123`.
@@ -343,16 +345,17 @@ manualPrice`, lines dropped). Default status confirmed (occupies at once, 23P01 
 Tokens are defined once in `app/globals.css` (`@theme`) and exposed both as Tailwind
 utilities and as CSS variables (read them from JS/WebGL with `getComputedStyle`).
 
-| Token                                              | Value                                         | Utility examples                         |
-| -------------------------------------------------- | --------------------------------------------- | ---------------------------------------- |
-| `--color-bg`                                       | `#F3F6F4` grey-green page                     | `bg-bg`                                  |
-| `--color-surface` / `--color-surface-2`            | `#FFFFFF` / `#E7EDE9`                         | `bg-surface`                             |
-| `--color-fg` / `--color-muted`                     | `#111A15` / `#526159`                         | `text-fg`, `text-muted`                  |
-| `--color-line` / `--color-line-strong`             | ink 10% / 18%                                 | `border-line` (1px dividers)             |
-| `--color-amber` (+`-soft`, `-strong`)              | `#0B7A4B` emerald (the accent; old name kept) | CTA, links, highlights, focus ring       |
-| `--color-on-amber`                                 | `#FFFFFF`                                     | text on accent buttons                   |
-| `--color-silver`                                   | `#1F5F7A` petrol                              | end of accent gradients                  |
-| `--color-free` / `-busy` / `-pending` / `-blocked` | `#22C55E` / `#EF4444` / `#F59E0B` / `#6B7280` | calendar statuses (`pending` admin-only) |
+| Token                                              | Value                                         | Utility examples                      |
+| -------------------------------------------------- | --------------------------------------------- | ------------------------------------- |
+| `--color-bg`                                       | `#F3F6F4` grey-green page                     | `bg-bg`                               |
+| `--color-surface` / `--color-surface-2`            | `#FFFFFF` / `#E7EDE9`                         | `bg-surface`                          |
+| `--color-fg` / `--color-muted`                     | `#111A15` / `#526159`                         | `text-fg`, `text-muted`               |
+| `--color-line` / `--color-line-strong`             | ink 10% / 18%                                 | `border-line` (1px dividers)          |
+| `--color-amber` (+`-soft`, `-strong`)              | `#0B7A4B` emerald (the accent; old name kept) | CTA, links, highlights, focus ring    |
+| `--color-on-amber`                                 | `#FFFFFF`                                     | text on accent buttons                |
+| `--color-silver`                                   | `#1F5F7A` petrol                              | end of accent gradients               |
+| `--color-free` / `-busy` / `-pending` / `-blocked` | `#22C55E` / `#EF4444` / `#F59E0B` / `#6B7280` | status fills, calendar cells          |
+| `--color-free-ink` / `-busy-ink` / `-pending-ink`  | `#166534` / `#B91C1C` / `#92400E`             | status TEXT (`text-busy-ink`, badges) |
 
 - Fonts: `font-display` = `font-sans` = **Manrope** (display headings `font-extrabold`); `font-logo` =
   **Unbounded**, only for the wordmark in `Logo`. Both load `latin-ext` — required for ą č ę ė į š ų ū ž.
@@ -367,8 +370,8 @@ utilities and as CSS variables (read them from JS/WebGL with `getComputedStyle`)
 - Glassmorphism only on the navbar, floating contacts and small overlays (badges on photos).
 - Buttons are static (owner's request): no magnetic pull, sweep, glow or moving icons —
   only a short color transition on hover.
-- Dark bands are the same tokens redefined: `theme-dark-band` (footer: dark green, mint accent) and
-  `theme-admin` on the admin `<html>` (the admin keeps the original graphite + amber look). OG cards
+- The admin uses the same light theme (2026-11-29); accent text on tinted chips is `text-amber-strong`.
+- Dark band: the same tokens redefined by `theme-dark-band` (footer: dark green, mint accent). OG cards
   (`lib/seo/og-image.tsx`) and emails (`lib/email/templates.tsx`) carry their own literal copies of the palette.
 
 ## Motion & performance rules

@@ -27,7 +27,7 @@ function Stat({
 }) {
   const body = (
     <>
-      <span className="grid size-10 place-items-center rounded-xl bg-amber/10 text-amber">{icon}</span>
+      <span className="grid size-10 place-items-center rounded-xl bg-amber/10 text-amber-strong">{icon}</span>
       <span className="flex flex-col">
         <span className="text-xs text-muted">{label}</span>
         <span className="font-display text-2xl font-semibold tabular-nums">{value}</span>
@@ -46,11 +46,11 @@ function Stat({
 }
 
 const KIND: Record<DayEntry["kind"], { label: string; className: string }> = {
-  start: { label: "Paėmimas", className: "bg-free/15 text-free" },
-  last: { label: "Paskutinė diena", className: "bg-pending/15 text-pending" },
-  startAndLast: { label: "Viena para", className: "bg-free/15 text-free" },
-  ongoing: { label: "Tęsiasi", className: "bg-white/5 text-muted" },
-  hourly: { label: "Valandinė", className: "bg-amber/15 text-amber" },
+  start: { label: "Paėmimas", className: "bg-free/15 text-free-ink" },
+  last: { label: "Paskutinė diena", className: "bg-pending/15 text-pending-ink" },
+  startAndLast: { label: "Viena para", className: "bg-free/15 text-free-ink" },
+  ongoing: { label: "Tęsiasi", className: "bg-fg/5 text-muted" },
+  hourly: { label: "Valandinė", className: "bg-amber/15 text-amber-strong" },
 };
 
 function DayList({ entries }: { entries: DayEntry[] }) {

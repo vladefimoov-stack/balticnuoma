@@ -165,7 +165,7 @@ export function CategoryEditor({ id, initial, globalPricing, globalRules, carCou
             type="button"
             variant="ghost"
             disabled={pending}
-            className="hover:text-busy"
+            className="hover:text-busy-ink"
             title={carCount > 0 ? "Kategorijoje yra automobilių" : undefined}
             onClick={() => {
               if (!window.confirm("Ištrinti kategoriją?")) return;

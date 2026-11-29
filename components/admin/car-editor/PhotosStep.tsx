@@ -238,7 +238,7 @@ export function PhotosStep({ carId, images }: { carId: string; images: EditorIma
                       if (window.confirm("Ištrinti šią nuotrauką?")) act(() => deleteImage(img.id));
                     }}
                     aria-label="Ištrinti nuotrauką"
-                    className="ml-auto grid size-9 place-items-center rounded-lg border border-line text-muted hover:border-busy/50 hover:text-busy"
+                    className="ml-auto grid size-9 place-items-center rounded-lg border border-line text-muted hover:border-busy/50 hover:text-busy-ink"
                   >
                     <Trash2 className="size-4" aria-hidden />
                   </button>

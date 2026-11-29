@@ -84,8 +84,8 @@ const terms: LegalDocument = (ctx) => [
     body: (
       <>
         <p>
-          The price is calculated from the tariffs shown on the car’s page (daily, weekly or long-term). When several
-          tariffs fit the rental period, the most favourable one is applied.
+          Cars are rented by whole weeks, from one week. The price is calculated from the weekly and long-term tariffs
+          shown on the car’s page; when several tariffs fit the rental period, the most favourable one is applied.
         </p>
         <p>
           The price includes compulsory motor third-party liability insurance and scheduled maintenance. There is no

@@ -156,7 +156,7 @@ export function CarEditor({
             role="alert"
             className="flex items-start gap-2 rounded-xl border border-busy/35 bg-busy/10 px-3.5 py-2.5 text-sm"
           >
-            <AlertCircle className="mt-0.5 size-4 shrink-0 text-busy" aria-hidden />
+            <AlertCircle className="mt-0.5 size-4 shrink-0 text-busy-ink" aria-hidden />
             {save.error}
           </p>
         )}
@@ -174,7 +174,7 @@ export function CarEditor({
             aria-current={step === s.id ? "step" : undefined}
             className={cn(
               "flex items-center justify-center gap-2 rounded-xl px-2 py-2.5 text-xs font-medium transition-colors sm:text-sm",
-              step === s.id ? "bg-amber/12 text-amber" : "text-muted hover:text-fg",
+              step === s.id ? "bg-amber/12 text-amber-strong" : "text-muted hover:text-fg",
             )}
           >
             <span
@@ -237,12 +237,12 @@ function SaveIndicator({ save, onRetry }: { save: SaveState; onRetry: () => void
       )}
       {save.state === "saved" && (
         <>
-          <Check className="size-4 text-free" aria-hidden /> Išsaugota {time}
+          <Check className="size-4 text-free-ink" aria-hidden /> Išsaugota {time}
         </>
       )}
       {save.state === "idle" && "Pakeitimai išsaugomi automatiškai"}
       {save.state === "error" && (
-        <button type="button" onClick={onRetry} className="text-busy underline">
+        <button type="button" onClick={onRetry} className="text-busy-ink underline">
           Bandyti dar kartą
         </button>
       )}

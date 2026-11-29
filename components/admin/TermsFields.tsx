@@ -52,6 +52,16 @@ function NumberInput(props: {
   );
 }
 
+/** The public site rents by whole weeks only (lib/config/rentals.ts) — say so wherever tariffs are edited. */
+function PublicTariffsNote() {
+  return (
+    <p className="rounded-xl border border-amber/30 bg-amber/8 px-3 py-2 text-sm">
+      Svetainėje klientams siūloma tik <strong>savaitės</strong> ir <strong>ilgalaikė</strong> nuoma. Valandos ir paros
+      tarifai taikomi tik rankinėms rezervacijoms administravime.
+    </p>
+  );
+}
+
 /* ── Global tariffs (settings): every value required ─────────────────────── */
 
 export function PricingFields({ value, onChange }: { value: Pricing; onChange: (v: Pricing) => void }) {
@@ -59,6 +69,7 @@ export function PricingFields({ value, onChange }: { value: Pricing; onChange: (
     onChange({ ...value, [key]: { ...value[key], ...patch } });
   return (
     <div className="flex flex-col gap-3">
+      <PublicTariffsNote />
       {(Object.keys(TARIFF_LABEL) as TariffKey[]).map((key) => (
         <div
           key={key}
@@ -142,6 +153,7 @@ export function PricingOverrideFields(props: {
 
   return (
     <div className="flex flex-col gap-3">
+      <PublicTariffsNote />
       {(Object.keys(TARIFF_LABEL) as TariffKey[]).map((key) => {
         const inh = inherited[key];
         const effectiveOn = value[key]?.enabled ?? inh.enabled;

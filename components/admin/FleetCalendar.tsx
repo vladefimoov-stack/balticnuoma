@@ -34,9 +34,9 @@ function assignLanes(items: TimelineItem[]) {
 }
 
 const ITEM_CLASS: Record<TimelineItem["kind"], string> = {
-  confirmed: "bg-busy/85 text-white hover:bg-busy",
-  pending: "border border-pending/70 bg-pending/20 text-pending hover:bg-pending/30",
-  block: "calendar-block text-silver hover:brightness-125",
+  confirmed: "bg-busy-ink text-white hover:bg-busy-ink/90",
+  pending: "border border-pending/70 bg-pending/20 text-pending-ink hover:bg-pending/30",
+  block: "calendar-block text-fg hover:brightness-95",
 };
 
 export function FleetCalendar({ days, today, cars, items }: Props) {
@@ -196,7 +196,7 @@ export function FleetCalendar({ days, today, cars, items }: Props) {
             <p className="text-sm text-muted">
               {cars.find((c) => c.id === selectedBlock.carId)?.title} · {selectedBlock.detail}
             </p>
-            {result && !result.ok && <p className="mt-1 text-sm text-busy">{result.error}</p>}
+            {result && !result.ok && <p className="mt-1 text-sm text-busy-ink">{result.error}</p>}
           </div>
           <div className="flex gap-2">
             <Button
@@ -209,7 +209,7 @@ export function FleetCalendar({ days, today, cars, items }: Props) {
                   () => setSelectedBlock(null),
                 )
               }
-              className="hover:border-busy/60 hover:text-busy"
+              className="hover:border-busy/60 hover:text-busy-ink"
             >
               {pending && <Loader2 className="size-3.5 animate-spin" aria-hidden />}
               Pašalinti blokavimą
@@ -234,8 +234,8 @@ export function FleetCalendar({ days, today, cars, items }: Props) {
                   key={day}
                   className={cn(
                     "flex flex-col items-center py-1.5 text-[0.7rem] leading-tight",
-                    isWeekend(day) ? "text-muted/70" : "text-muted",
-                    day === today && "bg-amber/12 font-semibold text-amber",
+                    isWeekend(day) ? "text-muted" : "text-muted",
+                    day === today && "bg-amber/12 font-semibold text-amber-strong",
                   )}
                 >
                   <span className="h-3.5 self-start overflow-visible pl-1 whitespace-nowrap text-fg/80">
@@ -279,7 +279,7 @@ export function FleetCalendar({ days, today, cars, items }: Props) {
                       key={day}
                       className={cn(
                         "border-r border-line/60",
-                        isWeekend(day) && "bg-white/[0.02]",
+                        isWeekend(day) && "bg-fg/[0.03]",
                         day === today && "bg-amber/[0.06]",
                       )}
                     />

@@ -49,7 +49,7 @@ export function SuccessDialog({ result, onClose }: { result: BookingSuccess | nu
       {result && (
         <div className="flex flex-col items-center gap-4 px-6 py-8 text-center sm:px-8">
           <span className="grid size-14 place-items-center rounded-full bg-free/15">
-            <CheckCircle2 className="size-8 text-free" aria-hidden />
+            <CheckCircle2 className="size-8 text-free-ink" aria-hidden />
           </span>
           <h2 id="booking-success-title" className="font-display text-xl font-semibold">
             {t("title")}

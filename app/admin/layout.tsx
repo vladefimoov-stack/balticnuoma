@@ -9,13 +9,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0B0D",
-  colorScheme: "dark",
+  themeColor: "#f3f6f4",
+  colorScheme: "light",
 };
 
 export default function AdminRootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="lt" className={`${fontVariables} theme-admin`}>
+    <html lang="lt" className={fontVariables}>
       <body className="min-h-dvh bg-bg text-fg antialiased">{children}</body>
     </html>
   );

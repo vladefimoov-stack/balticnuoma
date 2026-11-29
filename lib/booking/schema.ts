@@ -82,6 +82,7 @@ export type BookingErrorCode =
   | "rate_limited"
   | "period_unavailable"
   | "not_available"
+  | "whole_weeks"
   | "min_days"
   | "min_hours"
   | "too_long"

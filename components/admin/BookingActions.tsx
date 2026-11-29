@@ -116,7 +116,7 @@ export function BookingActions({ id, status, taken, otherRequests, locale }: Pro
               variant="secondary"
               disabled={pending || reason.trim().length < 3}
               onClick={() => run(() => rejectBooking(id, reason))}
-              className="flex-1 hover:border-busy/60 hover:text-busy"
+              className="flex-1 hover:border-busy/60 hover:text-busy-ink"
             >
               {pending && <Loader2 className="size-4 animate-spin" aria-hidden />}
               Atmesti užklausą
@@ -159,7 +159,7 @@ export function BookingActions({ id, status, taken, otherRequests, locale }: Pro
               variant="secondary"
               disabled={pending}
               onClick={() => run(() => cancelBooking(id, reason))}
-              className="flex-1 hover:border-busy/60 hover:text-busy"
+              className="flex-1 hover:border-busy/60 hover:text-busy-ink"
             >
               {pending && <Loader2 className="size-4 animate-spin" aria-hidden />}
               Atšaukti

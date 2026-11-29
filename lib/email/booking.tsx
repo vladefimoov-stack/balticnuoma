@@ -52,7 +52,9 @@ function summaryRows(t: T, input: BookingEmailInput, locale: Locale): SummaryRow
   const { quote, selection } = input;
   const duration =
     selection.mode === "days"
-      ? t("booking.duration.days", { count: quote.days ?? 0 })
+      ? (quote.days ?? 0) % 7 === 0
+        ? t("booking.duration.weeks", { count: (quote.days ?? 0) / 7 })
+        : t("booking.duration.days", { count: quote.days ?? 0 })
       : t("booking.duration.hours", { count: selection.hours });
 
   return [

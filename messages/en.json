@@ -194,7 +194,8 @@
     "perDayEquivalent": "≈ €{price, number} per day",
     "fromWeeks": "From {count} weeks",
     "deposit": "Deposit",
-    "depositNote": "Refunded when you return the car"
+    "depositNote": "Refunded when you return the car",
+    "minWeek": "Minimum 1 week"
   },
   "rules": {
     "minAge": "Driver aged {age}+",
@@ -230,7 +231,7 @@
       },
       "flexible": {
         "title": "Flexible rental length",
-        "text": "From one day to several months — the longer you rent, the cheaper the week."
+        "text": "From one week to several months — the longer you rent, the cheaper the week."
       },
       "fast": {
         "title": "Start driving tomorrow",
@@ -322,7 +323,7 @@
       },
       "extend": {
         "q": "How do I extend the rental?",
-        "a": "Contact us before your rental period ends. If the car is free, we'll extend the rental and recalculate the price at the best tariff."
+        "a": "Contact us before your rental period ends. If the car is free, we'll extend the rental by another week or more and recalculate the price at the best tariff."
       },
       "personalUse": {
         "q": "Can I also use the car for personal trips?",
@@ -406,7 +407,7 @@
   },
   "booking": {
     "title": "Booking",
-    "intro": "Pick your dates in the calendar — the price is calculated instantly.",
+    "intro": "Choose the length and the start day — the price is calculated right away.",
     "modeLabel": "Rental type",
     "modeDays": "By day",
     "modeHourly": "By hour",
@@ -428,10 +429,10 @@
       "dayPartial": "partly booked",
       "dayUnavailable": "not available"
     },
-    "hintStart": "Pick the first day of the rental.",
+    "hintStart": "Pick the first day of the rental in the calendar.",
     "hintEnd": "Pick the last day of the rental, or the same day again for one day.",
     "hintDay": "Pick a day.",
-    "rangeBusy": "Some days in this range are booked. Please pick other dates.",
+    "rangeBusy": "The car is already taken during this period. Pick another start day or a shorter length.",
     "clear": "Clear",
     "startHour": "Start",
     "hoursCount": "Duration",
@@ -440,7 +441,8 @@
     "freeSlots": "Free start times",
     "duration": {
       "days": "{count, plural, one {# day} other {# days}}",
-      "hours": "{count, plural, one {# hour} other {# hours}}"
+      "hours": "{count, plural, one {# hour} other {# hours}}",
+      "weeks": "{count, plural, one {# week} other {# weeks}}"
     },
     "lines": {
       "hours": "{count} h × {price}",
@@ -499,7 +501,8 @@
       "license": "This car requires at least {min} years of driving experience.",
       "car_not_found": "This car cannot be booked at the moment.",
       "unavailable": "Online booking is temporarily unavailable. Please call or message us.",
-      "network": "Could not send. Check your connection and try again."
+      "network": "Could not send. Check your connection and try again.",
+      "whole_weeks": "Cars are rented by whole weeks only. Choose a length in weeks."
     },
     "success": {
       "title": "Request sent!",
@@ -508,7 +511,10 @@
       "emailCopy": "We have sent a copy of your request to {email}.",
       "close": "OK"
     },
-    "contactAlt": "In a hurry? Give us a call:"
+    "contactAlt": "In a hurry? Give us a call:",
+    "weeksLabel": "Rental length",
+    "weeksOption": "{count, plural, one {# week} other {# weeks}}",
+    "monthsApprox": "≈ {count, plural, one {# month} other {# months}}"
   },
   "emails": {
     "brandTagline": "Car rental for Bolt drivers",

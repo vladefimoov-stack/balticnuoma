@@ -33,17 +33,17 @@ function Hints({ row }: { row: BookingListRow }) {
   return (
     <span className="flex flex-wrap gap-1.5">
       {phone && (
-        <span className="inline-flex items-center gap-1 rounded-pill bg-white/5 px-2 py-0.5 text-[0.7rem] font-medium text-silver">
+        <span className="inline-flex items-center gap-1 rounded-pill bg-fg/5 px-2 py-0.5 text-[0.7rem] font-medium text-muted">
           <Phone className="size-3" aria-hidden /> Telefonu
         </span>
       )}
       {row.status === "pending" && row.taken && (
-        <span className="inline-flex items-center gap-1 rounded-pill bg-busy/15 px-2 py-0.5 text-[0.7rem] font-medium text-busy">
+        <span className="inline-flex items-center gap-1 rounded-pill bg-busy/15 px-2 py-0.5 text-[0.7rem] font-medium text-busy-ink">
           <AlertTriangle className="size-3" aria-hidden /> Datos užimtos
         </span>
       )}
       {row.status === "pending" && row.otherRequests > 0 && (
-        <span className="inline-flex items-center gap-1 rounded-pill bg-pending/15 px-2 py-0.5 text-[0.7rem] font-medium text-pending">
+        <span className="inline-flex items-center gap-1 rounded-pill bg-pending/15 px-2 py-0.5 text-[0.7rem] font-medium text-pending-ink">
           <Users className="size-3" aria-hidden /> +{row.otherRequests} užkl.
         </span>
       )}
@@ -100,7 +100,7 @@ export default async function BookingsPage({
               aria-current={active ? "page" : undefined}
               className={cn(
                 "flex h-9 shrink-0 items-center gap-1.5 rounded-pill border px-3.5 text-sm transition-colors",
-                active ? "border-amber/50 bg-amber/12 text-amber" : "border-line text-muted hover:text-fg",
+                active ? "border-amber/50 bg-amber/12 text-amber-strong" : "border-line text-muted hover:text-fg",
               )}
             >
               {tab.label}
@@ -197,7 +197,7 @@ export default async function BookingsPage({
                   <tr
                     key={row.id}
                     className={cn(
-                      "relative transition-colors hover:bg-white/[0.03]",
+                      "relative transition-colors hover:bg-fg/[0.03]",
                       row.status === "pending" && "bg-pending/[0.04]",
                     )}
                   >

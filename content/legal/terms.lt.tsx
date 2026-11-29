@@ -86,8 +86,9 @@ const terms: LegalDocument = (ctx) => [
     body: (
       <>
         <p>
-          Kaina skaičiuojama pagal prie automobilio nurodytus tarifus (paros, savaitės ar ilgalaikės nuomos). Kai nuomos
-          trukmei tinka keli tarifai, taikomas palankiausias.
+          Automobiliai nuomojami visomis savaitėmis — nuo vienos savaitės. Kaina skaičiuojama pagal prie automobilio
+          nurodytus savaitės ir ilgalaikės nuomos tarifus; kai nuomos trukmei tinka keli tarifai, taikomas
+          palankiausias.
         </p>
         <p>
           Į kainą įskaičiuotas privalomasis transporto priemonių valdytojų civilinės atsakomybės draudimas ir planinė

@@ -9,7 +9,7 @@ import { PERIOD_UNAVAILABLE_SQLSTATE } from "@/lib/supabase/types";
 import { bookingNumber } from "./format";
 import { bookingRequestSchema, normalizePhone, type CustomerField, type SubmitBookingResult } from "./schema";
 import { checkSelectionTiming, quoteSelection, selectionInterval } from "./selection";
-import { PUBLIC_HOURLY_RENTALS } from "@/lib/config/rentals";
+import { publicPricing } from "@/lib/config/rentals";
 import {
   bookingNotifyEmail,
   bookingRateLimit,
@@ -72,11 +72,12 @@ export async function submitBooking(raw: unknown): Promise<SubmitBookingResult> 
   }
   if (!car) return { ok: false, error: "car_not_found" };
 
-  // The public site rents by days only (Bolt drivers); hourly stays a staff-only option.
-  if (selection.mode === "hourly" && !PUBLIC_HOURLY_RENTALS) return { ok: false, error: "not_available" };
-
-  const quote = quoteSelection(car.pricing, car.rules, selection);
+  // Website visitors rent by whole weeks only (weekly / long-term tariffs); hours and days stay staff-only.
+  const quote = quoteSelection(publicPricing(car.pricing), car.rules, selection);
   if (!quote.ok) return { ok: false, error: quote.reason, min: quote.min, max: quote.max };
+  if (quote.quote.rentalType === "hourly" || (quote.quote.days ?? 0) % 7 !== 0) {
+    return { ok: false, error: "whole_weeks" };
+  }
 
   const experience = new Date().getFullYear() - customer.licenseYear;
   if (experience < car.rules.min_license_years) {

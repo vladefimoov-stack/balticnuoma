@@ -4,7 +4,7 @@ import { carLinks, chooseNecessaryCookies, isRemote, watchErrors } from "./helpe
 // Creates a real `pending` booking — only ever against the local stack, never production.
 test.skip(isRemote, "creates a booking — local stack only");
 
-test("visitor sends a booking request for two days", async ({ page, context, baseURL }) => {
+test("visitor sends a booking request for one week", async ({ page, context, baseURL }) => {
   await chooseNecessaryCookies(context, baseURL);
   const errors = watchErrors(page);
   const links = await carLinks(page);
@@ -13,12 +13,13 @@ test("visitor sends a booking request for two days", async ({ page, context, bas
 
   const widget = page.locator("#rezervacija");
   await expect(widget.locator('[role="grid"] button[data-date]').first()).toBeVisible();
-  // The 10th and 11th of next month: always inside the booking horizon, whatever today is, and free
-  // in a local database (test requests stay pending and don't occupy dates).
+  // Website rentals are whole weeks: 1 week (the default) from the 10th of next month — always inside
+  // the booking horizon, whatever today is, and free in a local database (test requests stay pending).
+  await expect(widget.locator("#bk-weeks")).toHaveValue("1");
   await widget.getByRole("button", { name: "Kitas mėnuo" }).click();
   const day = (n: string) => widget.locator(`[role="grid"] button[data-date$="-${n}"]:not([aria-disabled="true"])`);
   await day("10").click();
-  await day("11").click();
+  await expect(widget.getByText(/1 savaitė × 115\s€/)).toBeVisible();
   await widget.getByRole("button", { name: "Tęsti" }).click();
 
   // Empty submit → client validation (zod loads lazily) marks the fields.

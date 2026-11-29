@@ -49,7 +49,7 @@ function Field({
 }) {
   return (
     <label className={cn("flex flex-col gap-1.5", className)}>
-      <span className={cn(adminLabel, error && "text-busy")}>{label}</span>
+      <span className={cn(adminLabel, error && "text-busy-ink")}>{label}</span>
       {children}
     </label>
   );
@@ -218,7 +218,7 @@ export function BasicStep({ form, set, data, labels, errorField }: Props) {
               </button>
             </span>
             {data.publishedAt && (
-              <span className="text-xs text-pending">
+              <span className="text-xs text-pending-ink">
                 Pakeitus paskelbto automobilio adresą, senos nuorodos nebeveiks.
               </span>
             )}
@@ -372,7 +372,7 @@ export function BasicStep({ form, set, data, labels, errorField }: Props) {
                   type="button"
                   aria-label="Pašalinti eilutę"
                   onClick={() => set({ customSpecs: form.customSpecs.filter((_, k) => k !== i) })}
-                  className="grid size-11 place-items-center rounded-xl border border-line text-muted hover:border-busy/50 hover:text-busy sm:row-span-2"
+                  className="grid size-11 place-items-center rounded-xl border border-line text-muted hover:border-busy/50 hover:text-busy-ink sm:row-span-2"
                 >
                   <Trash2 className="size-4" aria-hidden />
                 </button>
@@ -484,7 +484,7 @@ export function BasicStep({ form, set, data, labels, errorField }: Props) {
                     type="button"
                     aria-label="Pašalinti"
                     onClick={() => set({ features: form.features.filter((_, k) => k !== i) })}
-                    className="grid size-11 place-items-center rounded-xl border border-line text-muted hover:border-busy/50 hover:text-busy"
+                    className="grid size-11 place-items-center rounded-xl border border-line text-muted hover:border-busy/50 hover:text-busy-ink"
                   >
                     <Trash2 className="size-4" aria-hidden />
                   </button>

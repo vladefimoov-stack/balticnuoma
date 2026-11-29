@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import { DEFAULT_PRICING, DEFAULT_RENTAL_RULES } from "@/lib/data/defaults";
 import { resolvePricing, resolveRentalRules } from "@/lib/db/json";
 import { availableModes, quoteDays, quoteHours, type QuoteResult } from "@/lib/pricing/calculate";
+import { publicPricing } from "@/lib/config/rentals";
 import { fromPricePerWeek } from "@/lib/pricing/display";
 
 const economy = { pricing: DEFAULT_PRICING, rules: DEFAULT_RENTAL_RULES };
@@ -140,4 +141,23 @@ describe("fromPricePerWeek — the drivers' headline price", () => {
     });
     assert.equal(fromPricePerWeek(hourlyOnly), null);
   });
+});
+
+describe("publicPricing — the website rents by whole weeks only", () => {
+  const site = publicPricing(DEFAULT_PRICING);
+  it("switches hourly and daily off, keeps weekly and long-term", () => {
+    assert.equal(site.hourly.enabled, false);
+    assert.equal(site.daily.enabled, false);
+    assert.equal(site.weekly.enabled, true);
+    assert.equal(site.long_term.enabled, true);
+    assert.deepEqual(availableModes(site, economy.rules), { hourly: false, days: true });
+  });
+  it("1 week = 115 €, 2 weeks = 230 €, 4 weeks = long-term 4 × 105 €", () => {
+    assert.equal(total(quoteDays(site, economy.rules, 7)).total, 115);
+    assert.equal(total(quoteDays(site, economy.rules, 14)).total, 230);
+    const month = total(quoteDays(site, economy.rules, 28));
+    assert.equal(month.total, 420);
+    assert.equal(month.type, "long_term");
+  });
+  it("the from-price is the weekly tariff", () => assert.equal(fromPricePerWeek(site), 115));
 });

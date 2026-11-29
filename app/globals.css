@@ -31,6 +31,10 @@
   --color-busy: #ef4444;
   --color-pending: #f59e0b;
   --color-blocked: #6b7280;
+  /* Status colours for TEXT on the light theme (the bright ones above are for fills and calendar cells). */
+  --color-free-ink: #166534;
+  --color-busy-ink: #b91c1c;
+  --color-pending-ink: #92400e;
 
   /* Typography */
   --text-display-xl: clamp(2.5rem, 1.6rem + 4.2vw, 5.75rem);
@@ -87,27 +91,6 @@
   color-scheme: dark;
   color: var(--color-fg);
   background-color: var(--color-bg);
-}
-
-/* Admin panel: keeps the original dark graphite + amber look. */
-@utility theme-admin {
-  --color-bg: #0a0b0d;
-  --color-surface: #121418;
-  --color-surface-2: #1a1d23;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.16);
-  --color-fg: #f2f3f5;
-  --color-muted: #8a8f98;
-  --color-amber: #ffb547;
-  --color-amber-strong: #ffa41f;
-  --color-amber-soft: #ffd08a;
-  --color-silver: #c9d1dc;
-  --color-on-amber: #14100a;
-  --radius-card: 1.25rem;
-  --shadow-glow: 0 0 0 1px rgb(255 181 71 / 0.35), 0 8px 32px -8px rgb(255 181 71 / 0.45);
-  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -24px rgb(0 0 0 / 0.6);
-  --glass-bg: rgb(18 20 24 / 0.62);
-  color-scheme: dark;
 }
 
 /* ── Base ─────────────────────────────────────────────────────────────── */
