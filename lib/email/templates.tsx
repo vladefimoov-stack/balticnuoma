@@ -16,7 +16,6 @@ const color = {
   muted: "#5E5B52",
   line: "#E7E4DC",
   accent: "#F2A900",
-  accentOnDark: "#F2A900",
   accentSoft: "#FFF6DD",
 };
 
@@ -32,10 +31,22 @@ const s = {
   } satisfies CSSProperties,
   brand: {
     margin: 0,
-    color: color.accentOnDark,
-    fontSize: "17px",
-    fontWeight: 800,
-    letterSpacing: "0.01em",
+    color: "#FFFFFF",
+    fontSize: "20px",
+    fontWeight: 900,
+    letterSpacing: "0.04em",
+    lineHeight: "28px",
+  } satisfies CSSProperties,
+  brandTile: {
+    display: "inline-block",
+    width: "28px",
+    height: "28px",
+    marginRight: "8px",
+    borderRadius: "6px",
+    backgroundColor: color.accent,
+    color: "#111111",
+    textAlign: "center",
+    verticalAlign: "top",
   } satisfies CSSProperties,
   tagline: { margin: "4px 0 0", color: "#ABA697", fontSize: "12px" } satisfies CSSProperties,
   card: { backgroundColor: color.card, borderRadius: "0 0 14px 14px", padding: "28px" } satisfies CSSProperties,
@@ -112,7 +123,9 @@ function Layout(props: { lang: string; preview: string; tagline: string; footer:
       <Body style={s.body}>
         <Container style={s.container}>
           <Section style={s.header}>
-            <Text style={s.brand}>econuom</Text>
+            <Text style={s.brand}>
+              <span style={s.brandTile}>E</span> ECONUOM
+            </Text>
             <Text style={s.tagline}>{props.tagline}</Text>
           </Section>
           <Section style={s.card}>{props.children}</Section>

@@ -66,12 +66,11 @@
   --shadow-card: 0 1px 2px rgb(30 27 18 / 0.05), 0 14px 30px -18px rgb(30 27 18 / 0.22);
 }
 
-/* Font families come from next/font CSS variables set on <html>.
-   Headings use bold Manrope; Unbounded is kept only for the logo wordmark (font-logo). */
+/* Font families come from next/font CSS variables set on <html>. Headings use bold Manrope; the logo
+   is SVG outlines (components/brand/logo-paths.ts), so no logo font is loaded. */
 @theme inline {
   --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-logo: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Dark band inside the light site (footer): the same tokens, redefined. On the dark ground the

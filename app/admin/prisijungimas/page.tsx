@@ -12,7 +12,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     <main className="grid min-h-dvh place-items-center px-4 py-10 bg-aurora">
       <div className="flex w-full max-w-sm flex-col gap-8">
         <div className="flex flex-col items-center gap-3 text-center">
-          <Logo className="h-8" />
+          <Logo className="h-8" title="econuom" />
           <p className="text-sm text-muted">Administravimas</p>
         </div>
         <div className="rounded-card border border-line bg-surface p-6 shadow-card">

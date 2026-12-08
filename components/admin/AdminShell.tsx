@@ -16,7 +16,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { LogoMark } from "@/components/brand/Logo";
+import { Logo, LogoMark } from "@/components/brand/Logo";
 import { signOut } from "@/lib/admin/session-actions";
 import { cn } from "@/lib/utils/cn";
 
@@ -114,12 +114,9 @@ export function AdminShell({ user, pendingCount, children }: Props) {
     <div className="min-h-dvh lg:grid lg:grid-cols-[15.5rem_1fr]">
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-dvh flex-col gap-6 border-r border-line bg-surface/60 p-4 lg:flex">
-        <Link href="/admin" className="flex items-center gap-2.5 px-3 pt-2">
-          <LogoMark className="size-8" />
-          <span className="text-sm leading-tight font-semibold">
-            econuom
-            <span className="block text-xs font-normal text-muted">Administravimas</span>
-          </span>
+        <Link href="/admin" className="flex flex-col gap-1.5 px-3 pt-2" aria-label="econuom — Administravimas">
+          <Logo className="h-6" />
+          <span className="text-xs text-muted">Administravimas</span>
         </Link>
         <div className="flex-1 overflow-y-auto">{nav}</div>
         {footer}

@@ -1,3 +1,4 @@
+import { E_GLYPH, WORDMARK } from "@/components/brand/logo-paths";
 import "server-only";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -14,7 +15,7 @@ import { OG_SIZE } from "./metadata";
 
 /**
  * Branded 1200×630 Open Graph cards (rendered with next/og → Satori).
- * Fonts are the site's own (Unbounded + Manrope): Fontsource latin + latin-ext WOFF subsets merged
+ * Fonts are the site's own (Manrope; the logo is outlines): Fontsource latin + latin-ext WOFF subsets merged
  * into one file per weight — Satori doesn't fall back between two files of one family, and the
  * Lithuanian letters live in latin-ext. Listed in next.config `outputFileTracingIncludes`.
  */
@@ -44,7 +45,6 @@ function loadFonts() {
   fontsPromise ??= Promise.all(
     (
       [
-        ["Unbounded", 600, "unbounded-600.woff"],
         ["Manrope", 500, "manrope-500.woff"],
         ["Manrope", 700, "manrope-700.woff"],
       ] as const
@@ -63,8 +63,9 @@ function loadFonts() {
 
 const svgUri = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 
-const LOGO_MARK = svgUri(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96"><defs><linearGradient id="g" x1="0" y1="48" x2="48" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${COLORS.amber}"/><stop offset=".55" stop-color="${COLORS.amberSoft}"/><stop offset="1" stop-color="${COLORS.silver}"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-linecap="round"><path d="M3 38q10.5-7 21 0t21 0" stroke-width="3.8"/><path d="M15 27q7-4.6 14 0t14 0" stroke-width="3.1"/><path d="M26 17.5q4-2.8 8 0t8 0" stroke-width="2.5"/></g></svg>`,
+/** The compact logo (amber tile + black E + ECONUOM), same outlines as <Logo>. */
+const LOGO = svgUri(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WORDMARK.width} 100"><rect width="100" height="100" rx="20" fill="${COLORS.amber}"/><path d="${E_GLYPH}" fill="#111111"/><path d="${WORDMARK.d}" fill="${COLORS.fg}"/></svg>`,
 );
 
 /** The same line-art silhouette as <CarPlaceholder>, with literal colors (no CSS variables here). */
@@ -99,12 +100,13 @@ async function photoDataUri(url: string, width: number, height: number) {
 
 const host = new URL(site.url).host.replace(/^www\./, "");
 
+/** The logo; `size` ≈ the old wordmark size, the lockup is ~1.6 × as tall. */
 function Brand({ size = 30 }: { size?: number }) {
+  const h = Math.round(size * 1.6);
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: size * 0.55 }}>
+    <div style={{ display: "flex" }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain <img> */}
-      <img src={LOGO_MARK} width={size * 2} height={size * 2} alt="" />
-      <span style={{ fontFamily: "Unbounded", fontSize: size, fontWeight: 600, color: COLORS.fg }}>{site.name}</span>
+      <img src={LOGO} width={Math.round((h * WORDMARK.width) / 100)} height={h} alt="" />
     </div>
   );
 }

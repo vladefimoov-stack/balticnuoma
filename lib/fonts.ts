@@ -1,12 +1,6 @@
-import { Manrope, Unbounded } from "next/font/google";
+import { Manrope } from "next/font/google";
 
-/* `latin-ext` is required for Lithuanian: ą č ę ė į š ų ū ž. */
-
-export const fontDisplay = Unbounded({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-unbounded",
-  display: "swap",
-});
+/* `latin-ext` is required for Lithuanian: ą č ę ė į š ų ū ž. The logo is SVG outlines — no logo font. */
 
 export const fontSans = Manrope({
   subsets: ["latin", "latin-ext"],
@@ -14,4 +8,4 @@ export const fontSans = Manrope({
   display: "swap",
 });
 
-export const fontVariables = `${fontDisplay.variable} ${fontSans.variable}`;
+export const fontVariables = fontSans.variable;
