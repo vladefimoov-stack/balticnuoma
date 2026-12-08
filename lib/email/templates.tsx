@@ -41,7 +41,7 @@ const s = {
     display: "inline-block",
     width: "28px",
     height: "28px",
-    marginRight: "8px",
+    marginRight: "3px",
     borderRadius: "6px",
     backgroundColor: color.accent,
     color: "#111111",
@@ -124,7 +124,7 @@ function Layout(props: { lang: string; preview: string; tagline: string; footer:
         <Container style={s.container}>
           <Section style={s.header}>
             <Text style={s.brand}>
-              <span style={s.brandTile}>E</span> ECONUOM
+              <span style={s.brandTile}>E</span>CONUOM
             </Text>
             <Text style={s.tagline}>{props.tagline}</Text>
           </Section>
