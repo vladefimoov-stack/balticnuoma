@@ -26,7 +26,7 @@ insert into public.settings (key, value, is_public, description) values
      "phone": "+370 654 37549",
      "whatsapp_url": "https://wa.me/37065437549",
      "telegram_username": "",
-     "email": "",
+     "email": "baltra.econuom@gmail.com",
      "address": "Birutės g. 14, Klaipėda",
      "office_open": true
    }', true, 'Kontaktai, rodomi svetainėje.'),
@@ -41,7 +41,7 @@ insert into public.settings (key, value, is_public, description) values
      "company_code": "308190608",
      "vat_code": "",
      "registered_address": "",
-     "privacy_email": "balticnuoma@gmail.com"
+     "privacy_email": "baltra.econuom@gmail.com"
    }', true, 'Įmonės rekvizitai: poraštė ir teisiniai puslapiai.'),
   ('three_d', '{
      "provider": "meshy",

@@ -37,7 +37,7 @@ export default async function SettingsPage() {
       company_code: "308190608",
       vat_code: "",
       registered_address: "",
-      privacy_email: "balticnuoma@gmail.com",
+      privacy_email: "baltra.econuom@gmail.com",
     }),
   } as SettingsValues;
 

@@ -13,8 +13,10 @@
       поля берутся подвал, юр. страницы и разметка Google; пока там старое название — оно и видно).
 - [ ] **Vercel → Environment Variables → `EMAIL_FROM`:** `econuom <rezervacijos@…>` (имя отправителя писем) →
       Redeploy.
-- [ ] **Email для персональных данных** — сейчас `balticnuoma@gmail.com`. Если будет новый ящик — вписать в
-      Įmonės rekvizitai.
+- [ ] **Почта baltra.econuom@gmail.com** (2026-12-08) — уже стоит на сайте по умолчанию (контакты, персональные данные,
+      ответы на письма). Проверить в админке: **Nustatymai → Kontaktai → El. paštas klientams** и **Įmonės rekvizitai
+      → El. paštas asmens duomenų klausimams** — если там старый адрес, заменить (значение из админки главнее).
+      Адрес для новых заявок — **Nustatymai → Pranešimai**.
 - [ ] **Договор аренды** — новые версии (LT|EN и RU) с MB „Baltra“ и адресом econuom.lt; старые не использовать.
 
 ## Смена домена на econuom.lt (когда домен будет куплен)
@@ -41,7 +43,7 @@
 - [ ] **Своя роль — admin** (иначе не видно удаления авто, настроек и пользователей): SQL из
       `docs/ADMIN_SETUP.md`. Менеджеру — отдельный вход: **Nustatymai → Naudotojai → Naujas naudotojas**.
 - [x] **Реквизиты компании** — MB Baltra (бывш. MB Baltic Nuoma), įmonės kodas 308190608, buveinė Europos pr. 34-47, Kaunas,
-      email по данным balticnuoma@gmail.com. PVM kodas — добавить в **Nustatymai → Įmonės rekvizitai**, если MB
+      email по данным baltra.econuom@gmail.com. PVM kodas — добавить в **Nustatymai → Įmonės rekvizitai**, если MB
       станет плательщиком НДС.
 - [ ] **Контакты** — email для клиентов, Telegram (пока кнопка скрыта) → **Nustatymai → Kontaktai**.
       WhatsApp с сайта убран. **Офис Birutės g. 14 открыт:** там же вписать адрес `Birutės g. 14, Klaipėda`

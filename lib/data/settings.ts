@@ -43,7 +43,7 @@ const DEFAULT_COMPANY: CompanyInfo = {
   companyCode: "308190608",
   vatCode: null,
   registeredAddress: null,
-  privacyEmail: "balticnuoma@gmail.com",
+  privacyEmail: "baltra.econuom@gmail.com",
 };
 
 const FALLBACK: PublicSettings = {
@@ -96,7 +96,7 @@ async function fetchPublicSettings(): Promise<PublicSettings> {
             phoneE164: c.phone ? toE164(c.phone) : DEFAULT_CONTACTS.phoneE164,
             // Telegram set in admin wins; otherwise the env fallback.
             telegramUrl: telegram ? `https://t.me/${telegram}` : DEFAULT_CONTACTS.telegramUrl,
-            email: c.email || null,
+            email: c.email || DEFAULT_CONTACTS.email,
             address: c.address || DEFAULT_CONTACTS.address,
             officeOpen: c.office_open,
           }

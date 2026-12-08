@@ -35,7 +35,8 @@ export const DEFAULT_CONTACTS: Contacts = {
   phone: site.phone.display,
   phoneE164: site.phone.e164,
   telegramUrl: site.telegramUsername ? `https://t.me/${site.telegramUsername}` : null,
-  email: null,
+  /** Company mailbox (owner, 2026-12-08); a different address set in admin → Kontaktai wins. */
+  email: "baltra.econuom@gmail.com",
   address: `${site.address.street}, ${site.address.city}`,
   officeOpen: false,
 };
