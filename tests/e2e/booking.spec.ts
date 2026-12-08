@@ -41,6 +41,6 @@ test("visitor sends a booking request for one week", async ({ page, context, bas
 
   const success = page.getByRole("dialog", { name: "Užklausa išsiųsta!" });
   await expect(success).toBeVisible({ timeout: 15_000 });
-  await expect(success).toContainText(/BN-\d{6}/);
+  await expect(success).toContainText(/EC-\d{6}/);
   errors.expectNone();
 });

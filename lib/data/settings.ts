@@ -39,7 +39,7 @@ export type PublicSettings = {
 };
 
 const DEFAULT_COMPANY: CompanyInfo = {
-  legalName: "MB Baltic Nuoma",
+  legalName: "MB Baltra",
   companyCode: "308190608",
   vatCode: null,
   registeredAddress: null,

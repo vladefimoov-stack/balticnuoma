@@ -11,7 +11,7 @@ const base =
   "transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50 select-none";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-amber text-on-amber hover:bg-amber-soft",
+  primary: "bg-amber text-on-amber hover:bg-amber-strong",
   secondary:
     "border border-line-strong bg-surface/70 text-fg hover:border-amber/60 hover:bg-surface hover:text-amber-soft",
   ghost: "text-muted hover:text-fg",

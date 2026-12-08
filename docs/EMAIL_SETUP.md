@@ -21,15 +21,15 @@
 
 ## 2. Домен отправителя
 
-Письма должны уходить с адреса на вашем домене (например, `rezervacijos@balticnuoma.lt`),
+Письма должны уходить с адреса на вашем домене (например, `rezervacijos@econuom.lt`),
 иначе они попадут в спам. Для этого домен нужно подтвердить DNS-записями.
 
-1. В Resend: **Domains** → **Add Domain** → введите `balticnuoma.lt`, регион — **Ireland (eu-west-1)**.
+1. В Resend: **Domains** → **Add Domain** → введите `econuom.lt`, регион — **Ireland (eu-west-1)**.
 2. Resend покажет 3–4 DNS-записи (обычно MX и TXT для `send`, TXT для `resend._domainkey`,
    иногда рекомендуемую TXT `_dmarc`). Оставьте эту страницу открытой.
 3. Добавьте записи там, где управляются DNS домена:
    - если домен использует DNS Vercel: **Vercel** → вкладка **Domains** (на уровне команды) →
-     `balticnuoma.lt` → **DNS Records** → **Add** для каждой записи;
+     `econuom.lt` → **DNS Records** → **Add** для каждой записи;
    - иначе — в панели регистратора домена (раздел DNS / DNS zone).
 
    Копируйте **Name**, **Type**, **Value** (и **Priority** для MX) ровно так, как показывает Resend.
@@ -41,7 +41,7 @@
 ## 3. API-ключ
 
 1. Resend → **API Keys** → **Create API Key**.
-2. Name: `balticnuoma-vercel`, Permission: **Sending access**, Domain: `balticnuoma.lt` → **Add**.
+2. Name: `econuom-vercel`, Permission: **Sending access**, Domain: `econuom.lt` → **Add**.
 3. Скопируйте ключ (начинается с `re_`) — он показывается **один раз**.
    Не отправляйте его в чат и не показывайте на скриншотах.
 
@@ -49,11 +49,11 @@
 
 Vercel → проект → **Settings** → **Environment Variables** → добавьте (окружения: Production и Preview):
 
-| Name                   | Value                                        | Тип           |
-| ---------------------- | -------------------------------------------- | ------------- |
-| `RESEND_API_KEY`       | ключ из шага 3                               | **Sensitive** |
-| `EMAIL_FROM`           | `Baltic Nuoma <rezervacijos@balticnuoma.lt>` | обычная       |
-| `BOOKING_NOTIFY_EMAIL` | почта менеджера, куда приходят новые заявки  | обычная       |
+| Name                   | Value                                       | Тип           |
+| ---------------------- | ------------------------------------------- | ------------- |
+| `RESEND_API_KEY`       | ключ из шага 3                              | **Sensitive** |
+| `EMAIL_FROM`           | `econuom <rezervacijos@econuom.lt>`         | обычная       |
+| `BOOKING_NOTIFY_EMAIL` | почта менеджера, куда приходят новые заявки | обычная       |
 
 Затем **Deployments** → последний деплой → **⋯** → **Redeploy**.
 

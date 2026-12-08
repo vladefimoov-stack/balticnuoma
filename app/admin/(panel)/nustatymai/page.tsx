@@ -33,7 +33,7 @@ export default async function SettingsPage() {
     opening_hours: read("opening_hours", DEFAULT_OPENING_HOURS),
     notifications: read("notifications", { booking_email: null }),
     company: read("company", {
-      legal_name: "MB Baltic Nuoma",
+      legal_name: "MB Baltra",
       company_code: "308190608",
       vat_code: "",
       registered_address: "",
@@ -49,7 +49,7 @@ export default async function SettingsPage() {
         className="mb-5 flex items-center justify-between gap-3 rounded-card border border-line bg-surface p-4 transition-colors hover:border-amber/40"
       >
         <span className="flex items-center gap-3">
-          <Users className="size-5 text-amber" aria-hidden />
+          <Users className="size-5 text-amber-ink" aria-hidden />
           <span>
             <span className="block font-medium">Naudotojai</span>
             <span className="text-sm text-muted">Administratoriai ir vadybininkai, slaptažodžiai</span>

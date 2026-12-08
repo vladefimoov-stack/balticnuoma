@@ -24,7 +24,7 @@ export async function HowItWorks() {
         />
         {STEPS.map((step, i) => (
           <Reveal as="li" key={step} delay={i} className="relative flex items-start gap-5">
-            <span className="relative grid size-12 shrink-0 place-items-center rounded-full border border-amber/40 bg-surface font-display text-sm font-semibold text-amber">
+            <span className="relative grid size-12 shrink-0 place-items-center rounded-full border border-amber/40 bg-surface font-display text-sm font-semibold text-amber-ink">
               {String(i + 1).padStart(2, "0")}
             </span>
             <div className="flex flex-col gap-1.5 pt-2.5">

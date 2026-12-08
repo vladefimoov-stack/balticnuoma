@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils/cn";
 type LogoMarkProps = { className?: string; title?: string };
 
 /**
- * Brand mark: three waves receding toward the horizon — the Baltic sea that
- * turns into a road. Source files: /public/brand/*.svg
+ * Brand mark: three waves receding toward the horizon — a road running into the distance.
+ * Source files: /public/brand/*.svg
  */
 export function LogoMark({ className, title }: LogoMarkProps) {
   // Unique per instance: with a shared id, a copy inside a display:none parent (e.g. the
@@ -22,7 +22,7 @@ export function LogoMark({ className, title }: LogoMarkProps) {
       <defs>
         <linearGradient id={gradientId} x1="0" y1="48" x2="48" y2="0" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="var(--color-amber)" />
-          <stop offset=".55" stopColor="var(--color-amber-soft)" />
+          <stop offset=".55" stopColor="var(--color-amber-strong)" />
           <stop offset="1" stopColor="var(--color-silver)" />
         </linearGradient>
       </defs>
@@ -37,13 +37,14 @@ export function LogoMark({ className, title }: LogoMarkProps) {
 
 type LogoProps = { className?: string; markClassName?: string };
 
-/** Horizontal lockup: mark + "BALTIC NUOMA" wordmark (Unbounded). */
+/** Horizontal lockup: mark + "econuom" wordmark (Unbounded): "eco" in amber ink, "nuom" in ink. */
 export function Logo({ className, markClassName }: LogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark className={cn("size-8", markClassName)} />
-      <span className="translate-y-[0.12em] font-logo text-[0.95rem] leading-none tracking-[0.06em] whitespace-nowrap">
-        <span className="font-semibold text-fg">BALTIC</span> <span className="font-medium text-muted">NUOMA</span>
+      <span className="font-logo text-[1.15rem] leading-none font-semibold tracking-[0.01em] whitespace-nowrap">
+        <span className="text-amber-ink">eco</span>
+        <span className="text-fg">nuom</span>
       </span>
     </span>
   );

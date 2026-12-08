@@ -34,7 +34,7 @@ export async function Faq({ deposit, rules }: { deposit: number; rules: RentalRu
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-base font-semibold transition-colors hover:text-amber-soft [&::-webkit-details-marker]:hidden">
               {t(`items.${key}.q`)}
               <Plus
-                className="size-5 shrink-0 text-amber transition-transform duration-300 group-open:rotate-45"
+                className="size-5 shrink-0 text-amber-ink transition-transform duration-300 group-open:rotate-45"
                 aria-hidden
               />
             </summary>

@@ -47,7 +47,7 @@ export function RichTextEditor({ id, label, value, onChange, placeholder }: Prop
       onClick={run ?? (() => exec(command))}
       className={cn(
         "grid size-8 place-items-center rounded-lg text-muted transition-colors hover:bg-fg/5 hover:text-fg",
-        active[command] && "bg-amber/15 text-amber-strong",
+        active[command] && "bg-amber/15 text-amber-ink",
       )}
     >
       {icon}
@@ -91,7 +91,7 @@ export function RichTextEditor({ id, label, value, onChange, placeholder }: Prop
             e.preventDefault();
             document.execCommand("insertText", false, e.clipboardData.getData("text/plain"));
           }}
-          className="min-h-36 px-3.5 py-3 text-sm leading-relaxed text-fg outline-none empty:before:text-muted/60 empty:before:content-[attr(data-placeholder)] [&_a]:text-amber [&_a]:underline [&_li]:ml-5 [&_ol]:list-decimal [&_p]:mb-2 [&_ul]:list-disc"
+          className="min-h-36 px-3.5 py-3 text-sm leading-relaxed text-fg outline-none empty:before:text-muted/60 empty:before:content-[attr(data-placeholder)] [&_a]:text-amber-ink [&_a]:underline [&_li]:ml-5 [&_ol]:list-decimal [&_p]:mb-2 [&_ul]:list-disc"
         />
       </div>
     </div>

@@ -145,7 +145,7 @@ export function BookingCalendar(props: Props) {
           }}
           disabled={!canPrev}
           aria-label={t("calendar.prev")}
-          className="grid size-10 place-items-center rounded-full border border-line text-fg transition-colors hover:border-amber/60 hover:text-amber disabled:pointer-events-none disabled:opacity-30"
+          className="grid size-10 place-items-center rounded-full border border-line text-fg transition-colors hover:border-amber/60 hover:text-amber-ink disabled:pointer-events-none disabled:opacity-30"
         >
           <ChevronLeft className="size-4" aria-hidden />
         </button>
@@ -160,7 +160,7 @@ export function BookingCalendar(props: Props) {
           }}
           disabled={!canNext}
           aria-label={t("calendar.next")}
-          className="grid size-10 place-items-center rounded-full border border-line text-fg transition-colors hover:border-amber/60 hover:text-amber disabled:pointer-events-none disabled:opacity-30"
+          className="grid size-10 place-items-center rounded-full border border-line text-fg transition-colors hover:border-amber/60 hover:text-amber-ink disabled:pointer-events-none disabled:opacity-30"
         >
           <ChevronRight className="size-4" aria-hidden />
         </button>

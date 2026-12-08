@@ -7,7 +7,7 @@ test.describe("public site", () => {
   test("home: hero, navigation, metadata and structured data", async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto("/");
-    await expect(page).toHaveTitle(/Baltic Nuoma/);
+    await expect(page).toHaveTitle(/econuom/);
     await expect(page.locator("h1")).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
     await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(1);

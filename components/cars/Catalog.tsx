@@ -243,7 +243,7 @@ export function Catalog({ cars, categories, cards, today }: Props) {
           <button
             type="button"
             onClick={() => setFilters(DEFAULT_FILTERS)}
-            className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-amber"
+            className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-amber-ink"
           >
             <RotateCcw className="size-4" aria-hidden />
             {t("reset")}

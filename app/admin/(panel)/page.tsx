@@ -27,7 +27,7 @@ function Stat({
 }) {
   const body = (
     <>
-      <span className="grid size-10 place-items-center rounded-xl bg-amber/10 text-amber-strong">{icon}</span>
+      <span className="grid size-10 place-items-center rounded-xl bg-amber/10 text-amber-ink">{icon}</span>
       <span className="flex flex-col">
         <span className="text-xs text-muted">{label}</span>
         <span className="font-display text-2xl font-semibold tabular-nums">{value}</span>
@@ -50,7 +50,7 @@ const KIND: Record<DayEntry["kind"], { label: string; className: string }> = {
   last: { label: "Paskutinė diena", className: "bg-pending/15 text-pending-ink" },
   startAndLast: { label: "Viena para", className: "bg-free/15 text-free-ink" },
   ongoing: { label: "Tęsiasi", className: "bg-fg/5 text-muted" },
-  hourly: { label: "Valandinė", className: "bg-amber/15 text-amber-strong" },
+  hourly: { label: "Valandinė", className: "bg-amber/15 text-amber-ink" },
 };
 
 function DayList({ entries }: { entries: DayEntry[] }) {
@@ -62,7 +62,7 @@ function DayList({ entries }: { entries: DayEntry[] }) {
           <div className="min-w-0">
             <Link
               href={`/admin/rezervacijos/${e.id}`}
-              className="font-medium after:absolute after:inset-0 hover:text-amber"
+              className="font-medium after:absolute after:inset-0 hover:text-amber-ink"
             >
               {e.car}
               {e.plate && <span className="ml-2 text-xs text-muted">{e.plate}</span>}
@@ -155,7 +155,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             aside={
               <Link
                 href="/admin/rezervacijos?status=pending"
-                className="inline-flex items-center gap-1 text-xs text-amber hover:underline"
+                className="inline-flex items-center gap-1 text-xs text-amber-ink hover:underline"
               >
                 Visos <ArrowRight className="size-3.5" aria-hidden />
               </Link>
@@ -175,9 +175,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                   <div className="min-w-0">
                     <Link
                       href={`/admin/rezervacijos/${b.id}`}
-                      className="font-medium after:absolute after:inset-0 hover:text-amber"
+                      className="font-medium after:absolute after:inset-0 hover:text-amber-ink"
                     >
-                      <span className="text-amber">{bookingNumber(b.number)}</span> · {b.car?.title_lt ?? "—"}
+                      <span className="text-amber-ink">{bookingNumber(b.number)}</span> · {b.car?.title_lt ?? "—"}
                     </Link>
                     <p className="text-sm text-muted">
                       {formatRange(b.range)} · {formatDuration(b.range)} · {b.customer_first_name}{" "}

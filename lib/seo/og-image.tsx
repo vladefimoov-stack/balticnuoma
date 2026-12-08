@@ -19,20 +19,21 @@ import { OG_SIZE } from "./metadata";
  * Lithuanian letters live in latin-ext. Listed in next.config `outputFileTracingIncludes`.
  */
 
-/** The site's light theme: grey-green page, white panel, emerald → petrol accent. */
+/** The site's light theme: warm off-white page, white panel, amber accent (fills) + dark amber (text). */
 const COLORS = {
-  bg: "#F3F6F4",
+  bg: "#F5F4F0",
   surface: "#FFFFFF",
-  fg: "#111A15",
-  muted: "#526159",
-  amber: "#0B7A4B",
-  amberSoft: "#0D8A6A",
-  silver: "#1F5F7A",
-  line: "rgba(16,34,25,0.12)",
+  fg: "#1A1916",
+  muted: "#5E5B52",
+  amber: "#F2A900",
+  amberSoft: "#D99700",
+  silver: "#B07400",
+  ink: "#8A5A00",
+  line: "rgba(30,27,18,0.12)",
 };
 /** rgb triplets for translucent glows / silhouette lines. */
-const GLOW = "11,122,75";
-const STEEL = "31,95,122";
+const GLOW = "242,169,0";
+const STEEL = "94,91,82";
 
 const FONT_DIR = join(process.cwd(), "lib/seo/fonts");
 
@@ -165,13 +166,13 @@ export async function renderSiteOgImage(locale: Locale) {
           paddingTop: 26,
           fontSize: 26,
           fontWeight: 500,
-          color: COLORS.silver,
+          color: COLORS.muted,
         }}
       >
         <span>
           {contacts.officeOpen ? contacts.address : site.address.city} · {contacts.phone}
         </span>
-        <span style={{ color: COLORS.amber, fontWeight: 700 }}>{host}</span>
+        <span style={{ color: COLORS.ink, fontWeight: 700 }}>{host}</span>
       </div>
     </div>,
     { ...OG_SIZE, fonts },
@@ -235,7 +236,7 @@ export async function renderCarOgImage(car: CarListItem, locale: Locale) {
             style={{
               fontSize: 22,
               fontWeight: 700,
-              color: COLORS.amber,
+              color: COLORS.ink,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
             }}
@@ -274,7 +275,7 @@ export async function renderCarOgImage(car: CarListItem, locale: Locale) {
           ) : (
             <span style={{ fontSize: 26, color: COLORS.muted }}>{t("priceOnRequest")}</span>
           )}
-          <span style={{ fontSize: 24, fontWeight: 700, color: COLORS.amber }}>{host}</span>
+          <span style={{ fontSize: 24, fontWeight: 700, color: COLORS.ink }}>{host}</span>
         </div>
       </div>
     </div>,

@@ -100,7 +100,7 @@ export default async function BookingsPage({
               aria-current={active ? "page" : undefined}
               className={cn(
                 "flex h-9 shrink-0 items-center gap-1.5 rounded-pill border px-3.5 text-sm transition-colors",
-                active ? "border-amber/50 bg-amber/12 text-amber-strong" : "border-line text-muted hover:text-fg",
+                active ? "border-amber/50 bg-amber/12 text-amber-ink" : "border-line text-muted hover:text-fg",
               )}
             >
               {tab.label}
@@ -124,7 +124,7 @@ export default async function BookingsPage({
           <input
             name="q"
             defaultValue={filters.q}
-            placeholder="Vardas, telefonas, el. paštas, BN-…"
+            placeholder="Vardas, telefonas, el. paštas, EC-…"
             className={adminInput}
           />
         </label>
@@ -204,7 +204,7 @@ export default async function BookingsPage({
                     <td className="px-4 py-3 align-top">
                       <Link
                         href={`/admin/rezervacijos/${row.id}`}
-                        className="font-semibold text-amber after:absolute after:inset-0 hover:underline"
+                        className="font-semibold text-amber-ink after:absolute after:inset-0 hover:underline"
                       >
                         {bookingNumber(row.number)}
                       </Link>
@@ -252,7 +252,7 @@ export default async function BookingsPage({
                 <div className="flex items-start justify-between gap-3">
                   <Link
                     href={`/admin/rezervacijos/${row.id}`}
-                    className="font-semibold text-amber after:absolute after:inset-0"
+                    className="font-semibold text-amber-ink after:absolute after:inset-0"
                   >
                     {bookingNumber(row.number)}
                   </Link>

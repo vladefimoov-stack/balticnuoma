@@ -1,12 +1,12 @@
-# Baltic Nuoma
+# econuom
 
-Сайт аренды автомобилей **Baltic Nuoma** (Klaipėda): публичная часть на LT/EN с каталогом
+Сайт аренды автомобилей **econuom** (юрлицо MB Baltra, Klaipėda): публичная часть на LT/EN с каталогом
 авто, онлайн-бронированием и админ-панелью для менеджеров.
 
 Архитектура и соглашения — в [`CLAUDE.md`](./CLAUDE.md). Что должен предоставить владелец — в [`TODO.md`](./TODO.md).
 
 > Статус: **все фазы готовы** (3D исключено по решению владельца). Сайт работает на
-> https://www.balticnuoma.lt; что осталось сделать владельцу — в [`TODO.md`](./TODO.md).
+> https://www.econuom.lt; что осталось сделать владельцу — в [`TODO.md`](./TODO.md).
 
 ## Что умеет сайт
 
@@ -71,7 +71,7 @@ E2E-тесты сами запускают production-сборку на `:3100` 
 WCAG 2.1 AA). Против живого сайта (только чтение, заявка не создаётся):
 
 ```bash
-E2E_BASE_URL=https://www.balticnuoma.lt npm run test:e2e
+E2E_BASE_URL=https://www.econuom.lt npm run test:e2e
 ```
 
 Lighthouse (мобильный профиль, локальная production-сборка): Performance 90–98, LCP 1,1 с,

@@ -26,7 +26,7 @@ describe("formatSelection", () => {
 });
 
 describe("helpers", () => {
-  it("pads booking numbers", () => assert.equal(bookingNumber(11), "BN-000011"));
+  it("pads booking numbers", () => assert.equal(bookingNumber(11), "EC-000011"));
   it("normalizes Lithuanian phone numbers", () => {
     assert.equal(normalizePhone("8 612 34567"), "+37061234567");
     assert.equal(normalizePhone("+370 (612) 34-567"), "+37061234567");

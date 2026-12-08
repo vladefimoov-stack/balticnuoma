@@ -181,7 +181,7 @@ export function FleetCalendar({ days, today, cars, items }: Props) {
             Skambino klientas?{" "}
             <Link
               href={`/admin/rezervacijos/nauja?car=${form.carId}&nuo=${form.from}&iki=${form.to}`}
-              className="font-medium text-amber hover:underline"
+              className="font-medium text-amber-ink hover:underline"
             >
               Sukurti rezervaciją šioms datoms →
             </Link>
@@ -235,7 +235,7 @@ export function FleetCalendar({ days, today, cars, items }: Props) {
                   className={cn(
                     "flex flex-col items-center py-1.5 text-[0.7rem] leading-tight",
                     isWeekend(day) ? "text-muted" : "text-muted",
-                    day === today && "bg-amber/12 font-semibold text-amber-strong",
+                    day === today && "bg-amber/12 font-semibold text-amber-ink",
                   )}
                 >
                   <span className="h-3.5 self-start overflow-visible pl-1 whitespace-nowrap text-fg/80">
@@ -254,7 +254,7 @@ export function FleetCalendar({ days, today, cars, items }: Props) {
               <div className="sticky left-0 z-10 flex w-28 shrink-0 flex-col justify-center gap-1 border-r border-line bg-surface px-3 py-2 sm:w-44">
                 <Link
                   href={`/admin/automobiliai/${car.id}`}
-                  className="truncate text-xs font-medium hover:text-amber sm:text-sm"
+                  className="truncate text-xs font-medium hover:text-amber-ink sm:text-sm"
                 >
                   {car.title}
                 </Link>

@@ -145,8 +145,8 @@ export function SettingsForms({ initial }: { initial: SettingsValues }) {
       >
         <div className="grid gap-4 sm:grid-cols-2">
           {contactField("phone", "Telefonas", { required: true, inputMode: "tel", placeholder: "+370 600 00000" })}
-          {contactField("telegram_username", "Telegram vardas (be @)", { placeholder: "balticnuoma" })}
-          {contactField("email", "El. paštas klientams", { type: "email", placeholder: "info@balticnuoma.lt" })}
+          {contactField("telegram_username", "Telegram vardas (be @)", { placeholder: "econuom" })}
+          {contactField("email", "El. paštas klientams", { type: "email", placeholder: "info@econuom.lt" })}
           <div className="sm:col-span-2">
             {contactField("address", "Adresas", { placeholder: "Birutės g. 14, Klaipėda" })}
           </div>
@@ -175,12 +175,12 @@ export function SettingsForms({ initial }: { initial: SettingsValues }) {
         value={() => company}
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          {companyField("legal_name", "Juridinis pavadinimas", { placeholder: "MB Baltic Nuoma", maxLength: 120 })}
+          {companyField("legal_name", "Juridinis pavadinimas", { placeholder: "MB Baltra", maxLength: 120 })}
           {companyField("company_code", "Įmonės kodas", { placeholder: "300000000", maxLength: 20 })}
           {companyField("vat_code", "PVM mokėtojo kodas", { placeholder: "LT100000000000", maxLength: 20 })}
           {companyField("privacy_email", "El. paštas asmens duomenų klausimams", {
             type: "email",
-            placeholder: "info@balticnuoma.lt",
+            placeholder: "info@econuom.lt",
           })}
           <div className="sm:col-span-2">
             {companyField("registered_address", "Buveinės (juridinis) adresas", {
@@ -204,7 +204,7 @@ export function SettingsForms({ initial }: { initial: SettingsValues }) {
             value={notifyEmail}
             onChange={(e) => setNotifyEmail(e.target.value)}
             className={adminInput}
-            placeholder="rezervacijos@balticnuoma.lt"
+            placeholder="rezervacijos@econuom.lt"
           />
         </label>
         <TestEmailButton />
@@ -238,7 +238,7 @@ export function SettingsForms({ initial }: { initial: SettingsValues }) {
                           }
                           className={cn(
                             "h-10 w-10 rounded-lg border text-xs font-semibold transition-colors",
-                            on ? "border-amber bg-amber/15 text-amber-strong" : "border-line text-muted hover:text-fg",
+                            on ? "border-amber bg-amber/15 text-amber-ink" : "border-line text-muted hover:text-fg",
                           )}
                         >
                           {label}
@@ -280,7 +280,7 @@ export function SettingsForms({ initial }: { initial: SettingsValues }) {
         <button
           type="button"
           onClick={() => setHours([...hours, { days: [6], opens: "10:00", closes: "14:00" }])}
-          className="inline-flex items-center gap-1.5 self-start text-sm text-amber hover:underline"
+          className="inline-flex items-center gap-1.5 self-start text-sm text-amber-ink hover:underline"
         >
           <Plus className="size-4" aria-hidden /> Pridėti eilutę
         </button>

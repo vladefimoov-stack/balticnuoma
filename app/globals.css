@@ -1,30 +1,32 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────────────────
-   Baltic Nuoma — design tokens
+   econuom — design tokens
    Every token is exposed as a CSS custom property (e.g. var(--color-amber))
    so it can be read from JS / WebGL code as well as Tailwind utilities
-   (bg-surface, text-muted, border-line, text-amber …).
+   (bg-surface, text-muted, border-line, text-amber-ink …).
    ────────────────────────────────────────────────────────────────────────── */
 @theme {
-  /* Surfaces — light theme (2026-11-29): soft grey-green page, white cards */
-  --color-bg: #f3f6f4;
+  /* Surfaces — light theme: warm off-white page, white cards */
+  --color-bg: #f5f4f0;
   --color-surface: #ffffff;
-  --color-surface-2: #e7ede9;
-  --color-line: rgb(16 34 25 / 0.1);
-  --color-line-strong: rgb(16 34 25 / 0.18);
+  --color-surface-2: #eceae3;
+  --color-line: rgb(30 27 18 / 0.1);
+  --color-line-strong: rgb(30 27 18 / 0.18);
 
   /* Text */
-  --color-fg: #111a15;
-  --color-muted: #526159;
+  --color-fg: #1a1916;
+  --color-muted: #5e5b52;
 
-  /* Accent — deep emerald → petrol blue. The tokens keep their historical "amber" names
-     (text-amber, bg-amber, …): they ARE the brand accent, whatever its colour. */
-  --color-amber: #0b7a4b;
-  --color-amber-strong: #096a41;
-  --color-amber-soft: #0f6b45;
-  --color-silver: #1f5f7a;
-  --color-on-amber: #ffffff;
+  /* Accent — amber #F2A900 (owner, 2026-12-08). It is a FILL colour: buttons, badges, selected days,
+     focus borders, the logo. Light amber can't carry text on a light page (≈ 2:1), so accent TEXT uses
+     amber-ink (5.4:1) — text-amber-ink, never text-amber. */
+  --color-amber: #f2a900;
+  --color-amber-strong: #d99700;
+  --color-amber-ink: #8a5a00;
+  --color-amber-soft: #6e4700;
+  --color-silver: #b07400;
+  --color-on-amber: #1a1916;
 
   /* Availability statuses */
   --color-free: #22c55e;
@@ -60,8 +62,8 @@
   --radius-pill: 999px;
 
   /* Shadows */
-  --shadow-glow: 0 8px 22px -10px rgb(11 122 75 / 0.5);
-  --shadow-card: 0 1px 2px rgb(16 34 25 / 0.05), 0 14px 30px -18px rgb(16 34 25 / 0.22);
+  --shadow-glow: 0 8px 22px -10px rgb(242 169 0 / 0.55);
+  --shadow-card: 0 1px 2px rgb(30 27 18 / 0.05), 0 14px 30px -18px rgb(30 27 18 / 0.22);
 }
 
 /* Font families come from next/font CSS variables set on <html>.
@@ -72,22 +74,23 @@
   --font-logo: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Dark band inside the light site (footer): the same tokens, redefined. Light accents keep
-   AA contrast on the dark green ground. */
+/* Dark band inside the light site (footer): the same tokens, redefined. On the dark ground the
+   bright amber itself is readable, so amber-ink = amber here. */
 @utility theme-dark-band {
-  --color-bg: #0f1712;
-  --color-surface: #16201a;
-  --color-surface-2: #1d2a22;
+  --color-bg: #17160f;
+  --color-surface: #1f1e17;
+  --color-surface-2: #29271f;
   --color-line: rgb(255 255 255 / 0.09);
   --color-line-strong: rgb(255 255 255 / 0.17);
-  --color-fg: #eef3f0;
-  --color-muted: #a2b0a8;
-  --color-amber: #9ee0c0;
-  --color-amber-strong: #84d4ad;
-  --color-amber-soft: #c9f0dc;
-  --color-silver: #b5d8e6;
-  --color-on-amber: #062012;
-  --glass-bg: rgb(15 23 18 / 0.78);
+  --color-fg: #f3f1ea;
+  --color-muted: #aba697;
+  --color-amber: #f2a900;
+  --color-amber-strong: #ffbb1f;
+  --color-amber-ink: #f2a900;
+  --color-amber-soft: #ffd36b;
+  --color-silver: #d8c69a;
+  --color-on-amber: #1a1916;
+  --glass-bg: rgb(23 22 15 / 0.78);
   color-scheme: dark;
   color: var(--color-fg);
   background-color: var(--color-bg);
@@ -132,7 +135,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-amber);
+    outline: 2px solid var(--color-amber-ink);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -163,9 +166,9 @@
   backdrop-filter: blur(18px) saturate(140%);
 }
 
-/* Accent gradient text (emerald → petrol). */
+/* Accent gradient text (dark amber → amber), for large headings only (≥ 3:1). */
 @utility text-gradient {
-  background: linear-gradient(100deg, var(--color-amber) 0%, var(--color-amber-soft) 35%, var(--color-silver) 100%);
+  background: linear-gradient(100deg, var(--color-amber-ink) 0%, var(--color-silver) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -312,14 +315,14 @@
     list-style: disc;
   }
   & li::marker {
-    color: var(--color-amber);
+    color: var(--color-amber-ink);
   }
   & strong {
     font-weight: 600;
     color: var(--color-fg);
   }
   & a {
-    color: var(--color-amber);
+    color: var(--color-amber-ink);
     text-decoration: underline;
     text-underline-offset: 3px;
     overflow-wrap: anywhere;

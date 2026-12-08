@@ -39,7 +39,7 @@ export async function Requirements({ rules, deposit, contacts }: Props) {
         <ul className="flex flex-col divide-y divide-line border-y border-line">
           {items.map(({ icon: Icon, title, text }, i) => (
             <Reveal as="li" key={title} delay={i} className="flex gap-5 py-6">
-              <Icon className="mt-0.5 size-6 shrink-0 text-amber" aria-hidden />
+              <Icon className="mt-0.5 size-6 shrink-0 text-amber-ink" aria-hidden />
               <div>
                 <h3 className="font-display text-base font-semibold">{title}</h3>
                 <p className="mt-1.5 leading-relaxed text-muted">{text}</p>

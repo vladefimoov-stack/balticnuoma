@@ -10,7 +10,7 @@ type Check = { ok: boolean; detail: string };
 
 const ADDRESS = /^[^\s<>"@]+@([^\s<>"@]+\.[^\s<>"@]+)$/;
 
-/** "Baltic Nuoma <rezervacijos@balticnuoma.lt>" or "rezervacijos@balticnuoma.lt". */
+/** "econuom <rezervacijos@econuom.lt>" or "rezervacijos@econuom.lt". */
 export function describeFrom(raw: string | undefined): Check & { domain: string | null } {
   const from = (raw ?? "").trim();
   if (!from) {
@@ -71,11 +71,11 @@ export async function checkResendKey(key: string | undefined, fromDomain: string
 export async function testSendToSink(): Promise<Check> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) return { ok: false, detail: "RESEND_API_KEY is not set" };
-  const from = process.env.EMAIL_FROM?.trim() || "Baltic Nuoma <onboarding@resend.dev>";
+  const from = process.env.EMAIL_FROM?.trim() || "econuom <onboarding@resend.dev>";
   const { data, error } = await new Resend(apiKey).emails.send({
     from,
     to: "delivered@resend.dev",
-    subject: "Baltic Nuoma — health check",
+    subject: "econuom — health check",
     text: "Automatic delivery test from /api/health.",
   });
   if (error) return { ok: false, detail: `${error.name}: ${error.message}` };

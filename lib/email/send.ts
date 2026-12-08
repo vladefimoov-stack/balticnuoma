@@ -36,7 +36,7 @@ export async function sendEmail(email: OutgoingEmail): Promise<SendResult> {
     return { sent: false, reason: "not_configured" };
   }
 
-  const from = process.env.EMAIL_FROM?.trim() || "Baltic Nuoma <onboarding@resend.dev>";
+  const from = process.env.EMAIL_FROM?.trim() || "econuom <onboarding@resend.dev>";
   try {
     const { data, error } = await new Resend(apiKey).emails.send(
       {

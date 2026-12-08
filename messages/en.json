@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Baltic Nuoma — car rental for Bolt drivers in Klaipėda",
-    "titleTemplate": "%s | Baltic Nuoma",
+    "title": "econuom — car rental for Bolt drivers in Klaipėda",
+    "titleTemplate": "%s | econuom",
     "description": "Car rental for driving with Bolt in Klaipėda: fuel-efficient cars, unlimited mileage, insurance and maintenance included. Book online.",
     "descriptionFrom": "Car rental for driving with Bolt in Klaipėda: fuel-efficient cars, unlimited mileage, insurance and maintenance included, from €{price} per week. Book online.",
     "ogHeadline": "Cars for Bolt drivers in Klaipėda",
@@ -77,11 +77,11 @@
     },
     "privacy": {
       "title": "Privacy policy",
-      "description": "How Baltic Nuoma processes personal data under the GDPR."
+      "description": "How MB Baltra (econuom) processes personal data under the GDPR."
     },
     "cookies": {
       "title": "Cookie policy",
-      "description": "Which cookies the Baltic Nuoma website uses and how to manage them."
+      "description": "Which cookies the econuom website uses and how to manage them."
     }
   },
   "notFound": {
@@ -365,7 +365,7 @@
     "telegramValue": "Message us",
     "email": "Email",
     "hours": "Opening hours",
-    "mapTitle": "Baltic Nuoma office on the map",
+    "mapTitle": "econuom office on the map",
     "mapCityTitle": "Klaipėda on the map",
     "office": "Office",
     "officeClosed": "Temporarily closed"
@@ -528,7 +528,7 @@
     "contacts": "Questions? Call {phone}.",
     "contactsWithEmail": "Questions? Call {phone} or write to {email}.",
     "footerNote": "You received this email because you sent a booking request on {site}.",
-    "footerNoteDirect": "You received this email because you booked a car with Baltic Nuoma.",
+    "footerNoteDirect": "You received this email because you booked a car with econuom.",
     "received": {
       "subject": "Request received — {number}",
       "preview": "We have received your request: {car}, {period}.",

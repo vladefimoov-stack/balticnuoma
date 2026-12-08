@@ -2,13 +2,13 @@
 
 Сайт уже отдаёт поисковикам всё нужное — делать ничего не нужно, только подключить Google:
 
-| Что                   | Где                                                                                        |
-| --------------------- | ------------------------------------------------------------------------------------------ |
-| Карта сайта           | https://www.balticnuoma.lt/sitemap.xml — все страницы LT + EN и каждый опубликованный авто |
-| robots.txt            | https://www.balticnuoma.lt/robots.txt — закрыты `/admin` и `/api` (кроме картинок превью)  |
-| Канонические ссылки   | у каждой страницы `canonical` + `hreflang` (lt / en / x-default)                           |
-| Картинки для соцсетей | фирменная карточка сайта и отдельная карточка каждого авто (фото, название, цена «nuo»)    |
-| Разметка для Google   | `AutoRental` (адрес, телефон, часы работы), `Car` + цена за сутки, «хлебные крошки»        |
+| Что                   | Где                                                                                     |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| Карта сайта           | https://www.econuom.lt/sitemap.xml — все страницы LT + EN и каждый опубликованный авто  |
+| robots.txt            | https://www.econuom.lt/robots.txt — закрыты `/admin` и `/api` (кроме картинок превью)   |
+| Канонические ссылки   | у каждой страницы `canonical` + `hreflang` (lt / en / x-default)                        |
+| Картинки для соцсетей | фирменная карточка сайта и отдельная карточка каждого авто (фото, название, цена «nuo») |
+| Разметка для Google   | `AutoRental` (адрес, телефон, часы работы), `Car` + цена за сутки, «хлебные крошки»     |
 
 Тексты, цены, контакты и часы работы берутся из админки — после сохранения всё обновляется само
 (сайт — через минуту, карта сайта и превью — в течение 5 минут).
@@ -20,7 +20,7 @@ Search Console показывает, по каким запросам наход
 **Способ A — через DNS (рекомендуем, подтверждает сразу весь домен):**
 
 1. Откройте https://search.google.com/search-console → **Add property** → слева **Domain** →
-   впишите `balticnuoma.lt` → **Continue**.
+   впишите `econuom.lt` → **Continue**.
 2. Google покажет запись вида `google-site-verification=…` — скопируйте её.
 3. В IV.lt → ваш домен → **DNS zona** добавьте запись: тип **TXT**, имя — пусто (или `@`),
    значение — скопированная строка. Сохраните. Остальные записи (Vercel, Resend) не трогайте.
@@ -28,7 +28,7 @@ Search Console показывает, по каким запросам наход
 
 **Способ B — через мета-тег (если DNS трогать не хотите):**
 
-1. Search Console → **Add property** → справа **URL prefix** → `https://www.balticnuoma.lt` →
+1. Search Console → **Add property** → справа **URL prefix** → `https://www.econuom.lt` →
    **HTML tag**. Из тега `<meta name="google-site-verification" content="ABC…">` скопируйте только `ABC…`.
 2. Vercel → проект → **Settings → Environment Variables** → добавьте `GOOGLE_SITE_VERIFICATION` = `ABC…`
    (Production) → **Deployments → Redeploy**.
@@ -41,14 +41,14 @@ Search Console показывает, по каким запросам наход
 
 Карточка компании в Картах и в поиске «automobilių nuoma Klaipėda» даёт больше звонков, чем сам сайт.
 https://business.google.com → добавьте компанию: категория **Car rental agency** (Automobilių nuomos
-agentūra), адрес Birutės g. 14, LT-91204 Klaipėda, телефон, часы работы, сайт `https://www.balticnuoma.lt`,
+agentūra), адрес Birutės g. 14, LT-91204 Klaipėda, телефон, часы работы, сайт `https://www.econuom.lt`,
 фото автомобилей и офиса. Google подтвердит адрес (письмо / видео / звонок).
 
 ## 3. Аналитика (по желанию)
 
 Сайт умеет подключать **Google Analytics 4** — только после согласия посетителя в cookie-баннере.
 
-1. https://analytics.google.com → создайте ресурс для `www.balticnuoma.lt` → **Web stream** →
+1. https://analytics.google.com → создайте ресурс для `www.econuom.lt` → **Web stream** →
    скопируйте **Measurement ID** вида `G-XXXXXXX`.
 2. Vercel → Environment Variables → `NEXT_PUBLIC_GA_MEASUREMENT_ID` = `G-XXXXXXX` → **Redeploy**.
 

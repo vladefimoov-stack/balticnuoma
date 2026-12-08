@@ -23,7 +23,7 @@ export async function RulesList({ rules }: { rules: RentalRules }) {
     <ul className="flex flex-col gap-3">
       {items.map(({ icon: Icon, text }) => (
         <li key={text} className="flex items-center gap-3 text-sm">
-          <Icon className="size-5 shrink-0 text-amber/80" aria-hidden />
+          <Icon className="size-5 shrink-0 text-amber-ink" aria-hidden />
           {text}
         </li>
       ))}

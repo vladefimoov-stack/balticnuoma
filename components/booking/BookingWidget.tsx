@@ -479,7 +479,7 @@ export function BookingWidget({ locale, car, contacts }: Props) {
                   setStep("select");
                   setProblem(null);
                 }}
-                className="inline-flex items-center gap-1.5 self-start text-sm text-amber hover:text-amber-soft"
+                className="inline-flex items-center gap-1.5 self-start text-sm text-amber-ink hover:text-amber-soft"
               >
                 <ArrowLeft className="size-3.5" aria-hidden />
                 {t("back")}
@@ -579,7 +579,7 @@ export function BookingWidget({ locale, car, contacts }: Props) {
             <Checkbox id="bk-consent" error={errorText("consent")} {...register("consent")}>
               {t.rich("form.consent", {
                 terms: (chunks) => (
-                  <Link href="/salygos" target="_blank" className="text-amber underline hover:text-amber-soft">
+                  <Link href="/salygos" target="_blank" className="text-amber-ink underline hover:text-amber-soft">
                     {chunks}
                   </Link>
                 ),
@@ -587,7 +587,7 @@ export function BookingWidget({ locale, car, contacts }: Props) {
                   <Link
                     href="/privatumo-politika"
                     target="_blank"
-                    className="text-amber underline hover:text-amber-soft"
+                    className="text-amber-ink underline hover:text-amber-soft"
                   >
                     {chunks}
                   </Link>
@@ -608,7 +608,11 @@ export function BookingWidget({ locale, car, contacts }: Props) {
               >
                 <p>{problemText(problem)}</p>
                 {periodBack && (
-                  <button type="button" onClick={() => setStep("select")} className="self-start text-amber underline">
+                  <button
+                    type="button"
+                    onClick={() => setStep("select")}
+                    className="self-start text-amber-ink underline"
+                  >
                     {t("back")}
                   </button>
                 )}
@@ -635,7 +639,7 @@ export function BookingWidget({ locale, car, contacts }: Props) {
         <div className="flex flex-wrap gap-2">
           <a
             href={`tel:${contacts.phoneE164}`}
-            className="inline-flex h-9 items-center gap-2 rounded-pill border border-line px-4 text-xs font-semibold transition-colors hover:border-amber/60 hover:text-amber"
+            className="inline-flex h-9 items-center gap-2 rounded-pill border border-line px-4 text-xs font-semibold transition-colors hover:border-amber/60 hover:text-amber-ink"
           >
             <Phone className="size-3.5" aria-hidden />
             {contacts.phone}

@@ -94,7 +94,7 @@ export default async function CarsPage({
               </Link>
               <div className="flex flex-1 flex-col gap-3 p-4">
                 <div>
-                  <Link href={`/admin/automobiliai/${car.id}`} className="font-semibold hover:text-amber">
+                  <Link href={`/admin/automobiliai/${car.id}`} className="font-semibold hover:text-amber-ink">
                     {car.title}
                   </Link>
                   <p className="text-sm text-muted">

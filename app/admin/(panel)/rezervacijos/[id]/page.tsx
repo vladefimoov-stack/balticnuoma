@@ -83,7 +83,10 @@ export default async function BookingPage({ params, searchParams }: Params) {
               <Row label="Automobilis">
                 {b.car ? (
                   <span className="inline-flex flex-wrap items-center gap-2 sm:justify-end">
-                    <Link href={`/admin/automobiliai/${b.car.id}`} className="font-medium text-amber hover:underline">
+                    <Link
+                      href={`/admin/automobiliai/${b.car.id}`}
+                      className="font-medium text-amber-ink hover:underline"
+                    >
                       {b.car.title_lt}
                     </Link>
                     {b.car.plate && <span className="text-muted">{b.car.plate}</span>}
@@ -130,7 +133,7 @@ export default async function BookingPage({ params, searchParams }: Params) {
                 <span className="inline-flex flex-wrap items-center gap-3 sm:justify-end">
                   <a
                     href={`tel:${b.customer_phone}`}
-                    className="inline-flex items-center gap-1.5 text-amber hover:underline"
+                    className="inline-flex items-center gap-1.5 text-amber-ink hover:underline"
                   >
                     <Phone className="size-3.5" aria-hidden />
                     {b.customer_phone}
@@ -150,7 +153,7 @@ export default async function BookingPage({ params, searchParams }: Params) {
                 {b.customer_email ? (
                   <a
                     href={`mailto:${b.customer_email}`}
-                    className="inline-flex items-center gap-1.5 text-amber hover:underline"
+                    className="inline-flex items-center gap-1.5 text-amber-ink hover:underline"
                   >
                     <Mail className="size-3.5" aria-hidden />
                     {b.customer_email}

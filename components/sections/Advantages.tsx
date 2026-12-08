@@ -29,7 +29,7 @@ export async function Advantages() {
           <Reveal as="li" key={key} delay={i}>
             <Spotlight className="rounded-card">
               <div className="flex items-start gap-5 rounded-card border border-line bg-surface p-5 md:p-6">
-                <span className="grid size-12 shrink-0 place-items-center rounded-full border border-amber/30 bg-amber/8 text-amber">
+                <span className="grid size-12 shrink-0 place-items-center rounded-full border border-amber/30 bg-amber/8 text-amber-ink">
                   <Icon className="size-5" aria-hidden />
                 </span>
                 <div className="flex flex-col gap-1.5">

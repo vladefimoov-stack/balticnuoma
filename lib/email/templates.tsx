@@ -2,22 +2,22 @@ import { Body, Button, Container, Head, Hr, Html, Link, Preview, Section, Text }
 import type { CSSProperties, ReactNode } from "react";
 
 /**
- * Transactional emails (react-email). Light layout with the site's emerald brand —
+ * Transactional emails (react-email). Light layout with the site's amber brand —
  * readable in every client, including dark-mode inversions. All copy arrives
  * already translated; templates only lay it out.
  */
 
 const color = {
-  page: "#F3F6F4",
+  page: "#F5F4F0",
   card: "#FFFFFF",
-  ink: "#111A15",
-  header: "#0F1712",
-  text: "#1C2620",
-  muted: "#526159",
-  line: "#E1E8E4",
-  accent: "#0B7A4B",
-  accentOnDark: "#9EE0C0",
-  accentSoft: "#E7F3EC",
+  ink: "#1A1916",
+  header: "#17160F",
+  text: "#23211C",
+  muted: "#5E5B52",
+  line: "#E7E4DC",
+  accent: "#F2A900",
+  accentOnDark: "#F2A900",
+  accentSoft: "#FFF6DD",
 };
 
 const font = "'Manrope', 'Segoe UI', Helvetica, Arial, sans-serif";
@@ -33,12 +33,11 @@ const s = {
   brand: {
     margin: 0,
     color: color.accentOnDark,
-    fontSize: "15px",
+    fontSize: "17px",
     fontWeight: 800,
-    letterSpacing: "0.18em",
-    textTransform: "uppercase",
+    letterSpacing: "0.01em",
   } satisfies CSSProperties,
-  tagline: { margin: "4px 0 0", color: "#A2B0A8", fontSize: "12px" } satisfies CSSProperties,
+  tagline: { margin: "4px 0 0", color: "#ABA697", fontSize: "12px" } satisfies CSSProperties,
   card: { backgroundColor: color.card, borderRadius: "0 0 14px 14px", padding: "28px" } satisfies CSSProperties,
   h1: {
     margin: "0 0 16px",
@@ -91,7 +90,7 @@ const s = {
     padding: "13px 22px",
     backgroundColor: color.accent,
     borderRadius: "10px",
-    color: "#FFFFFF",
+    color: color.ink,
     fontSize: "15px",
     fontWeight: 700,
     textDecoration: "none",
@@ -113,7 +112,7 @@ function Layout(props: { lang: string; preview: string; tagline: string; footer:
       <Body style={s.body}>
         <Container style={s.container}>
           <Section style={s.header}>
-            <Text style={s.brand}>Baltic Nuoma</Text>
+            <Text style={s.brand}>econuom</Text>
             <Text style={s.tagline}>{props.tagline}</Text>
           </Section>
           <Section style={s.card}>{props.children}</Section>

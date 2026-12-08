@@ -1,5 +1,5 @@
 -- ═════════════════════════════════════════════════════════════════════════════
--- Baltic Nuoma — full database setup for a NEW Supabase project
+-- econuom (MB Baltra) — full database setup for a NEW Supabase project
 --
 -- GENERATED FILE — do not edit. Source: supabase/migrations/*.sql + supabase/seed.sql
 -- Regenerate with: npm run db:bundle
@@ -13,7 +13,7 @@ begin;
 do $guard$
 begin
   if to_regclass('public.cars') is not null then
-    raise exception 'Baltic Nuoma database is already installed — nothing to do. (Duomenų bazė jau įdiegta.)';
+    raise exception 'econuom database is already installed — nothing to do. (Duomenų bazė jau įdiegta.)';
   end if;
 end;
 $guard$;
@@ -1029,7 +1029,7 @@ select
 -- Seed: supabase/seed.sql
 -- ─────────────────────────────────────────────────────────────────────────────
 -- ─────────────────────────────────────────────────────────────────────────────
--- Baltic Nuoma · seed data
+-- econuom (MB Baltra) · seed data
 -- Idempotent: safe to run more than once (ON CONFLICT DO NOTHING).
 -- Local: applied automatically by `supabase db reset`.
 -- Production: run once in the Supabase SQL editor, or `supabase db push --include-seed`.
@@ -1067,7 +1067,7 @@ insert into public.settings (key, value, is_public, description) values
      "booking_email": null
    }', false, 'Kur siunčiamos naujų rezervacijų užklausos.'),
   ('company', '{
-     "legal_name": "MB Baltic Nuoma",
+     "legal_name": "MB Baltra",
      "company_code": "308190608",
      "vat_code": "",
      "registered_address": "",

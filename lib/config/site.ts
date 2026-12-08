@@ -4,7 +4,8 @@
  * in the Supabase `settings` table — these are the compile-time fallbacks.
  */
 export const site = {
-  name: "Baltic Nuoma",
+  /** Marketing name (owner, 2026-12-08). The legal entity is MB Baltra (settings.company). */
+  name: "econuom",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").trim().replace(/\/+$/, ""),
   phone: {
     display: "+370 654 37549",

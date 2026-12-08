@@ -331,7 +331,7 @@ export function BasicStep({ form, set, data, labels, errorField }: Props) {
               onClick={() =>
                 set({ customSpecs: [...form.customSpecs, { label_lt: "", value_lt: "", label_en: "", value_en: "" }] })
               }
-              className="inline-flex items-center gap-1.5 text-sm text-amber hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm text-amber-ink hover:underline"
             >
               <Plus className="size-4" aria-hidden /> Pridėti
             </button>
@@ -407,7 +407,7 @@ export function BasicStep({ form, set, data, labels, errorField }: Props) {
                   ],
                 })
               }
-              className="inline-flex items-center gap-1.5 text-sm text-amber hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm text-amber-ink hover:underline"
             >
               <Plus className="size-4" aria-hidden /> Sava įranga
             </button>
@@ -439,7 +439,7 @@ export function BasicStep({ form, set, data, labels, errorField }: Props) {
                   }
                   className="size-4 accent-amber"
                 />
-                <Icon className="size-4 text-amber/80" aria-hidden />
+                <Icon className="size-4 text-amber-ink" aria-hidden />
                 {labels.features[key]}
               </label>
             );

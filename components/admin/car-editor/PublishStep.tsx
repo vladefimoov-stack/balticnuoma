@@ -133,7 +133,7 @@ export function PublishStep({ carId, form, set, data, isAdmin, errorField }: Pro
             href={`/automobiliai/${form.slug}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-1.5 text-sm text-amber hover:underline"
+            className="mt-4 inline-flex items-center gap-1.5 text-sm text-amber-ink hover:underline"
           >
             <ExternalLink className="size-4" aria-hidden /> Peržiūrėti svetainėje
           </a>

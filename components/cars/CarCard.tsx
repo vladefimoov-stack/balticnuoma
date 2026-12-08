@@ -59,7 +59,7 @@ export async function CarCard({ car, locale, priority = false, className }: CarC
             <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted">
               {meta.map(({ icon: Icon, label }) => (
                 <li key={label} className="inline-flex items-center gap-1.5">
-                  <Icon className="size-4 text-amber/80" aria-hidden />
+                  <Icon className="size-4 text-amber-ink" aria-hidden />
                   {label}
                 </li>
               ))}

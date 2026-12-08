@@ -65,7 +65,7 @@ export function Navbar() {
           aria-label={t("label")}
           className="container-site flex h-(--nav-height) items-center justify-between gap-6"
         >
-          <Link href="/" className="-m-1 rounded-lg p-1" aria-label={`Baltic Nuoma — ${t("home")}`} onClick={close}>
+          <Link href="/" className="-m-1 rounded-lg p-1" aria-label={`${site.name} — ${t("home")}`} onClick={close}>
             <Logo />
           </Link>
 
@@ -163,7 +163,7 @@ export function Navbar() {
                         aria-current={active ? "page" : undefined}
                         className={cn(
                           "flex items-center justify-between py-5 font-display text-2xl tracking-tight",
-                          active ? "text-amber" : "text-fg",
+                          active ? "text-amber-ink" : "text-fg",
                         )}
                       >
                         {t(item.key)}

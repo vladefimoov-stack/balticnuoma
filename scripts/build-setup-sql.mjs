@@ -27,7 +27,7 @@ const sqlString = (s) => `'${s.replaceAll("'", "''")}'`;
 
 const parts = [
   `-- ═════════════════════════════════════════════════════════════════════════════
--- Baltic Nuoma — full database setup for a NEW Supabase project
+-- econuom (MB Baltra) — full database setup for a NEW Supabase project
 --
 -- GENERATED FILE — do not edit. Source: supabase/migrations/*.sql + supabase/seed.sql
 -- Regenerate with: npm run db:bundle
@@ -41,7 +41,7 @@ begin;
 do $guard$
 begin
   if to_regclass('public.cars') is not null then
-    raise exception 'Baltic Nuoma database is already installed — nothing to do. (Duomenų bazė jau įdiegta.)';
+    raise exception 'econuom database is already installed — nothing to do. (Duomenų bazė jau įdiegta.)';
   end if;
 end;
 $guard$;

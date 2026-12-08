@@ -41,11 +41,11 @@ describe("company requisites setting", () => {
     assert.ok(companySchema.safeParse(empty).success);
     assert.ok(
       companySchema.safeParse({
-        legal_name: "UAB „Baltic Nuoma“",
+        legal_name: "MB „Baltra“",
         company_code: "305000000",
         vat_code: "LT100000000000",
         registered_address: "Birutės g. 21, Klaipėda",
-        privacy_email: "info@balticnuoma.lt",
+        privacy_email: "info@econuom.lt",
       }).success,
     );
   });

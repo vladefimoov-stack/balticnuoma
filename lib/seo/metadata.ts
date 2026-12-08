@@ -15,7 +15,7 @@ type PageMetaInput = {
   href: Href;
   title: string;
   description: string;
-  /** Use `title` as is (no "| Baltic Nuoma" suffix) — the home page. */
+  /** Use `title` as is (no "| econuom" suffix) — the home page. */
   absoluteTitle?: boolean;
   /** OG image path or URL; defaults to the site card. */
   image?: { url: string; alt: string };

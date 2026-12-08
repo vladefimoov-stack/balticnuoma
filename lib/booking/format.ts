@@ -1,9 +1,9 @@
 import { TIME_ZONE, vilniusDayStart } from "@/lib/dates";
 import type { Selection } from "./schema";
 
-/** Human booking reference: 123 → "BN-000123". */
+/** Human booking reference: 123 → "EC-000123" (before the rename: "BN-…"). */
 export function bookingNumber(n: number | string) {
-  return `BN-${String(n).padStart(6, "0")}`;
+  return `EC-${String(n).padStart(6, "0")}`;
 }
 
 const intlLocale = (locale: string) => (locale === "en" ? "en-GB" : "lt-LT");

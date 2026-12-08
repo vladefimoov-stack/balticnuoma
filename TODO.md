@@ -1,8 +1,36 @@
 # TODO — что осталось сделать владельцу
 
 Разработка закончена (фазы 1–8; 3D исключено). Ниже — всё, что зависит от владельца. Почти всё
-меняется в админке www.balticnuoma.lt/admin без разработчика; пока пункт не закрыт, на сайте стоит
-понятная заглушка.
+меняется в админке (сейчас www.balticnuoma.lt/admin, после смены домена — www.econuom.lt/admin) без
+разработчика; пока пункт не закрыт, на сайте стоит понятная заглушка.
+
+## 0. Переименование: econuom (бренд) и MB Baltra (юрлицо) — 2026-12-08
+
+На сайте, в письмах, логотипах, картинках для соцсетей и в коде уже стоят новые названия, основной цвет —
+янтарный #F2A900. Номера броней теперь `EC-000123` (старые `BN-…` в админке тоже находятся). Осталось:
+
+- [ ] **Админка → Nustatymai → Įmonės rekvizitai → Juridinis pavadinimas:** `MB Baltra` → Išsaugoti (из этого
+      поля берутся подвал, юр. страницы и разметка Google; пока там старое название — оно и видно).
+- [ ] **Vercel → Environment Variables → `EMAIL_FROM`:** `econuom <rezervacijos@…>` (имя отправителя писем) →
+      Redeploy.
+- [ ] **Email для персональных данных** — сейчас `balticnuoma@gmail.com`. Если будет новый ящик — вписать в
+      Įmonės rekvizitai.
+- [ ] **Договор аренды** — новые версии (LT|EN и RU) с MB „Baltra“ и адресом econuom.lt; старые не использовать.
+
+## Смена домена на econuom.lt (когда домен будет куплен)
+
+1. **Vercel** → проект → Settings → Domains → добавить `econuom.lt` и `www.econuom.lt` (основной — `www`);
+   у регистратора DNS — записи, которые покажет Vercel. Старые `balticnuoma.lt` / `www.balticnuoma.lt`
+   оставить в проекте с **Redirect 308 → www.econuom.lt** (ссылки и поиск не потеряются).
+2. **Vercel → Environment Variables:** `NEXT_PUBLIC_SITE_URL` = `https://www.econuom.lt` → Redeploy
+   (канонические адреса, sitemap, картинки для соцсетей, ссылки в письмах).
+3. **Supabase → Authentication → URL Configuration:** Site URL `https://www.econuom.lt`, в Redirect URLs
+   добавить `https://www.econuom.lt/**` (вход в админку, сброс пароля).
+4. **Resend → Domains → Add Domain** `econuom.lt` + DNS-записи; затем `EMAIL_FROM` с адресом на econuom.lt
+   (`docs/EMAIL_SETUP.md`).
+5. **Google:** Search Console — добавить ресурс econuom.lt, отправить `sitemap.xml`, в старом ресурсе —
+   **Settings → Change of address**; Business Profile и GA4 — поменять адрес сайта.
+6. Проверка: https://www.econuom.lt/api/health → `"status": "ok"`.
 
 ## 1. До того, как давать ссылку клиентам
 
@@ -12,7 +40,7 @@
       `20261125140000_admin_bookings.sql` (ручные брони), `20261125160000_car_archive.sql` (удаление авто).
 - [ ] **Своя роль — admin** (иначе не видно удаления авто, настроек и пользователей): SQL из
       `docs/ADMIN_SETUP.md`. Менеджеру — отдельный вход: **Nustatymai → Naudotojai → Naujas naudotojas**.
-- [x] **Реквизиты компании** — MB Baltic Nuoma, įmonės kodas 308190608, buveinė Europos pr. 34-47, Kaunas,
+- [x] **Реквизиты компании** — MB Baltra (бывш. MB Baltic Nuoma), įmonės kodas 308190608, buveinė Europos pr. 34-47, Kaunas,
       email по данным balticnuoma@gmail.com. PVM kodas — добавить в **Nustatymai → Įmonės rekvizitai**, если MB
       станет плательщиком НДС.
 - [ ] **Контакты** — email для клиентов, Telegram (пока кнопка скрыта) → **Nustatymai → Kontaktai**.
@@ -39,7 +67,7 @@
 - [ ] **Юридическая проверка** `/salygos`, `/privatumo-politika`, `/slapukai` (+ EN) — черновики, вводные
       владельца внесены (2026-11-26): залог возвращается за 1–3 дня; штраф за опоздание и стоимость химчистки /
       сервиса — из залога; выезд за границу без согласия — залог не возвращается; оплата картой и наличными;
-      оператор данных MB Baltic Nuoma; хранение данных 6 месяцев (кроме того, что закон требует хранить дольше,
+      оператор данных MB Baltra; хранение данных 6 месяцев (кроме того, что закон требует хранить дольше,
       например бухгалтерских документов). `/salygos` выровнены с договором аренды (2026-11-26): суммы штрафов и
       сборов, оплата (до 2 мес. — сразу, дольше — 2 мес. вперёд, потом помесячно, пеня 0,1 %/день), только
       обязательное ОСАГО без KASKO, суды Клайпеды; в политике конфиденциальности — раздел о GPS и
@@ -64,13 +92,13 @@
 
 ## Готово
 
-- [x] Домен www.balticnuoma.lt на Vercel (balticnuoma.lt и \*.vercel.app → www).
+- [x] Домен www.balticnuoma.lt на Vercel (balticnuoma.lt и \*.vercel.app → www); переезд на econuom.lt — см. выше.
 - [x] Supabase (EU, Франкфурт), ключи в Vercel.
 - [x] Письма (Resend): домен подтверждён, тестовое письмо доходит.
 - [x] Карта Google — только после согласия на cookies (или по кнопке «Rodyti žemėlapį»).
 - [x] Цены, контакты, часы, реквизиты, машины, категории, пользователи — редактируются в админке.
 - [x] Сайт под водителей Bolt (2026-11-29): тексты, недельная цена, FAQ, условия (перевозка пассажиров
-      через Bolt разрешена), светлая изумрудная тема.
+      через Bolt разрешена); с 2026-12-08 — бренд econuom, янтарная тема.
 
 ## Отложено (решение владельца)
 

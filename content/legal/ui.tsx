@@ -21,7 +21,7 @@ export function External({ href, children }: { href: string; children: ReactNode
 
 /** A requisite the owner hasn't filled in yet (admin → Nustatymai → Įmonės rekvizitai). */
 export function Missing({ children }: { children: ReactNode }) {
-  return <span className="text-amber">{children}</span>;
+  return <span className="text-amber-ink">{children}</span>;
 }
 
 /** Renders a requisite, highlighting it when it's still a placeholder. */

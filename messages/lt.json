@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Baltic Nuoma — automobilių nuoma Bolt vairuotojams Klaipėdoje",
-    "titleTemplate": "%s | Baltic Nuoma",
+    "title": "econuom — automobilių nuoma Bolt vairuotojams Klaipėdoje",
+    "titleTemplate": "%s | econuom",
     "description": "Automobilių nuoma darbui su Bolt Klaipėdoje: taupūs automobiliai, neribota rida, draudimas ir techninė priežiūra įskaičiuoti. Rezervuokite internetu.",
     "descriptionFrom": "Automobilių nuoma darbui su Bolt Klaipėdoje: taupūs automobiliai, neribota rida, draudimas ir techninė priežiūra įskaičiuoti, nuo {price} € per savaitę. Rezervuokite internetu.",
     "ogHeadline": "Automobiliai Bolt vairuotojams Klaipėdoje",
@@ -77,11 +77,11 @@
     },
     "privacy": {
       "title": "Privatumo politika",
-      "description": "Kaip Baltic Nuoma tvarko asmens duomenis pagal BDAR."
+      "description": "Kaip MB Baltra (econuom) tvarko asmens duomenis pagal BDAR."
     },
     "cookies": {
       "title": "Slapukų politika",
-      "description": "Kokius slapukus naudoja Baltic Nuoma svetainė ir kaip juos valdyti."
+      "description": "Kokius slapukus naudoja econuom svetainė ir kaip juos valdyti."
     }
   },
   "notFound": {
@@ -365,7 +365,7 @@
     "telegramValue": "Parašykite mums",
     "email": "El. paštas",
     "hours": "Darbo laikas",
-    "mapTitle": "Baltic Nuoma biuras žemėlapyje",
+    "mapTitle": "econuom biuras žemėlapyje",
     "mapCityTitle": "Klaipėda žemėlapyje",
     "office": "Biuras",
     "officeClosed": "Laikinai uždarytas"
@@ -528,7 +528,7 @@
     "contacts": "Klausimai? Skambinkite {phone}.",
     "contactsWithEmail": "Klausimai? Skambinkite {phone} arba rašykite {email}.",
     "footerNote": "Šį laišką gavote, nes pateikėte rezervacijos užklausą svetainėje {site}.",
-    "footerNoteDirect": "Šį laišką gavote, nes rezervavote automobilį Baltic Nuoma.",
+    "footerNoteDirect": "Šį laišką gavote, nes rezervavote automobilį per econuom.",
     "received": {
       "subject": "Užklausa gauta — {number}",
       "preview": "Gavome jūsų užklausą: {car}, {period}.",

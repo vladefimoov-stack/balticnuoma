@@ -27,7 +27,7 @@ export async function Hero({ priceFrom, phone }: { priceFrom: number | null; pho
         </h1>
         <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">{t("subtitle")}</p>
         {priceFrom !== null && (
-          <p className="mt-6 inline-flex rounded-pill border border-amber/30 bg-amber/8 px-4 py-2 font-display text-lg font-extrabold text-amber">
+          <p className="mt-6 inline-flex rounded-pill border border-amber/30 bg-amber/8 px-4 py-2 font-display text-lg font-extrabold text-amber-ink">
             {t("priceFrom", { price: priceFrom })}
           </p>
         )}

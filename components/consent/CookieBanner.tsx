@@ -90,7 +90,7 @@ export function CookieBanner() {
       </div>
       <p id={`${id}-text`} className="mt-2 text-sm leading-relaxed text-muted">
         {t(analyticsEnabled ? "textAnalytics" : "text")}{" "}
-        <Link href="/slapukai" className="text-fg underline underline-offset-2 hover:text-amber">
+        <Link href="/slapukai" className="text-fg underline underline-offset-2 hover:text-amber-ink">
           {t("policy")}
         </Link>
       </p>

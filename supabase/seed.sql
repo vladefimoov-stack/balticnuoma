@@ -1,5 +1,5 @@
 -- ─────────────────────────────────────────────────────────────────────────────
--- Baltic Nuoma · seed data
+-- econuom (MB Baltra) · seed data
 -- Idempotent: safe to run more than once (ON CONFLICT DO NOTHING).
 -- Local: applied automatically by `supabase db reset`.
 -- Production: run once in the Supabase SQL editor, or `supabase db push --include-seed`.
@@ -37,7 +37,7 @@ insert into public.settings (key, value, is_public, description) values
      "booking_email": null
    }', false, 'Kur siunčiamos naujų rezervacijų užklausos.'),
   ('company', '{
-     "legal_name": "MB Baltic Nuoma",
+     "legal_name": "MB Baltra",
      "company_code": "308190608",
      "vat_code": "",
      "registered_address": "",

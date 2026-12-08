@@ -174,7 +174,7 @@ export async function sendTestEmail(): Promise<ActionResult> {
   const time = new Date().toLocaleString("lt-LT", { timeZone: "Europe/Vilnius" });
   const res = await sendEmail({
     to,
-    subject: "Bandomasis laiškas — Baltic Nuoma",
+    subject: "Bandomasis laiškas — econuom",
     text: `Laiškai iš svetainės veikia.\n\nIšsiųsta ${time} iš administravimo (Nustatymai → Pranešimai).`,
     html: `<p style="font-family:Arial,sans-serif;font-size:15px">Laiškai iš svetainės veikia ✔</p><p style="font-family:Arial,sans-serif;font-size:13px;color:#5b616b">Išsiųsta ${time} iš administravimo (Nustatymai → Pranešimai).</p>`,
   });

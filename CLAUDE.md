@@ -1,6 +1,9 @@
-# Baltic Nuoma — architecture & conventions
+# econuom — architecture & conventions
 
-Car rental website for **Baltic Nuoma** (office: Birutės g. 14, LT-91204 Klaipėda, Lithuania).
+Car rental website **econuom** (owner, 2026-12-08: marketing name; legal entity **MB Baltra**, formerly MB Baltic
+Nuoma; domain moving to **econuom.lt**). Office: Birutės g. 14, LT-91204 Klaipėda, Lithuania. Use `site.name` in
+code, "econuom" (lower case) in copy, "MB Baltra" only where the legal entity is meant (requisites, legal pages).
+Booking references are `EC-000123` (old emails say `BN-…`; admin search accepts both).
 **Positioning (owner, 2026-11-29): car rental for Bolt drivers in Klaipėda.** Copy rules:
 
 - "Bolt" only descriptively ("automobilių nuoma Bolt vairuotojams", "darbui su Bolt") — no Bolt logo,
@@ -60,7 +63,7 @@ npm run build        # production build (webpack)
 npm run check        # typecheck + lint + i18n key parity — run before every commit
 npm run test:unit    # pricing / availability / format / consent unit tests (tests/unit, node:test + tsx)
 npm run test:e2e     # Playwright smoke + axe on the production build (:3100); `npm run build` first.
-                     # E2E_BASE_URL=https://www.balticnuoma.lt → read-only run against a deployment
+                     # E2E_BASE_URL=https://www.econuom.lt → read-only run against a deployment
 npm run format       # prettier (with tailwind class sorting)
 npm run i18n:check   # messages/en.json must have exactly the keys of lt.json
 
@@ -348,13 +351,14 @@ utilities and as CSS variables (read them from JS/WebGL with `getComputedStyle`)
 
 | Token                                              | Value                                         | Utility examples                      |
 | -------------------------------------------------- | --------------------------------------------- | ------------------------------------- |
-| `--color-bg`                                       | `#F3F6F4` grey-green page                     | `bg-bg`                               |
-| `--color-surface` / `--color-surface-2`            | `#FFFFFF` / `#E7EDE9`                         | `bg-surface`                          |
-| `--color-fg` / `--color-muted`                     | `#111A15` / `#526159`                         | `text-fg`, `text-muted`               |
+| `--color-bg`                                       | `#F5F4F0` warm off-white page                 | `bg-bg`                               |
+| `--color-surface` / `--color-surface-2`            | `#FFFFFF` / `#ECEAE3`                         | `bg-surface`                          |
+| `--color-fg` / `--color-muted`                     | `#1A1916` / `#5E5B52`                         | `text-fg`, `text-muted`               |
 | `--color-line` / `--color-line-strong`             | ink 10% / 18%                                 | `border-line` (1px dividers)          |
-| `--color-amber` (+`-soft`, `-strong`)              | `#0B7A4B` emerald (the accent; old name kept) | CTA, links, highlights, focus ring    |
-| `--color-on-amber`                                 | `#FFFFFF`                                     | text on accent buttons                |
-| `--color-silver`                                   | `#1F5F7A` petrol                              | end of accent gradients               |
+| `--color-amber` / `-strong`                        | `#F2A900` / `#D99700` — brand FILL            | buttons, badges, selected days, logo  |
+| `--color-amber-ink` / `-soft`                      | `#8A5A00` / `#6E4700` — accent TEXT           | `text-amber-ink`, hover text, links   |
+| `--color-on-amber`                                 | `#1A1916`                                     | text on amber buttons                 |
+| `--color-silver`                                   | `#B07400`                                     | end of accent gradients               |
 | `--color-free` / `-busy` / `-pending` / `-blocked` | `#22C55E` / `#EF4444` / `#F59E0B` / `#6B7280` | status fills, calendar cells          |
 | `--color-free-ink` / `-busy-ink` / `-pending-ink`  | `#166534` / `#B91C1C` / `#92400E`             | status TEXT (`text-busy-ink`, badges) |
 
@@ -363,16 +367,17 @@ utilities and as CSS variables (read them from JS/WebGL with `getComputedStyle`)
 - Type scale: `text-display-xl | -lg | -md` (fluid clamp) for headings.
 - Custom utilities: `container-site`, `glass` (pair with `border border-line`),
   `text-gradient`, `hairline-accent`, `eyebrow`, `bg-aurora`.
-- **Light theme with an emerald accent** (owner chose it 2026-11-29 from the "Для водителей Bolt" variants).
-  The `amber` tokens keep their names but hold the emerald accent. Not Bolt's own brand green and no Bolt
-  logos (trademark) unless the owner becomes an official Bolt partner and provides their brand rules.
-- Contrast: accent text ≥ 4.5:1 on bg / surface / surface-2 — never put `text-amber/80` or `text-muted/70`
-  on text (axe fails); opacity is fine on icons and decoration.
+- **Light theme with an amber accent #F2A900** (owner, 2026-12-08; the light layout was chosen 2026-11-29).
+  Amber is a fill colour — on a light page it is ≈ 2:1 as text. **Accent text is always `text-amber-ink`**
+  (5.4:1), never `text-amber`; `text-gradient` (amber-ink → silver) is for large headings only. No Bolt brand
+  colours or logos (trademark) unless the owner becomes an official Bolt partner and provides their brand rules.
+- Contrast: text ≥ 4.5:1 on bg / surface / surface-2 — never `text-muted/70` or translucent accent on text (axe
+  fails); opacity is fine on icons and decoration. Focus ring = amber-ink.
 - Glassmorphism only on the navbar, floating contacts and small overlays (badges on photos).
 - Buttons are static (owner's request): no magnetic pull, sweep, glow or moving icons —
   only a short color transition on hover.
-- The admin uses the same light theme (2026-11-29); accent text on tinted chips is `text-amber-strong`.
-- Dark band: the same tokens redefined by `theme-dark-band` (footer: dark green, mint accent). OG cards
+- The admin uses the same light theme; accent text on tinted chips is `text-amber-ink`.
+- Dark band: the same tokens redefined by `theme-dark-band` (footer: warm graphite; there amber-ink = amber). OG cards
   (`lib/seo/og-image.tsx`) and emails (`lib/email/templates.tsx`) carry their own literal copies of the palette.
 
 ## Motion & performance rules

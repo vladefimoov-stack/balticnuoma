@@ -103,7 +103,7 @@ export async function listBookings(db: Db, filters: BookingFilters, opts: { all?
     query = query.overlaps("period", rangeLiteral(vilniusDayStart(from), vilniusDayStart(addDaysIso(to, 1))));
   }
   if (filters.q) {
-    const term = filters.q.replace(/^BN-?/i, "");
+    const term = filters.q.replace(/^(EC|BN)-?/i, ""); // EC-000123; old emails say BN-000123
     if (/^\d+$/.test(term)) {
       query = query.eq("number", Number(term));
     } else {

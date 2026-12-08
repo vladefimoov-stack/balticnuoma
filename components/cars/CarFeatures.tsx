@@ -24,7 +24,7 @@ export async function CarFeatures({ features, locale }: { features: Feature[]; l
             key={f.key}
             className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-sm"
           >
-            <Icon className="size-5 shrink-0 text-amber/80" aria-hidden />
+            <Icon className="size-5 shrink-0 text-amber-ink" aria-hidden />
             {label}
           </li>
         );

@@ -3,7 +3,7 @@ import { Logo } from "@/components/brand/Logo";
 import { TelegramIcon } from "@/components/ui/BrandIcons";
 import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { mapsDirectionsUrl } from "@/lib/config/site";
+import { mapsDirectionsUrl, site } from "@/lib/config/site";
 import { CookieSettingsButton } from "@/components/consent/CookieBanner";
 import { getPublicSettings } from "@/lib/data/settings";
 import { formatOpeningHours } from "@/lib/format/hours";
@@ -25,7 +25,7 @@ export async function Footer() {
 
       <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1fr] lg:gap-8">
         <div className="flex flex-col gap-5">
-          <Link href="/" className="-m-1 self-start rounded-lg p-1" aria-label={`Baltic Nuoma — ${tn("home")}`}>
+          <Link href="/" className="-m-1 self-start rounded-lg p-1" aria-label={`${site.name} — ${tn("home")}`}>
             <Logo />
           </Link>
           <p className="max-w-xs text-sm leading-relaxed text-muted">{t("tagline")}</p>
@@ -54,10 +54,10 @@ export async function Footer() {
                 rel="noopener noreferrer"
                 className={`${linkClass} group inline-flex items-start gap-2.5`}
               >
-                <MapPin className="mt-0.5 size-4 shrink-0 text-amber" aria-hidden />
+                <MapPin className="mt-0.5 size-4 shrink-0 text-amber-ink" aria-hidden />
                 <span>
                   {contacts.address}
-                  <span className="ml-1.5 inline-flex items-center gap-0.5 text-xs text-amber/80 group-hover:text-amber">
+                  <span className="ml-1.5 inline-flex items-center gap-0.5 text-xs text-amber-ink group-hover:text-amber-ink">
                     {tc("directions")}
                     <ArrowUpRight className="size-3" aria-hidden />
                   </span>
@@ -65,12 +65,12 @@ export async function Footer() {
               </a>
             ) : (
               <p className="inline-flex items-start gap-2.5 text-sm text-muted">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-amber" aria-hidden />
+                <MapPin className="mt-0.5 size-4 shrink-0 text-amber-ink" aria-hidden />
                 {tc("officeClosed")}
               </p>
             )}
             <a href={`tel:${contacts.phoneE164}`} className={`${linkClass} inline-flex items-center gap-2.5`}>
-              <Phone className="size-4 shrink-0 text-amber" aria-hidden />
+              <Phone className="size-4 shrink-0 text-amber-ink" aria-hidden />
               {contacts.phone}
             </a>
             {contacts.telegramUrl && (
@@ -80,12 +80,12 @@ export async function Footer() {
                 rel="noopener noreferrer"
                 className={`${linkClass} inline-flex items-center gap-2.5`}
               >
-                <TelegramIcon size={16} className="shrink-0 text-amber" />
+                <TelegramIcon size={16} className="shrink-0 text-amber-ink" />
                 Telegram
               </a>
             )}
             <p className="inline-flex items-center gap-2.5 text-sm text-muted">
-              <Clock className="size-4 shrink-0 text-amber" aria-hidden />
+              <Clock className="size-4 shrink-0 text-amber-ink" aria-hidden />
               <span>
                 <span className="sr-only">{t("hours")}: </span>
                 {formatOpeningHours(openingHours, locale).join(", ")}

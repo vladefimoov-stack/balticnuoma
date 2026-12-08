@@ -107,7 +107,7 @@ export function PhotosStep({ carId, images }: { carId: string; images: EditorIma
           over ? "border-amber bg-amber/5" : "border-line-strong hover:border-amber/50",
         )}
       >
-        <ImagePlus className="size-8 text-amber" aria-hidden />
+        <ImagePlus className="size-8 text-amber-ink" aria-hidden />
         <span className="font-medium">Nutempkite nuotraukas čia arba spauskite ir pasirinkite</span>
         <span className="text-sm text-muted">
           Galima kelias iš karto. Nuotraukos automatiškai sumažinamos ir suspaudžiamos (WebP). Rekomenduojama: visas
@@ -226,7 +226,7 @@ export function PhotosStep({ carId, images }: { carId: string; images: EditorIma
                       type="button"
                       disabled={pending}
                       onClick={() => act(() => setCoverImage(carId, img.id))}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line px-3 text-xs hover:border-amber/50 hover:text-amber"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line px-3 text-xs hover:border-amber/50 hover:text-amber-ink"
                     >
                       <Star className="size-3.5" aria-hidden /> Viršelis
                     </button>

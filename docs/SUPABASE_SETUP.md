@@ -17,7 +17,7 @@
 1. Откройте https://supabase.com и нажмите **Start your project** (или **Sign in**).
 2. Выберите **Continue with GitHub** — удобнее всего, раз репозиторий уже на GitHub.
    Подтвердите доступ.
-3. Если Supabase попросит создать **организацию** (Organization): имя — `Baltic Nuoma`,
+3. Если Supabase попросит создать **организацию** (Organization): имя — `Baltic Nuoma` (так называется существующая организация; для нового проекта можно `econuom`),
    тип — _Company_ или _Personal_ (не важно), план — **Free**. Нажмите **Create organization**.
 
 ## Шаг 2. Создание проекта
@@ -63,7 +63,7 @@
 
 **Если появилась ошибка:**
 
-- `Baltic Nuoma database is already installed` — база уже установлена (скрипт запускали
+- `econuom database is already installed` — база уже установлена (скрипт запускали
   раньше). Всё в порядке, ничего делать не нужно.
 - любая другая ошибка — скопируйте её текст и пришлите мне. Скрипт работает «всё или ничего»:
   при ошибке в базе ничего не меняется, его можно спокойно запустить ещё раз после исправления.
@@ -96,7 +96,7 @@
 2. Найдите переключатель **Allow new users to sign up** и **выключите** его.
    Нажмите **Save changes**.
 3. Там же, в разделе **Authentication**, откройте **URL Configuration**.
-4. В поле **Site URL** укажите адрес сайта: `https://www.balticnuoma.lt`.
+4. В поле **Site URL** укажите адрес сайта: `https://www.econuom.lt`.
    Нажмите **Save changes**.
 
 ## Шаг 6. Скопировать три значения для сайта
@@ -129,7 +129,7 @@
    | Config     | `NEXT_PUBLIC_SUPABASE_URL`      | Project URL из шага 6.1                     |
    | Config     | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Publishable key (`sb_publishable_…`) из 6.2 |
    | **Secret** | `SUPABASE_SERVICE_ROLE_KEY`     | Secret key (`sb_secret_…`) из 6.3           |
-   | Config     | `NEXT_PUBLIC_SITE_URL`          | `https://www.balticnuoma.lt`                |
+   | Config     | `NEXT_PUBLIC_SITE_URL`          | `https://www.econuom.lt`                    |
    - **Secret** — значение после сохранения нельзя посмотреть, только заменить. Для секретного
      ключа выбирайте именно его (если выбрать Config, Vercel покажет жёлтый значок ⚠ у имени).
    - **Environments** (внизу окна): отметьте **Production** и **Preview**; для Config можно
@@ -147,7 +147,7 @@
 
 ## Шаг 8. Проверка
 
-Откройте https://www.balticnuoma.lt/api/health — должно быть `"status": "ok"`, а у каждой
+Откройте https://www.econuom.lt/api/health — должно быть `"status": "ok"`, а у каждой
 проверки в `checks` — `"ok": true`. Если где-то `false`, в `detail` написано, что не так.
 
 ## Шаг 9. Сообщите мне

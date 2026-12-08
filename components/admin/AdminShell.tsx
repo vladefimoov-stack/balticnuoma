@@ -62,7 +62,7 @@ export function AdminShell({ user, pendingCount, children }: Props) {
           aria-current={isActive(item.href) ? "page" : undefined}
           className={cn(
             "flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors",
-            isActive(item.href) ? "bg-amber/12 text-amber-strong" : "text-muted hover:bg-fg/[0.04] hover:text-fg",
+            isActive(item.href) ? "bg-amber/12 text-amber-ink" : "text-muted hover:bg-fg/[0.04] hover:text-fg",
           )}
         >
           <item.icon className="size-[18px] shrink-0" aria-hidden />
@@ -92,7 +92,7 @@ export function AdminShell({ user, pendingCount, children }: Props) {
         Atidaryti svetainę
       </a>
       <div className="flex items-center justify-between gap-3 px-3">
-        <Link href="/admin/paskyra" className="min-w-0 rounded-lg hover:text-amber" title="Mano paskyra">
+        <Link href="/admin/paskyra" className="min-w-0 rounded-lg hover:text-amber-ink" title="Mano paskyra">
           <p className="truncate text-sm font-medium">{user.name}</p>
           <p className="text-xs text-muted">{user.role === "admin" ? "Administratorius" : "Vadybininkas"}</p>
         </Link>
@@ -117,7 +117,7 @@ export function AdminShell({ user, pendingCount, children }: Props) {
         <Link href="/admin" className="flex items-center gap-2.5 px-3 pt-2">
           <LogoMark className="size-8" />
           <span className="text-sm leading-tight font-semibold">
-            Baltic Nuoma
+            econuom
             <span className="block text-xs font-normal text-muted">Administravimas</span>
           </span>
         </Link>

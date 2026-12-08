@@ -31,7 +31,7 @@ export async function ContactList({ contacts, hours, locale }: Props) {
           value: (
             <>
               {contacts.address}
-              <span className="mt-1 flex items-center gap-1 text-sm text-amber">
+              <span className="mt-1 flex items-center gap-1 text-sm text-amber-ink">
                 {tc("directions")}
                 <ArrowUpRight className="size-3.5" aria-hidden />
               </span>
@@ -74,7 +74,7 @@ export async function ContactList({ contacts, hours, locale }: Props) {
       {items.map(({ key, icon: Icon, label, value, href, external }) => {
         const content = (
           <>
-            <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-amber">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-amber-ink">
               <Icon className="size-5" aria-hidden />
             </span>
             <span className="flex flex-col">

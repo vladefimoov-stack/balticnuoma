@@ -57,7 +57,7 @@ export function SuccessDialog({ result, onClose }: { result: BookingSuccess | nu
           {result.number && (
             <p className="flex w-full flex-col gap-1 rounded-xl border border-line bg-bg/60 px-4 py-3">
               <span className="text-xs tracking-wide text-muted uppercase">{t("number")}</span>
-              <span className="font-display text-2xl font-semibold tracking-wide text-amber">{result.number}</span>
+              <span className="font-display text-2xl font-semibold tracking-wide text-amber-ink">{result.number}</span>
             </p>
           )}
           <div id="booking-success-text" className="flex flex-col gap-2 text-sm leading-relaxed text-muted">

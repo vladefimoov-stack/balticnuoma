@@ -58,7 +58,7 @@ export function MapEmbed({ query, title, locale, zoom = 16, badge, className }: 
       {/* Notice in its own strip above the map, so it never covers Google's own controls. */}
       {badge && (
         <p className="flex items-center gap-2 border-b border-line bg-surface-2 px-4 py-3 text-sm font-medium text-fg">
-          <Clock aria-hidden className="size-4 shrink-0 text-amber" />
+          <Clock aria-hidden className="size-4 shrink-0 text-amber-ink" />
           {badge}
         </p>
       )}
@@ -71,13 +71,13 @@ export function MapEmbed({ query, title, locale, zoom = 16, badge, className }: 
         {!asking && !badge && (
           <MapPin
             aria-hidden
-            className="absolute top-1/2 left-1/2 size-8 -translate-x-1/2 -translate-y-full text-amber"
+            className="absolute top-1/2 left-1/2 size-8 -translate-x-1/2 -translate-y-full text-amber-ink"
           />
         )}
         {asking && (
           <div className="absolute inset-0 grid place-items-center p-5">
             <div className="flex max-w-xs flex-col items-center gap-4 rounded-card border border-line p-5 text-center glass">
-              <MapPin aria-hidden className="size-7 text-amber" />
+              <MapPin aria-hidden className="size-7 text-amber-ink" />
               <p className="text-sm leading-relaxed text-muted">{t("mapText")}</p>
               <Button size="sm" onClick={() => save({ maps: true, analytics: consent?.analytics ?? false })}>
                 {t("mapShow")}
@@ -86,7 +86,7 @@ export function MapEmbed({ query, title, locale, zoom = 16, badge, className }: 
                 href={external}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs text-amber hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs text-amber-ink hover:underline"
               >
                 {t("mapOpen")} <ExternalLink className="size-3" aria-hidden />
               </a>

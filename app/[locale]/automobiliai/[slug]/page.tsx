@@ -166,7 +166,7 @@ export default async function CarPage({ params }: Params) {
             <Reveal as="section" className="flex flex-col gap-5">
               <h2 className="text-display-md font-extrabold">{t("about")}</h2>
               <div
-                className="flex max-w-3xl flex-col gap-4 text-lg leading-relaxed text-muted [&_a]:text-amber [&_a]:underline [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-fg"
+                className="flex max-w-3xl flex-col gap-4 text-lg leading-relaxed text-muted [&_a]:text-amber-ink [&_a]:underline [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-fg"
                 dangerouslySetInnerHTML={{ __html: description }}
               />
             </Reveal>

@@ -1,6 +1,6 @@
 # Админ-панель — первый вход и работа с заявками
 
-Админ-панель: **https://www.balticnuoma.lt/admin** (только на литовском, в поиске не индексируется).
+Админ-панель: **https://www.econuom.lt/admin** (только на литовском, в поиске не индексируется).
 Регистрации на сайте нет — пользователей создаёте вы в Supabase. Ролей две:
 
 | Роль                    | Что может                                                                          |
@@ -23,7 +23,7 @@
 
    Внизу должна появиться одна строка с вашим именем и `admin`. Если строк нет — проверьте email.
 
-4. Откройте https://www.balticnuoma.lt/admin и войдите.
+4. Откройте https://www.econuom.lt/admin и войдите.
 
 ## 2. Вход для менеджера
 
@@ -36,7 +36,7 @@
 
 - **Authentication → Sign In / Providers → Email**: выключено **Allow new users to sign up**
   (чтобы никто посторонний не мог создать себе вход).
-- **Authentication → URL Configuration → Site URL**: `https://www.balticnuoma.lt`.
+- **Authentication → URL Configuration → Site URL**: `https://www.econuom.lt`.
 
 ## Как работать с заявками
 

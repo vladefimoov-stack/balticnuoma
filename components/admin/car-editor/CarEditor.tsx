@@ -174,7 +174,7 @@ export function CarEditor({
             aria-current={step === s.id ? "step" : undefined}
             className={cn(
               "flex items-center justify-center gap-2 rounded-xl px-2 py-2.5 text-xs font-medium transition-colors sm:text-sm",
-              step === s.id ? "bg-amber/12 text-amber-strong" : "text-muted hover:text-fg",
+              step === s.id ? "bg-amber/12 text-amber-ink" : "text-muted hover:text-fg",
             )}
           >
             <span
@@ -213,7 +213,7 @@ export function CarEditor({
           <button
             type="button"
             onClick={() => goTo(STEPS[stepIndex + 1].id)}
-            className="rounded-pill bg-amber px-5 py-2.5 text-sm font-semibold text-on-amber transition-colors hover:bg-amber-soft"
+            className="rounded-pill bg-amber px-5 py-2.5 text-sm font-semibold text-on-amber transition-colors hover:bg-amber-strong"
           >
             Toliau: {STEPS[stepIndex + 1].label} →
           </button>

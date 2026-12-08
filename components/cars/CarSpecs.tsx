@@ -69,14 +69,14 @@ export async function CarSpecs({ car, locale }: { car: CarDetail; locale: string
     <dl className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2">
       {rows.map(({ key, icon: Icon, label, value }) => (
         <div key={key} className="flex items-center gap-4 bg-surface px-5 py-4">
-          <Icon className="size-5 shrink-0 text-amber/80" aria-hidden />
+          <Icon className="size-5 shrink-0 text-amber-ink" aria-hidden />
           <dt className="text-sm text-muted">{label}</dt>
           <dd className="ml-auto text-right text-sm font-medium">{value}</dd>
         </div>
       ))}
       {custom.map(({ key, label, value }) => (
         <div key={key} className="flex items-center gap-4 bg-surface px-5 py-4">
-          <Sparkles className="size-5 shrink-0 text-amber/80" aria-hidden />
+          <Sparkles className="size-5 shrink-0 text-amber-ink" aria-hidden />
           <dt className="text-sm text-muted">{label}</dt>
           <dd className="ml-auto text-right text-sm font-medium">{value}</dd>
         </div>
