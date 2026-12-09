@@ -66,11 +66,11 @@ export async function CarCard({ car, locale, priority = false, className }: CarC
             </ul>
           )}
           <div className="mt-auto flex items-end justify-between gap-4 border-t border-line pt-4">
-            {car.fromPerWeek !== null ? (
+            {car.fromPerDay !== null ? (
               <p className="leading-tight">
                 <span className="block text-xs text-muted">{t("from")}</span>
-                <span className="font-display text-2xl font-semibold">{car.fromPerWeek} €</span>
-                <span className="text-sm text-muted"> / {t("week")}</span>
+                <span className="font-display text-2xl font-semibold">{car.fromPerDay} €</span>
+                <span className="text-sm text-muted"> / {t("day")}</span>
               </p>
             ) : (
               <p className="text-sm text-muted">{t("priceOnRequest")}</p>

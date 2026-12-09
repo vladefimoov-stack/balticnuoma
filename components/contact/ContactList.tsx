@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { TelegramIcon } from "@/components/ui/BrandIcons";
 import { mapsDirectionsUrl } from "@/lib/config/site";
-import type { Contacts, OpeningHours } from "@/lib/data/defaults";
+import { officeOf, type Contacts, type OpeningHours } from "@/lib/data/defaults";
 import { formatOpeningHours } from "@/lib/format/hours";
 
 type Props = { contacts: Contacts; hours: OpeningHours; locale: string };
@@ -17,30 +17,38 @@ type Item = {
   external?: boolean;
 };
 
-/** Address (or "office temporarily closed"), phone, Telegram, email and opening hours as large rows. */
+/**
+ * Address (or "office temporarily closed"; nothing when no address is set), phone, Telegram, email and
+ * opening hours as large rows.
+ */
 export async function ContactList({ contacts, hours, locale }: Props) {
   const t = await getTranslations("contactSection");
   const tc = await getTranslations("contact");
+  const office = officeOf(contacts);
 
   const items: Item[] = [
-    contacts.officeOpen
-      ? {
-          key: "address",
-          icon: MapPin,
-          label: t("address"),
-          value: (
-            <>
-              {contacts.address}
-              <span className="mt-1 flex items-center gap-1 text-sm text-amber-ink">
-                {tc("directions")}
-                <ArrowUpRight className="size-3.5" aria-hidden />
-              </span>
-            </>
-          ),
-          href: mapsDirectionsUrl,
-          external: true,
-        }
-      : { key: "address", icon: MapPin, label: t("office"), value: t("officeClosed") },
+    ...(office.state === "open"
+      ? [
+          {
+            key: "address",
+            icon: MapPin,
+            label: t("address"),
+            value: (
+              <>
+                {office.address}
+                <span className="mt-1 flex items-center gap-1 text-sm text-amber-ink">
+                  {tc("directions")}
+                  <ArrowUpRight className="size-3.5" aria-hidden />
+                </span>
+              </>
+            ),
+            href: mapsDirectionsUrl(office.address),
+            external: true,
+          },
+        ]
+      : office.state === "closed"
+        ? [{ key: "address", icon: MapPin, label: t("office"), value: t("officeClosed") }]
+        : []),
     { key: "phone", icon: Phone, label: t("phone"), value: contacts.phone, href: `tel:${contacts.phoneE164}` },
     ...(contacts.telegramUrl
       ? [

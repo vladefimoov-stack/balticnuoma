@@ -3,10 +3,9 @@ import { addDaysIso, vilniusDayStart, vilniusToday } from "@/lib/dates";
 import { DEFAULT_PRICING, DEFAULT_RENTAL_RULES } from "@/lib/data/defaults";
 import { pricingSchema, rentalRulesSchema, resolveCarTerms } from "@/lib/db/json";
 import { parseRange, rangeLiteral, type Range } from "@/lib/db/range";
-import { publicPricing } from "@/lib/config/rentals";
-import { availableModes } from "@/lib/pricing/calculate";
+import { isBookable } from "@/lib/pricing/calculate";
 import type { Staff } from "./auth";
-import { dayBoundsOf, isWholeDays } from "./format";
+import { dayBoundsOf } from "./format";
 
 type Db = Staff["supabase"];
 
@@ -21,12 +20,11 @@ export type DayEntry = {
   customer: string;
   phone: string;
   range: Range;
-  /** What happens on this day: pickup, last day, ongoing or an hourly slot. */
-  kind: "start" | "last" | "ongoing" | "startAndLast" | "hourly";
+  /** What happens on this day: pickup, last day, ongoing or a one-day rental. */
+  kind: "start" | "last" | "ongoing" | "startAndLast";
 };
 
 function entryKind(range: Range, day: string): DayEntry["kind"] {
-  if (!isWholeDays(range)) return "hourly";
   const { first, last } = dayBoundsOf(range);
   if (first === day && last === day) return "startAndLast";
   if (first === day) return "start";
@@ -88,9 +86,7 @@ export async function getDashboard(db: Db) {
         carRules: car.rental_rules,
         carDeposit: car.deposit,
       });
-      // What the website can actually sell: weeks / long-term only.
-      const modes = availableModes(publicPricing(resolved.pricing), resolved.rules);
-      return !modes.days;
+      return !isBookable(resolved.pricing, resolved.rules);
     })
     .map((car) => ({ id: car.id, title: car.title_lt }));
 

@@ -44,7 +44,7 @@ export default async function CarsPage({ params }: Params) {
       <PageHero eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
       <div className="container-site py-12 md:py-16">
         <Catalog
-          cars={cars.map((c) => ({ id: c.id, categorySlug: c.category.slug, price: c.fromPerWeek, sort: c.sort }))}
+          cars={cars.map((c) => ({ id: c.id, categorySlug: c.category.slug, price: c.fromPerDay, sort: c.sort }))}
           categories={categories
             .filter((c) => c.carCount > 0)
             .map((c) => ({ slug: c.slug, name: pick(c.name, locale), count: c.carCount }))}

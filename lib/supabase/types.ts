@@ -24,7 +24,6 @@ export type BookingStatus = Enums<"booking_status">;
 export type ModelSource = Enums<"model_source">;
 export type ModelJobStatus = Enums<"model_job_status">;
 export type AppRole = Enums<"app_role">;
-export type PlatformDriver = Enums<"platform_driver">;
 
 /** Postgres SQLSTATE for an exclusion-constraint violation (dates already taken). */
 export const PERIOD_UNAVAILABLE_SQLSTATE = "23P01";

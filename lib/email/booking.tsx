@@ -45,17 +45,13 @@ function translator(locale: Locale) {
 }
 type T = ReturnType<typeof translator>;
 
-const TARIFF_KEY = { hourly: "hourly", daily: "daily", weekly: "weekly", long_term: "longTerm" } as const;
+const TARIFF_KEY = { daily: "daily", weekly: "weekly", long_term: "longTerm" } as const;
 
+/** Booking summary: dates and the number of days only (no hours — rentals are by the day). */
 function summaryRows(t: T, input: BookingEmailInput, locale: Locale): SummaryRow[] {
   const price = (n: number) => formatPrice(n, locale);
   const { quote, selection } = input;
-  const duration =
-    selection.mode === "days"
-      ? (quote.days ?? 0) % 7 === 0
-        ? t("booking.duration.weeks", { count: (quote.days ?? 0) / 7 })
-        : t("booking.duration.days", { count: quote.days ?? 0 })
-      : t("booking.duration.hours", { count: selection.hours });
+  const duration = t("booking.duration.days", { count: quote.days });
 
   return [
     { label: t("emails.summary.number"), value: bookingNumber(input.number) },
@@ -83,7 +79,7 @@ async function shared(t: T, input: BookingEmailInput, locale: Locale) {
       ? t("emails.contactsWithEmail", { phone: contacts.phone, email: contacts.email })
       : t("emails.contacts", { phone: contacts.phone }),
     footerLines: [
-      `${site.name} · ${contacts.officeOpen ? contacts.address : site.address.city}`,
+      `${site.name} · ${contacts.officeOpen && contacts.officeAddress ? contacts.officeAddress : site.city}`,
       input.source === "admin" ? t("emails.footerNoteDirect") : t("emails.footerNote", { site: host }),
     ],
     replyTo: contacts.email,

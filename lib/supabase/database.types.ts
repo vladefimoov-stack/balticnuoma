@@ -125,7 +125,6 @@ export type Database = {
           manager_note: string | null;
           number: number;
           period: unknown;
-          platform_driver: Database["public"]["Enums"]["platform_driver"] | null;
           price_breakdown: NonNullable<Json>;
           rejection_reason: string | null;
           rental_type: Database["public"]["Enums"]["rental_type"];
@@ -156,7 +155,6 @@ export type Database = {
           manager_note?: string | null;
           number?: never;
           period: unknown;
-          platform_driver?: Database["public"]["Enums"]["platform_driver"] | null;
           price_breakdown?: NonNullable<Json>;
           rejection_reason?: string | null;
           rental_type: Database["public"]["Enums"]["rental_type"];
@@ -186,7 +184,6 @@ export type Database = {
           manager_note?: string | null;
           number?: never;
           period?: unknown;
-          platform_driver?: Database["public"]["Enums"]["platform_driver"] | null;
           price_breakdown?: NonNullable<Json>;
           rejection_reason?: string | null;
           rental_type?: Database["public"]["Enums"]["rental_type"];
@@ -869,8 +866,7 @@ export type Database = {
       car_status: "draft" | "published" | "hidden" | "maintenance";
       model_job_status: "queued" | "processing" | "succeeded" | "failed" | "cancelled";
       model_source: "none" | "generated" | "uploaded" | "base_model";
-      platform_driver: "yes" | "no" | "planning";
-      rental_type: "hourly" | "daily" | "weekly" | "long_term";
+      rental_type: "daily" | "weekly" | "long_term";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -984,8 +980,7 @@ export const Constants = {
       car_status: ["draft", "published", "hidden", "maintenance"],
       model_job_status: ["queued", "processing", "succeeded", "failed", "cancelled"],
       model_source: ["none", "generated", "uploaded", "base_model"],
-      platform_driver: ["yes", "no", "planning"],
-      rental_type: ["hourly", "daily", "weekly", "long_term"],
+      rental_type: ["daily", "weekly", "long_term"],
     },
   },
 } as const;

@@ -16,8 +16,7 @@ import {
   type RentalRules,
 } from "@/lib/db/json";
 import { cleanHtml } from "@/lib/content/html";
-import { publicPricing } from "@/lib/config/rentals";
-import { fromPricePerDay, fromPricePerWeek } from "@/lib/pricing/display";
+import { fromPricePerDay } from "@/lib/pricing/display";
 import { isSupabaseConfigured, storagePublicUrl } from "@/lib/supabase/env";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { BodyType } from "@/lib/supabase/types";
@@ -67,9 +66,8 @@ export type CarListItem = {
   pricing: Pricing;
   deposit: number;
   rules: RentalRules;
+  /** Headline price ("nuo … € / parą"). */
   fromPerDay: number | null;
-  /** Headline price for drivers ("from … € / week"). */
-  fromPerWeek: number | null;
   sort: number;
 };
 
@@ -149,8 +147,6 @@ async function toListItem(row: ListRow): Promise<CarListItem> {
   });
   const specs = carSpecsSchema.safeParse(row.specs);
   const title: L10n = { lt: row.title_lt, en: row.title_en };
-  // Public view of the tariffs: weeks and months only (see lib/config/rentals.ts).
-  const publicTariffs = publicPricing(pricing);
   const images = sortImages(row.images ?? []);
 
   return {
@@ -164,11 +160,10 @@ async function toListItem(row: ListRow): Promise<CarListItem> {
     bodyType: row.body_type,
     specs: specs.success ? specs.data : {},
     cover: images[0] ? toImage(images[0], title) : null,
-    pricing: publicTariffs,
+    pricing,
     deposit,
     rules,
-    fromPerDay: fromPricePerDay(publicTariffs),
-    fromPerWeek: fromPricePerWeek(publicTariffs),
+    fromPerDay: fromPricePerDay(pricing),
     sort: row.sort,
   };
 }

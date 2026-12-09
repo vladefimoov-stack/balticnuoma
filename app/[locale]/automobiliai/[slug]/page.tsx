@@ -140,11 +140,11 @@ export default async function CarPage({ params }: Params) {
 
         <aside className="flex flex-col gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
           <div className="flex flex-col gap-6 rounded-card border border-line bg-surface p-6">
-            {car.fromPerWeek !== null && (
+            {car.fromPerDay !== null && (
               <p className="leading-tight">
                 <span className="block text-sm text-muted">{tc("from")}</span>
-                <span className="font-display text-4xl font-semibold">{car.fromPerWeek} €</span>
-                <span className="text-muted"> / {tc("week")}</span>
+                <span className="font-display text-4xl font-semibold">{car.fromPerDay} €</span>
+                <span className="text-muted"> / {tc("day")}</span>
               </p>
             )}
             <TariffList pricing={car.pricing} deposit={car.deposit} />

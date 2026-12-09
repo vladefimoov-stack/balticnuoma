@@ -1,4 +1,4 @@
-import type { Pricing, RentalRules } from "@/lib/db/json";
+import { DEFAULT_HANDOVER_TIME, type Pricing, type RentalRules } from "@/lib/db/json";
 import { site } from "@/lib/config/site";
 
 /**
@@ -7,11 +7,10 @@ import { site } from "@/lib/config/site";
  */
 export const DEFAULT_PRICING: Pricing = {
   currency: "EUR",
-  hourly: { enabled: true, price: 6, min_hours: 3 },
   daily: { enabled: true, price: 18 },
   weekly: { enabled: true, price: 115 },
   long_term: { enabled: true, price_per_week: 105, min_weeks: 4 },
-  deposit: 500,
+  deposit: 200,
 };
 
 export const DEFAULT_RENTAL_RULES: RentalRules = {
@@ -19,6 +18,7 @@ export const DEFAULT_RENTAL_RULES: RentalRules = {
   min_license_years: 2,
   min_rental_days: null,
   mileage_limit_km_per_day: null,
+  handover_time: DEFAULT_HANDOVER_TIME,
 };
 
 export type Contacts = {
@@ -26,10 +26,19 @@ export type Contacts = {
   phoneE164: string;
   telegramUrl: string | null;
   email: string | null;
-  address: string;
+  /** Office address from admin → Kontaktai; null = not set: no address and no map anywhere. */
+  officeAddress: string | null;
   /** false → the site shows "office temporarily closed" instead of the address (admin → Kontaktai). */
   officeOpen: boolean;
 };
+
+/** What the site shows about the office: the address, "temporarily closed", or nothing. */
+export type Office = { state: "open"; address: string } | { state: "closed" } | { state: "none" };
+
+export function officeOf(contacts: Contacts): Office {
+  if (!contacts.officeAddress) return { state: "none" };
+  return contacts.officeOpen ? { state: "open", address: contacts.officeAddress } : { state: "closed" };
+}
 
 export const DEFAULT_CONTACTS: Contacts = {
   phone: site.phone.display,
@@ -37,7 +46,7 @@ export const DEFAULT_CONTACTS: Contacts = {
   telegramUrl: site.telegramUsername ? `https://t.me/${site.telegramUsername}` : null,
   /** Company mailbox (owner, 2026-12-08); a different address set in admin → Kontaktai wins. */
   email: "baltra.econuom@gmail.com",
-  address: `${site.address.street}, ${site.address.city}`,
+  officeAddress: null,
   officeOpen: false,
 };
 

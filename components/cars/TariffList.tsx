@@ -16,22 +16,14 @@ export async function TariffList({ pricing, deposit, className }: TariffListProp
   const tc = await getTranslations("cars");
   const tariffs: Tariff[] = [];
 
-  if (pricing.hourly.enabled) {
-    tariffs.push({
-      key: "hourly",
-      name: t("hourly"),
-      price: pricing.hourly.price,
-      unit: t("perHour"),
-      note: t("minHours", { count: pricing.hourly.min_hours }),
-    });
-  }
+  // Rentals are by the day (from 1 day); the weekly and long-term prices apply automatically from 7 / 28 days.
   if (pricing.daily.enabled) {
     tariffs.push({
       key: "daily",
       name: t("daily"),
       price: pricing.daily.price,
       unit: t("perDay"),
-      note: t("dailyNote"),
+      note: pricing.weekly.enabled ? t("daysRange", { from: 1, to: 6 }) : t("fromDays", { count: 1 }),
     });
   }
   if (pricing.weekly.enabled) {
@@ -40,7 +32,7 @@ export async function TariffList({ pricing, deposit, className }: TariffListProp
       name: t("weekly"),
       price: pricing.weekly.price,
       unit: t("perWeek"),
-      note: t("minWeek"),
+      note: t("fromDays", { count: 7 }),
     });
   }
   if (pricing.long_term.enabled) {
@@ -49,7 +41,7 @@ export async function TariffList({ pricing, deposit, className }: TariffListProp
       name: t("longTerm"),
       price: pricing.long_term.price_per_week,
       unit: t("perWeek"),
-      note: t("fromWeeks", { count: pricing.long_term.min_weeks }),
+      note: t("fromDays", { count: pricing.long_term.min_weeks * 7 }),
     });
   }
 

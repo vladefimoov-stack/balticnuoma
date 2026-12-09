@@ -50,7 +50,6 @@ const KIND: Record<DayEntry["kind"], { label: string; className: string }> = {
   last: { label: "Paskutinė diena", className: "bg-pending/15 text-pending-ink" },
   startAndLast: { label: "Viena para", className: "bg-free/15 text-free-ink" },
   ongoing: { label: "Tęsiasi", className: "bg-fg/5 text-muted" },
-  hourly: { label: "Valandinė", className: "bg-amber/15 text-amber-ink" },
 };
 
 function DayList({ entries }: { entries: DayEntry[] }) {

@@ -1,12 +1,13 @@
 import type { Locale } from "next-intl";
 import { mapsDirectionsUrl, site } from "@/lib/config/site";
 import { pick, type CarDetail } from "@/lib/data/cars";
+import { officeOf } from "@/lib/data/defaults";
 import type { PublicSettings } from "@/lib/data/settings";
 import { siteOgImage } from "./metadata";
 import { absoluteUrl, localizedPath } from "./urls";
 
 /**
- * schema.org JSON-LD builders. Personal-use car rental only — no taxi / ride-hailing wording.
+ * schema.org JSON-LD builders (daily rental of economical Prius hybrids for private clients).
  * The business node has a stable `@id` so car offers can reference it as the seller.
  */
 
@@ -14,14 +15,24 @@ export const BUSINESS_ID = absoluteUrl("/#business");
 
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-/** `AutoRental` (a LocalBusiness) — home and contacts pages. */
-export function businessSchema(settings: PublicSettings, locale: Locale, fromPerWeek: number | null) {
+/**
+ * `AutoRental` (a LocalBusiness) — home and contacts pages. The street address (and the map link) only
+ * when the office is open and its address is set in admin; otherwise just the city.
+ */
+export function businessSchema(
+  settings: PublicSettings,
+  locale: Locale,
+  fromPerDay: number | null,
+  description?: string,
+) {
   const { contacts, openingHours, company } = settings;
+  const office = officeOf(contacts);
   return {
     "@context": "https://schema.org",
     "@type": "AutoRental",
     "@id": BUSINESS_ID,
     name: site.name,
+    ...(description && { description }),
     ...(company.legalName !== site.name && { legalName: company.legalName }),
     ...(company.companyCode && { taxID: company.companyCode }),
     ...(company.vatCode && { vatID: company.vatCode }),
@@ -32,15 +43,15 @@ export function businessSchema(settings: PublicSettings, locale: Locale, fromPer
     ...(contacts.email && { email: contacts.email }),
     address: {
       "@type": "PostalAddress",
-      // Street from the admin-edited address ("Birutės g. 14, Klaipėda" → "Birutės g. 14").
-      streetAddress: contacts.address.split(",")[0]?.trim() || site.address.street,
-      addressLocality: site.address.city,
-      ...(site.address.postalCode ? { postalCode: site.address.postalCode } : {}),
-      addressCountry: site.address.country,
+      // Street from the admin-edited address ("Gatvė 1, LT-00000 Klaipėda" → "Gatvė 1", postal code if typed).
+      ...(office.state === "open" && { streetAddress: office.address.split(",")[0]?.trim() }),
+      ...(office.state === "open" &&
+        /LT-\d{5}/.test(office.address) && { postalCode: office.address.match(/LT-\d{5}/)?.[0] }),
+      addressLocality: site.city,
+      addressCountry: site.country,
     },
-    geo: { "@type": "GeoCoordinates", latitude: site.address.geo.lat, longitude: site.address.geo.lng },
-    hasMap: mapsDirectionsUrl,
-    areaServed: { "@type": "City", name: site.address.city },
+    ...(office.state === "open" && { hasMap: mapsDirectionsUrl(office.address) }),
+    areaServed: { "@type": "City", name: site.city },
     openingHoursSpecification: openingHours.map((row) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: row.days.map((d) => DAY_NAMES[d - 1]).filter(Boolean),
@@ -48,8 +59,8 @@ export function businessSchema(settings: PublicSettings, locale: Locale, fromPer
       closes: row.closes,
     })),
     currenciesAccepted: "EUR",
-    ...(fromPerWeek !== null && {
-      priceRange: locale === "en" ? `from €${fromPerWeek}/week` : `nuo ${fromPerWeek} €/savaitę`,
+    ...(fromPerDay !== null && {
+      priceRange: locale === "en" ? `from €${fromPerDay}/day` : `nuo ${fromPerDay} €/parą`,
     }),
     ...(contacts.telegramUrl && { sameAs: [contacts.telegramUrl] }),
   };
@@ -99,20 +110,20 @@ export function carSchema(car: CarDetail, locale: Locale, description: string) {
     ...(specs.transmission && { vehicleTransmission: specs.transmission === "manual" ? "Manual" : "Automatic" }),
     ...(specs.seats && { seatingCapacity: specs.seats }),
     ...(specs.doors && { numberOfDoors: specs.doors }),
-    ...(car.fromPerWeek !== null && {
+    ...(car.fromPerDay !== null && {
       offers: {
         "@type": "Offer",
         url,
-        price: car.fromPerWeek,
+        price: car.fromPerDay,
         priceCurrency: "EUR",
         availability: "https://schema.org/InStock",
         businessFunction: "http://purl.org/goodrelations/v1#LeaseOut",
         priceSpecification: {
           "@type": "UnitPriceSpecification",
-          price: car.fromPerWeek,
+          price: car.fromPerDay,
           priceCurrency: "EUR",
-          unitCode: "WEE",
-          referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "WEE" },
+          unitCode: "DAY",
+          referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "DAY" },
         },
         seller: { "@id": BUSINESS_ID },
       },

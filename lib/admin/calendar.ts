@@ -15,7 +15,7 @@ export type TimelineItem = {
   id: string;
   carId: string;
   kind: "pending" | "confirmed" | "block";
-  /** Position in days from the first visible day (fractional for hourly bookings). */
+  /** Position in days from the first visible day (fractional for legacy bookings that don't start at midnight). */
   start: number;
   end: number;
   label: string;

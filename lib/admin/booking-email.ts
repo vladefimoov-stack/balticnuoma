@@ -6,41 +6,32 @@ import type { Range } from "@/lib/db/range";
 import type { BookingEmailInput } from "@/lib/email/booking";
 import type { Quote } from "@/lib/pricing/calculate";
 import type { RentalType } from "@/lib/supabase/types";
-import { dayBoundsOf, isWholeDays, vilniusDate } from "./format";
-import { TZDate } from "@date-fns/tz";
-import { TIME_ZONE } from "@/lib/dates";
+import { dayBoundsOf } from "./format";
 
 const quoteSchema = z.object({
   rentalType: z.enum(RENTAL_TYPES),
   total: z.number(),
   lines: z.array(
     z.object({
-      kind: z.enum(["hours", "days", "weeks", "longTermWeeks", "longTermDays", "extraWeek"]),
+      kind: z.enum(["days", "weeks", "longTermWeeks", "longTermDays", "extraWeek"]),
       quantity: z.number(),
       unitPrice: z.number(),
       total: z.number(),
     }),
   ),
-  days: z.number().optional(),
-  hours: z.number().optional(),
+  days: z.number(),
 });
 
-/** bookings.price_breakdown written by the website (version 1). */
+/**
+ * bookings.price_breakdown written by the website (version 1). Old hourly breakdowns don't match and
+ * fall back to the period below.
+ */
 const breakdownSchema = z.object({ version: z.literal(1), selection: selectionSchema, quote: quoteSchema });
 
-/** Selection for bookings without a breakdown (e.g. entered by staff): derived from the period. */
+/** Selection for bookings without a (current) breakdown, e.g. entered by staff: derived from the period. */
 function selectionFromRange(range: Range): Selection {
-  if (isWholeDays(range)) {
-    const { first, last } = dayBoundsOf(range);
-    return { mode: "days", startDate: first, endDate: last };
-  }
-  const start = new TZDate(range.start.getTime(), TIME_ZONE);
-  return {
-    mode: "hourly",
-    date: vilniusDate(range.start),
-    startHour: start.getHours(),
-    hours: Math.max(1, Math.round((range.end.getTime() - range.start.getTime()) / 3_600_000)),
-  };
+  const { first, last } = dayBoundsOf(range);
+  return { mode: "days", startDate: first, endDate: last };
 }
 
 type Row = {
@@ -73,7 +64,7 @@ export function emailInputFromBooking(row: Row): BookingEmailInput | null {
         rentalType: row.rental_type,
         total: Number(row.total_price),
         lines: [],
-        ...(selection.mode === "days" ? { days: dayBoundsOf(row.range).days } : { hours: selection.hours }),
+        days: dayBoundsOf(row.range).days,
       };
   return {
     id: row.id,

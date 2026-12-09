@@ -6,7 +6,9 @@ import { z } from "zod";
  */
 
 // ── Shared enums ─────────────────────────────────────────────────────────────
-export const RENTAL_TYPES = ["hourly", "daily", "weekly", "long_term"] as const;
+/** Rental tariffs — daily, weekly, long-term (hourly rentals were removed by the owner, 2026-12-09). */
+export const RENTAL_TYPES = ["daily", "weekly", "long_term"] as const;
+export type RentalTypeKey = (typeof RENTAL_TYPES)[number];
 export const FUEL_TYPES = ["petrol", "diesel", "hybrid", "plug_in_hybrid", "electric", "lpg"] as const;
 export const TRANSMISSIONS = ["automatic", "manual"] as const;
 export const DRIVES = ["fwd", "rwd", "awd"] as const;
@@ -18,9 +20,9 @@ export const THREE_D_PROVIDERS = ["meshy", "tripo", "mock"] as const;
 const money = z.number().nonnegative().max(1_000_000);
 
 // ── Pricing: settings.pricing ← categories.default_pricing ← cars.price_overrides
+// (an old "hourly" key in the JSON is ignored — zod drops unknown keys).
 export const pricingSchema = z.object({
   currency: z.literal("EUR").default("EUR"),
-  hourly: z.object({ enabled: z.boolean(), price: money, min_hours: z.number().int().min(1).max(24) }),
   daily: z.object({ enabled: z.boolean(), price: money }),
   weekly: z.object({ enabled: z.boolean(), price: money }),
   long_term: z.object({ enabled: z.boolean(), price_per_week: money, min_weeks: z.number().int().min(2).max(104) }),
@@ -29,7 +31,6 @@ export const pricingSchema = z.object({
 export type Pricing = z.infer<typeof pricingSchema>;
 
 export const pricingOverrideSchema = z.object({
-  hourly: pricingSchema.shape.hourly.partial().optional(),
   daily: pricingSchema.shape.daily.partial().optional(),
   weekly: pricingSchema.shape.weekly.partial().optional(),
   long_term: pricingSchema.shape.long_term.partial().optional(),
@@ -43,7 +44,6 @@ export function resolvePricing(base: Pricing, ...overrides: Array<PricingOverrid
     if (!o) return acc;
     return {
       ...acc,
-      hourly: { ...acc.hourly, ...o.hourly },
       daily: { ...acc.daily, ...o.daily },
       weekly: { ...acc.weekly, ...o.weekly },
       long_term: { ...acc.long_term, ...o.long_term },
@@ -53,20 +53,37 @@ export function resolvePricing(base: Pricing, ...overrides: Array<PricingOverrid
 }
 
 // ── Rental rules: settings.rental_rules ← categories.default_rental_rules ← cars.rental_rules
+const isRentalType = (value: unknown): value is RentalTypeKey => RENTAL_TYPES.includes(value as RentalTypeKey);
+
 const rulesShape = {
   min_age: z.number().int().min(18).max(99),
   min_license_years: z.number().int().min(0).max(60),
   min_rental_days: z.number().int().min(1).max(365).nullable(),
   mileage_limit_km_per_day: z.number().int().min(1).max(5000).nullable(),
-  allowed_rental_types: z.array(z.enum(RENTAL_TYPES)).min(1),
+  // Values that no longer exist (an old "hourly") are dropped; an emptied list = no restriction.
+  allowed_rental_types: z.preprocess(
+    (value) => {
+      if (!Array.isArray(value)) return value;
+      const known = value.filter(isRentalType);
+      return known.length > 0 ? known : undefined;
+    },
+    z.array(z.enum(RENTAL_TYPES)).min(1).optional(),
+  ),
 };
+
+/** "HH:MM", 00:00–23:59. */
+export const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
+export const DEFAULT_HANDOVER_TIME = "10:00";
 
 export const rentalRulesSchema = z.object({
   ...rulesShape,
   min_rental_days: rulesShape.min_rental_days.default(null),
   mileage_limit_km_per_day: rulesShape.mileage_limit_km_per_day.default(null),
-  /** Omitted = every tariff enabled in pricing is allowed. */
-  allowed_rental_types: rulesShape.allowed_rental_types.optional(),
+  /**
+   * Pickup and return time of every rental (Europe/Vilnius): a day = 24 h from this time.
+   * Global only (admin → Nustatymai) — categories and cars can't override it.
+   */
+  handover_time: z.string().regex(TIME_PATTERN).default(DEFAULT_HANDOVER_TIME),
 });
 export type RentalRules = z.infer<typeof rentalRulesSchema>;
 
@@ -198,15 +215,23 @@ export const jobAnglesSchema = z
   .max(4);
 
 // ── Settings rows ────────────────────────────────────────────────────────────
-export const contactsSchema = z.object({
-  phone: z.string().min(5).max(32),
-  whatsapp_url: z.url().or(z.literal("")),
-  telegram_username: z.string().max(64),
-  email: z.email().or(z.literal("")),
-  address: z.string().max(200),
-  /** Missing = closed: the office is temporarily closed (owner, 2026-11); ticked in admin when it reopens. */
-  office_open: z.boolean().default(false),
-});
+export const contactsSchema = z.preprocess(
+  // Before migration 11 the office address was stored as `address`.
+  (value) =>
+    value && typeof value === "object" && !("office_address" in value) && "address" in value
+      ? { ...value, office_address: (value as { address: unknown }).address }
+      : value,
+  z.object({
+    phone: z.string().min(5).max(32),
+    whatsapp_url: z.url().or(z.literal("")),
+    telegram_username: z.string().max(64),
+    email: z.email().or(z.literal("")),
+    /** Office address shown on the site and the map; empty = no address and no map. */
+    office_address: z.string().trim().max(200).default(""),
+    /** Missing = closed: the office is temporarily closed (owner, 2026-11); ticked in admin when it reopens. */
+    office_open: z.boolean().default(false),
+  }),
+);
 
 export const openingHoursSchema = z.array(
   z.object({

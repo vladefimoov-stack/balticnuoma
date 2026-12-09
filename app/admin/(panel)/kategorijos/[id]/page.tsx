@@ -33,9 +33,7 @@ export default async function CategoryPage({
           </Link>
         }
         title={category ? category.name_lt : "Nauja kategorija"}
-        description={
-          category ? `Automobilių: ${category.carCount}` : "Pvz.: Premium, Prabangi, Visureigiai, Mikroautobusai."
-        }
+        description={category ? `Automobilių: ${category.carCount}` : "Pvz.: Prius 2 karta, Prius 3 karta."}
       />
       <CategoryEditor
         key={id}

@@ -18,9 +18,9 @@ export const revalidate = 300;
 
 type Params = { params: Promise<{ locale: Locale }> };
 
-/** Cheapest "from" weekly price across published cars (null when nothing is published / priced). */
-function cheapest(cars: Array<{ fromPerWeek: number | null }>) {
-  const prices = cars.map((c) => c.fromPerWeek).filter((p): p is number => p !== null);
+/** Cheapest "from" daily price across published cars (null when nothing is published / priced). */
+function cheapest(cars: Array<{ fromPerDay: number | null }>) {
+  const prices = cars.map((c) => c.fromPerDay).filter((p): p is number => p !== null);
   return prices.length > 0 ? Math.min(...prices) : null;
 }
 
@@ -41,25 +41,30 @@ export default async function HomePage({ params }: Params) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const [settings, cars, categories] = await Promise.all([getPublicSettings(), getPublishedCars(), getCategories()]);
-  // Main tariffs = the first category that has cars (today: Ekonominė), else the global ones.
+  const [settings, cars, categories, tm] = await Promise.all([
+    getPublicSettings(),
+    getPublishedCars(),
+    getCategories(),
+    getTranslations("metadata"),
+  ]);
+  // Main tariffs = the first category that has cars (a Prius generation), else the global ones.
   const mainCategory = categories.find((c) => c.carCount > 0);
   const pricing = mainCategory?.pricing ?? settings.pricing;
   const rules = mainCategory?.rules ?? settings.rentalRules;
 
   return (
     <>
-      <JsonLd data={businessSchema(settings, locale, cheapest(cars))} />
+      <JsonLd data={businessSchema(settings, locale, cheapest(cars), tm("description"))} />
       <Hero priceFrom={cheapest(cars)} phone={settings.contacts.phoneE164} />
       {/* Advantages (left) and the three steps (right) side by side; stacked on phones. Both sections are
           row subgrids, so the two lists start on the same line whatever the heading lengths. */}
       <div className="container-site grid gap-20 py-24 md:py-32 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-0 xl:gap-x-20">
-        <Advantages />
+        <Advantages deposit={pricing.deposit} />
         <HowItWorks />
       </div>
       <FleetPreview cars={cars} locale={locale} />
       <Requirements rules={rules} deposit={pricing.deposit} contacts={settings.contacts} />
-      <Faq deposit={pricing.deposit} rules={rules} />
+      <Faq pricing={pricing} rules={rules} />
       <ContactSection contacts={settings.contacts} hours={settings.openingHours} locale={locale} />
     </>
   );

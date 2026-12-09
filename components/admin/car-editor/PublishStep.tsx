@@ -7,9 +7,8 @@ import { duplicateCar } from "@/lib/admin/car-actions";
 import type { CarForm } from "@/lib/admin/car-schema";
 import type { CarEditorData } from "@/lib/admin/cars";
 import { CAR_STATUSES, resolveCarTerms, resolvePricing, resolveRentalRules } from "@/lib/db/json";
-import { publicPricing } from "@/lib/config/rentals";
-import { availableModes } from "@/lib/pricing/calculate";
-import { fromPricePerWeek } from "@/lib/pricing/display";
+import { isBookable } from "@/lib/pricing/calculate";
+import { fromPricePerDay } from "@/lib/pricing/display";
 import { cn } from "@/lib/utils/cn";
 import { DeleteCarButton } from "../CarRowActions";
 import { PricingOverrideFields, RulesOverrideFields } from "../TermsFields";
@@ -45,10 +44,8 @@ export function PublishStep({ carId, form, set, data, isAdmin, errorField }: Pro
     carRules: form.rentalRules,
     carDeposit: form.deposit,
   });
-  // What the website shows and sells: weeks / long-term only.
-  const sitePricing = publicPricing(terms.pricing);
-  const modes = availableModes(sitePricing, terms.rules);
-  const from = fromPricePerWeek(sitePricing);
+  const bookable = isBookable(terms.pricing, terms.rules);
+  const from = fromPricePerDay(terms.pricing);
 
   return (
     <div className="flex flex-col gap-5">
@@ -83,15 +80,11 @@ export function PublishStep({ carId, form, set, data, isAdmin, errorField }: Pro
         <CardTitle>Paskelbimas</CardTitle>
         <div className="mb-4 rounded-xl border border-line bg-bg/40 p-3 text-sm">
           <p>
-            Svetainėje: <strong>{from !== null ? `nuo ${from} € / savaitę` : "—"}</strong>
+            Svetainėje: <strong>{from !== null ? `nuo ${from} € / parą` : "—"}</strong>
             {" · "}užstatas {terms.deposit} €{" · "}nuo {terms.rules.min_age} m., stažas nuo{" "}
             {terms.rules.min_license_years} m.
           </p>
-          {!modes.days && (
-            <p className="mt-1 text-busy-ink">
-              Neįjungtas nei savaitės, nei ilgalaikės nuomos tarifas — paskelbti negalima.
-            </p>
-          )}
+          {!bookable && <p className="mt-1 text-busy-ink">Neįjungtas nė vienas tarifas — paskelbti negalima.</p>}
         </div>
         <fieldset className="grid gap-2 sm:grid-cols-2">
           <legend className="sr-only">Būsena</legend>

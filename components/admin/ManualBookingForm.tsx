@@ -19,11 +19,10 @@ type Props = {
   emailsEnabled: boolean;
 };
 
-const RENTAL_LABEL = { hourly: "Valandinė", daily: "Paros", weekly: "Savaitės", long_term: "Ilgalaikė" } as const;
+const RENTAL_LABEL = { daily: "Paros", weekly: "Savaitės", long_term: "Mėnesio (ilgalaikė)" } as const;
 const QUOTE_PROBLEM: Record<string, string> = {
   not_available: "šiam automobiliui toks nuomos būdas netaikomas",
   min_days: "trumpesnė nei mažiausias nuomos laikotarpis",
-  min_hours: "mažiau valandų nei leidžiama",
   too_long: "per ilgas laikotarpis",
 };
 const money = (n: number) => `${Number.isInteger(n) ? n : n.toFixed(2)} €`;
@@ -31,11 +30,8 @@ const num = (v: string) => (v.trim() === "" ? null : Number(v.replace(",", "."))
 
 export function ManualBookingForm({ cars, defaults, emailsEnabled }: Props) {
   const [carId, setCarId] = useState(defaults.carId);
-  const [mode, setMode] = useState<"days" | "hourly">("days");
   const [from, setFrom] = useState(defaults.from);
   const [to, setTo] = useState(defaults.to);
-  const [startHour, setStartHour] = useState(10);
-  const [hours, setHours] = useState(3);
   const [customer, setCustomer] = useState({ firstName: "", lastName: "", phone: "", email: "", licenseYear: "" });
   const [locale, setLocale] = useState<"lt" | "en">("lt");
   const [comment, setComment] = useState("");
@@ -50,11 +46,8 @@ export function ManualBookingForm({ cars, defaults, emailsEnabled }: Props) {
   const [pending, start] = useTransition();
 
   const selection: Selection = useMemo(
-    () =>
-      mode === "days"
-        ? { mode: "days", startDate: from, endDate: to < from ? from : to }
-        : { mode: "hourly", date: from, startHour, hours },
-    [mode, from, to, startHour, hours],
+    () => ({ mode: "days", startDate: from, endDate: to < from ? from : to }),
+    [from, to],
   );
 
   // Live price + availability (debounced).
@@ -144,111 +137,44 @@ export function ManualBookingForm({ cars, defaults, emailsEnabled }: Props) {
               </select>
             </label>
 
-            <div
-              role="radiogroup"
-              aria-label="Nuomos būdas"
-              className="grid max-w-sm grid-cols-2 gap-1 rounded-pill border border-line bg-bg/60 p-1"
-            >
-              {(["days", "hourly"] as const).map((m) => (
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="flex flex-col gap-1.5">
+                <span className={adminLabel}>Pirma diena *</span>
+                <input
+                  type="date"
+                  required
+                  value={from}
+                  onChange={(e) => {
+                    setFrom(e.target.value);
+                    if (to < e.target.value) setTo(e.target.value);
+                  }}
+                  className={adminInput}
+                />
+              </label>
+              <label className="flex flex-col gap-1.5">
+                <span className={adminLabel}>Paskutinė diena (imtinai) *</span>
+                <input
+                  type="date"
+                  required
+                  min={from}
+                  value={to}
+                  onChange={(e) => setTo(e.target.value)}
+                  className={adminInput}
+                />
+              </label>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {[1, 2, 3, 7, 14, 28].map((d) => (
                 <button
-                  key={m}
+                  key={d}
                   type="button"
-                  role="radio"
-                  aria-checked={mode === m}
-                  onClick={() => setMode(m)}
-                  className={cn(
-                    "h-9 rounded-pill text-sm font-semibold transition-colors",
-                    mode === m ? "bg-amber text-on-amber" : "text-muted hover:text-fg",
-                  )}
+                  onClick={() => setTo(addDaysIso(from, d - 1))}
+                  className="rounded-pill border border-line px-2.5 py-1 text-xs text-muted transition-colors hover:border-amber/50 hover:text-fg"
                 >
-                  {m === "days" ? "Paromis" : "Valandomis"}
+                  {d === 1 ? "1 para" : d < 10 ? `${d} paros` : `${d} parų`}
                 </button>
               ))}
             </div>
-
-            {mode === "days" ? (
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label className="flex flex-col gap-1.5">
-                  <span className={adminLabel}>Pirma diena *</span>
-                  <input
-                    type="date"
-                    required
-                    value={from}
-                    onChange={(e) => {
-                      setFrom(e.target.value);
-                      if (to < e.target.value) setTo(e.target.value);
-                    }}
-                    className={adminInput}
-                  />
-                </label>
-                <label className="flex flex-col gap-1.5">
-                  <span className={adminLabel}>Paskutinė diena (imtinai) *</span>
-                  <input
-                    type="date"
-                    required
-                    min={from}
-                    value={to}
-                    onChange={(e) => setTo(e.target.value)}
-                    className={adminInput}
-                  />
-                </label>
-              </div>
-            ) : (
-              <div className="grid gap-4 sm:grid-cols-3">
-                <label className="flex flex-col gap-1.5">
-                  <span className={adminLabel}>Data *</span>
-                  <input
-                    type="date"
-                    required
-                    value={from}
-                    onChange={(e) => setFrom(e.target.value)}
-                    className={adminInput}
-                  />
-                </label>
-                <label className="flex flex-col gap-1.5">
-                  <span className={adminLabel}>Pradžia</span>
-                  <select
-                    value={startHour}
-                    onChange={(e) => {
-                      const h = Number(e.target.value);
-                      setStartHour(h);
-                      if (h + hours > 24) setHours(24 - h);
-                    }}
-                    className={adminInput}
-                  >
-                    {Array.from({ length: 24 }, (_, h) => (
-                      <option key={h} value={h}>
-                        {String(h).padStart(2, "0")}:00
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="flex flex-col gap-1.5">
-                  <span className={adminLabel}>Trukmė</span>
-                  <select value={hours} onChange={(e) => setHours(Number(e.target.value))} className={adminInput}>
-                    {Array.from({ length: 24 - startHour }, (_, i) => i + 1).map((n) => (
-                      <option key={n} value={n}>
-                        {n} val. (iki {String(startHour + n).padStart(2, "0")}:00)
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-            )}
-            {mode === "days" && (
-              <div className="flex flex-wrap gap-1.5">
-                {[1, 2, 3, 7, 14, 28].map((d) => (
-                  <button
-                    key={d}
-                    type="button"
-                    onClick={() => setTo(addDaysIso(from, d - 1))}
-                    className="rounded-pill border border-line px-2.5 py-1 text-xs text-muted transition-colors hover:border-amber/50 hover:text-fg"
-                  >
-                    {d === 1 ? "1 para" : d < 10 ? `${d} paros` : `${d} parų`}
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
         </Card>
 

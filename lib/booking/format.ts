@@ -7,29 +7,29 @@ export function bookingNumber(n: number | string) {
 }
 
 const intlLocale = (locale: string) => (locale === "en" ? "en-GB" : "lt-LT");
-const hour = (h: number) => `${String(h).padStart(2, "0")}:00`;
 
 /** Noon of a Vilnius day — a safe instant to format a calendar date in any time zone. */
 function vilniusNoon(isoDate: string) {
   return new Date(vilniusDayStart(isoDate).getTime() + 12 * 3_600_000);
 }
 
-/** "2030 m. gruodžio 1–2 d." / "1–2 December 2030" or "5 December 2030, 10:00–14:00". */
+const longDate = (locale: string) =>
+  new Intl.DateTimeFormat(intlLocale(locale), { timeZone: TIME_ZONE, year: "numeric", month: "long", day: "numeric" });
+
+/** "2030 m. gruodžio 1–2 d." / "1–2 December 2030" (the rental days, last day inclusive). */
 export function formatSelection(selection: Selection, locale: string) {
-  const dates = new Intl.DateTimeFormat(intlLocale(locale), {
-    timeZone: TIME_ZONE,
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-  if (selection.mode === "days") {
-    const start = vilniusNoon(selection.startDate);
-    if (selection.startDate === selection.endDate) return dates.format(start);
-    const end = vilniusNoon(selection.endDate);
-    if (locale !== "en") return lithuanianRange(dates, start, end);
-    return dates.formatRange(start, end);
-  }
-  return `${dates.format(vilniusNoon(selection.date))}, ${hour(selection.startHour)}–${hour(selection.startHour + selection.hours)}`;
+  const dates = longDate(locale);
+  const start = vilniusNoon(selection.startDate);
+  if (selection.startDate === selection.endDate) return dates.format(start);
+  const end = vilniusNoon(selection.endDate);
+  if (locale !== "en") return lithuanianRange(dates, start, end);
+  return dates.formatRange(start, end);
+}
+
+/** Pickup / return moment: "gruodžio 3 d., 10:00" / "3 December, 10:00". */
+export function formatHandover(isoDate: string, time: string, locale: string) {
+  const day = new Intl.DateTimeFormat(intlLocale(locale), { timeZone: TIME_ZONE, month: "long", day: "numeric" });
+  return `${day.format(vilniusNoon(isoDate))}, ${time}`;
 }
 
 /**

@@ -27,15 +27,9 @@ function checkStaffSelection(selection: Selection): string | null {
   const today = vilniusToday();
   const min = addDaysIso(today, -365);
   const max = addDaysIso(today, 730);
-  if (selection.mode === "days") {
-    if (selection.endDate < selection.startDate) return "Pabaiga negali būti ankstesnė už pradžią.";
-    if (selection.startDate < min || selection.endDate > max)
-      return "Datos turi būti ne senesnės kaip metai ir ne vėlesnės kaip po 2 metų.";
-    return null;
-  }
-  if (selection.startHour + selection.hours > 24) return "Valandinė nuoma turi baigtis iki 24:00.";
-  if (selection.date < min || selection.date > max)
-    return "Data turi būti ne senesnė kaip metai ir ne vėlesnė kaip po 2 metų.";
+  if (selection.endDate < selection.startDate) return "Pabaiga negali būti ankstesnė už pradžią.";
+  if (selection.startDate < min || selection.endDate > max)
+    return "Datos turi būti ne senesnės kaip metai ir ne vėlesnės kaip po 2 metų.";
   return null;
 }
 
@@ -105,7 +99,6 @@ export async function previewManualBooking(input: { carId: string; selection: Se
 const QUOTE_PROBLEM: Record<string, string> = {
   not_available: "šiam automobiliui toks nuomos būdas netaikomas",
   min_days: "trumpesnė nei mažiausias nuomos laikotarpis",
-  min_hours: "mažiau valandų nei leidžiama",
   too_long: "per ilgas laikotarpis",
 };
 
@@ -135,10 +128,10 @@ export async function createManualBooking(input: ManualBookingInput): Promise<Ac
     quote.ok && !manualPrice
       ? quote.quote
       : {
-          rentalType: quote.ok ? quote.quote.rentalType : f.selection.mode === "hourly" ? "hourly" : "daily",
+          rentalType: quote.ok ? quote.quote.rentalType : "daily",
           total,
           lines: [],
-          ...(f.selection.mode === "days" ? { days: selectionDays(f.selection) } : { hours: f.selection.hours }),
+          days: selectionDays(f.selection),
         };
 
   const interval = selectionInterval(f.selection);

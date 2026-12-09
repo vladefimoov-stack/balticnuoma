@@ -7,8 +7,7 @@ import { cleanHtml, isBlankHtml } from "@/lib/content/html";
 import { CACHE_TAGS } from "@/lib/data/cache";
 import { DEFAULT_PRICING, DEFAULT_RENTAL_RULES } from "@/lib/data/defaults";
 import { pricingSchema, rentalRulesSchema, resolveCarTerms } from "@/lib/db/json";
-import { publicPricing } from "@/lib/config/rentals";
-import { availableModes } from "@/lib/pricing/calculate";
+import { isBookable } from "@/lib/pricing/calculate";
 import { slugify } from "@/lib/utils/slug";
 import { requireAdmin, requireStaff, type Staff } from "./auth";
 import type { ActionResult } from "./booking-actions";
@@ -150,12 +149,10 @@ export async function saveCar(carId: string, input: CarForm): Promise<SaveCarRes
       carRules: form.rentalRules,
       carDeposit: form.deposit,
     });
-    // The website sells weeks / long-term only, so one of those must be on.
-    const modes = availableModes(publicPricing(terms.pricing), terms.rules);
-    if (!modes.days) {
+    if (!isBookable(terms.pricing, terms.rules)) {
       return {
         ok: false,
-        error: "Paskelbti negalima: neįjungtas nei savaitės, nei ilgalaikės nuomos tarifas.",
+        error: "Paskelbti negalima: neįjungtas nė vienas tarifas (paros, savaitės ar ilgalaikė nuoma).",
         field: "priceOverrides",
       };
     }

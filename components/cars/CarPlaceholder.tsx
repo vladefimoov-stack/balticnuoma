@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils/cn";
  */
 export function CarPlaceholder({ bodyType, className }: { bodyType: BodyType | null; className?: string }) {
   const id = useId().replace(/:/g, "");
-  const shape = SHAPE_BY_BODY[bodyType ?? "sedan"];
+  const shape = SHAPE_BY_BODY[bodyType ?? "hatchback"];
 
   return (
     <svg viewBox="0 0 400 160" className={cn("h-auto w-full", className)} aria-hidden fill="none">

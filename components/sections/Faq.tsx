@@ -2,28 +2,34 @@ import { Plus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import type { RentalRules } from "@/lib/db/json";
+import type { Pricing, RentalRules } from "@/lib/db/json";
 
+/** Questions of private clients renting a car by the day (owner, 2026-12-09). */
 export const FAQ_KEYS = [
-  "bolt",
   "included",
+  "insurance",
   "deposit",
-  "breakdown",
-  "maintenance",
-  "payment",
-  "extend",
-  "personalUse",
-  "fines",
   "accident",
-  "platforms",
   "abroad",
-  "requirements",
-  "documents",
+  "minimum",
+  "extend",
+  "discounts",
+  "payment",
 ] as const;
 
 /** FAQ accordion on native <details> — accessible and works without JavaScript. */
-export async function Faq({ deposit, rules }: { deposit: number; rules: RentalRules }) {
+export async function Faq({ pricing, rules }: { pricing: Pricing; rules: RentalRules }) {
   const t = await getTranslations("faq");
+  const values = {
+    deposit: pricing.deposit,
+    age: rules.min_age,
+    years: rules.min_license_years,
+    time: rules.handover_time,
+    daily: pricing.daily.price,
+    weekly: pricing.weekly.price,
+    longTerm: pricing.long_term.price_per_week,
+    longTermDays: pricing.long_term.min_weeks * 7,
+  };
 
   return (
     <section id="duk" className="container-site grid gap-14 py-24 md:py-32 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
@@ -38,9 +44,7 @@ export async function Faq({ deposit, rules }: { deposit: number; rules: RentalRu
                 aria-hidden
               />
             </summary>
-            <p className="max-w-2xl pb-6 leading-relaxed text-muted">
-              {t(`items.${key}.a`, { deposit, age: rules.min_age, years: rules.min_license_years })}
-            </p>
+            <p className="max-w-2xl pb-6 leading-relaxed text-muted">{t(`items.${key}.a`, values)}</p>
           </details>
         ))}
       </Reveal>

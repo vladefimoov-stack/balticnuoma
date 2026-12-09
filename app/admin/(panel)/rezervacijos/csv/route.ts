@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { BOOKING_STATUS_LABEL } from "@/components/admin/ui";
 import { getStaff } from "@/lib/admin/auth";
 import { listBookings, parseBookingFilters } from "@/lib/admin/bookings";
-import { dayBoundsOf, formatDateTime, isWholeDays, RENTAL_TYPE_LABEL } from "@/lib/admin/format";
+import { dayBoundsOf, formatDateTime, rentalTypeLabel } from "@/lib/admin/format";
 import { bookingNumber } from "@/lib/booking/format";
 import { vilniusToday } from "@/lib/dates";
 
@@ -50,19 +50,16 @@ export async function GET(request: NextRequest) {
   ];
 
   const lines = rows.map((r) => {
-    const whole = isWholeDays(r.range);
-    const bounds = whole ? dayBoundsOf(r.range) : null;
+    const bounds = dayBoundsOf(r.range);
     return [
       bookingNumber(r.number),
       BOOKING_STATUS_LABEL[r.status],
       r.car?.title_lt ?? "",
       r.car?.plate ?? "",
-      bounds ? bounds.first : formatDateTime(r.range.start),
-      bounds ? bounds.last : formatDateTime(r.range.end),
-      bounds
-        ? `${bounds.days} d.`
-        : `${Math.round((r.range.end.getTime() - r.range.start.getTime()) / 3_600_000)} val.`,
-      RENTAL_TYPE_LABEL[r.rental_type],
+      bounds.first,
+      bounds.last,
+      `${bounds.days} d.`,
+      rentalTypeLabel(r.rental_type),
       r.customer_first_name,
       r.customer_last_name,
       { raw: phone(r.customer_phone) },

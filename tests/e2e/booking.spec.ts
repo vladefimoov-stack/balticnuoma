@@ -4,7 +4,7 @@ import { carLinks, chooseNecessaryCookies, isRemote, watchErrors } from "./helpe
 // Creates a real `pending` booking — only ever against the local stack, never production.
 test.skip(isRemote, "creates a booking — local stack only");
 
-test("visitor sends a booking request for one week", async ({ page, context, baseURL }) => {
+test("visitor sends a booking request for three days", async ({ page, context, baseURL }) => {
   await chooseNecessaryCookies(context, baseURL);
   const errors = watchErrors(page);
   const links = await carLinks(page);
@@ -13,14 +13,17 @@ test("visitor sends a booking request for one week", async ({ page, context, bas
 
   const widget = page.locator("#rezervacija");
   await expect(widget.locator('[role="grid"] button[data-date]').first()).toBeVisible();
-  // Website rentals are whole weeks: 10th → 12th of next month rounds up to one week (10th–16th). Always
-  // inside the booking horizon, whatever today is, and free locally (test requests stay pending).
+  // Daily rental: 10th → 12th of next month = 3 days (18 € a day), picked up on the 10th and returned on the
+  // 13th at the handover time. Always inside the booking horizon, whatever today is, and free locally (test
+  // requests stay pending).
   await widget.getByRole("button", { name: "Kitas mėnuo" }).click();
   const day = (n: string) => widget.locator(`[role="grid"] button[data-date$="-${n}"]:not([aria-disabled="true"])`);
   await day("10").click();
   await day("12").click();
-  await expect(widget.getByText(/1 savaitė × 115\s€/)).toBeVisible();
-  await expect(widget.locator('[role="gridcell"][aria-selected="true"]')).toHaveCount(7);
+  await expect(widget.getByText(/3 paros × 18\s€/)).toBeVisible();
+  await expect(widget.locator('[role="gridcell"][aria-selected="true"]')).toHaveCount(3);
+  await expect(widget.getByText(/ 10 d\., 10:00$/)).toBeVisible();
+  await expect(widget.getByText(/ 13 d\., 10:00$/)).toBeVisible();
   await widget.getByRole("button", { name: "Tęsti" }).click();
 
   // Empty submit → client validation (zod loads lazily) marks the fields.

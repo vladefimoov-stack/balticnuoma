@@ -1,18 +1,17 @@
 {
   "metadata": {
-    "title": "econuom — automobilių nuoma Bolt vairuotojams Klaipėdoje",
+    "title": "econuom — pigi automobilių nuoma Klaipėdoje, Toyota Prius parai",
     "titleTemplate": "%s | econuom",
-    "description": "Automobilių nuoma darbui su Bolt Klaipėdoje: taupūs automobiliai, neribota rida, draudimas ir techninė priežiūra įskaičiuoti. Rezervuokite internetu.",
-    "descriptionFrom": "Automobilių nuoma darbui su Bolt Klaipėdoje: taupūs automobiliai, neribota rida, draudimas ir techninė priežiūra įskaičiuoti, nuo {price} € per savaitę. Rezervuokite internetu.",
-    "ogHeadline": "Automobiliai Bolt vairuotojams Klaipėdoje",
-    "ogTagline": "Taupūs automobiliai darbui su Bolt: neribota rida, draudimas ir priežiūra įskaičiuoti."
+    "description": "Pigi automobilių nuoma Klaipėdoje — Toyota Prius hibridai nuo 1 paros. Automobilio nuoma parai su privalomuoju draudimu ir neribota rida. Rezervuokite internetu.",
+    "descriptionFrom": "Pigi automobilių nuoma Klaipėdoje — Toyota Prius hibridai nuo {price} € parai. Privalomasis draudimas įskaičiuotas, rida neribojama. Rezervuokite internetu.",
+    "ogHeadline": "Toyota Prius nuoma Klaipėdoje",
+    "ogTagline": "Ekonomiškas automobilis jūsų dienai: nuo 1 dienos, draudimas įskaičiuotas, rida neribojama."
   },
   "common": {
     "skipToContent": "Pereiti prie turinio",
     "backHome": "Grįžti į pradžią",
     "perDay": "parai",
     "perWeek": "savaitei",
-    "perHour": "valandai",
     "from": "nuo"
   },
   "nav": {
@@ -36,15 +35,16 @@
     "officeClosed": "Biuras laikinai uždarytas"
   },
   "home": {
-    "eyebrow": "Automobilių nuoma Bolt vairuotojams · Klaipėda",
-    "title": "Jūsų kelias. Jūsų ekonomija.",
-    "subtitle": "Taupūs automobiliai, paruošti darbui su Bolt: neribota rida, draudimas ir techninė priežiūra įskaičiuoti. Mažiau išlaidų degalams — daugiau lieka jums.",
-    "priceFrom": "nuo {price} € / savaitę",
-    "cta": "Gauti automobilį",
+    "eyebrow": "Automobilių nuoma Klaipėdoje · Toyota Prius",
+    "title": "Ekonomiškas automobilis jūsų dienai Klaipėdoje",
+    "highlight": "jūsų dienai",
+    "subtitle": "Toyota Prius hibridų nuoma paromis — nuo 1 dienos. Važinėkite po miestą ar keliaukite po Lietuvą: draudimas įskaičiuotas, rida neribojama.",
+    "priceFrom": "nuo {price} € / parą",
+    "cta": "Rezervuoti automobilį",
     "ctaSecondary": "Skambinti"
   },
   "footer": {
-    "tagline": "Automobilių nuoma Bolt vairuotojams Klaipėdoje.",
+    "tagline": "Ekonomiškų automobilių nuoma Klaipėdoje.",
     "navigation": "Navigacija",
     "legal": "Teisinė informacija",
     "contacts": "Kontaktai",
@@ -59,9 +59,9 @@
   "pages": {
     "cars": {
       "title": "Automobiliai",
-      "description": "Taupūs automobiliai darbui su Bolt — pasirinkite laisvas datas ir išsiųskite užklausą.",
+      "description": "Toyota Prius hibridų nuoma Klaipėdoje nuo 1 dienos — pasirinkite automobilį ir laisvas datas.",
       "eyebrow": "Automobilių parkas",
-      "metaTitle": "Automobilių nuoma Bolt vairuotojams — automobiliai ir kainos"
+      "metaTitle": "Toyota Prius nuoma Klaipėdoje — automobiliai ir kainos"
     },
     "terms": {
       "title": "Nuomos sąlygos",
@@ -69,11 +69,11 @@
     },
     "contacts": {
       "title": "Kontaktai",
-      "description": "Automobilių nuoma Bolt vairuotojams Klaipėdoje. Paskambinkite arba parašykite — atsakome greitai.",
+      "description": "Automobilių nuoma Klaipėdoje. Paskambinkite arba parašykite — atsakome greitai.",
       "eyebrow": "Kontaktai",
       "company": "Įmonė",
       "registeredAddress": "Juridinis adresas",
-      "metaTitle": "Kontaktai — automobilių nuoma Bolt vairuotojams"
+      "metaTitle": "Kontaktai — automobilių nuoma Klaipėdoje"
     },
     "privacy": {
       "title": "Privatumo politika",
@@ -182,20 +182,15 @@
     }
   },
   "tariffs": {
-    "hourly": "Valandinė",
     "daily": "Paros",
     "weekly": "Savaitės",
-    "longTerm": "Ilgalaikė",
-    "perHour": "už valandą",
+    "longTerm": "Mėnesio",
     "perDay": "už parą",
     "perWeek": "už savaitę",
-    "minHours": "Mažiausiai {count} val.",
-    "dailyNote": "Patogu išbandyti darbą su Bolt",
-    "perDayEquivalent": "≈ {price, number} € per parą",
-    "fromWeeks": "Nuo {count} savaičių",
     "deposit": "Užstatas",
     "depositNote": "Grąžinamas grąžinus automobilį",
-    "minWeek": "Mažiausiai 1 savaitė"
+    "daysRange": "{from}–{to} dienos",
+    "fromDays": "{count, plural, one {Nuo # dienos} other {Nuo # dienų}}"
   },
   "rules": {
     "minAge": "Vairuotojo amžius nuo {age} metų",
@@ -212,30 +207,34 @@
     "show": "Rodyti nuotrauką {number}"
   },
   "advantages": {
-    "eyebrow": "Kodėl mes",
-    "title": "Viskas, ko reikia darbui",
-    "highlight": "darbui",
-    "description": "Jūs vežate keleivius — draudimu, priežiūra ir dokumentais pasirūpinsime mes.",
+    "eyebrow": "Kodėl econuom",
+    "title": "Paprasta, pigu ir be rūpesčių",
+    "highlight": "be rūpesčių",
+    "description": "Jūs keliaujate — draudimu ir priežiūra pasirūpiname mes.",
     "items": {
-      "mileage": {
-        "title": "Neribota rida",
-        "text": "Dirbkite tiek pamainų, kiek norite — kilometrų limito nėra."
+      "hybrid": {
+        "title": "Taupus hibridas",
+        "text": "Toyota Prius hibridas mieste naudoja mažai degalų — kelionės kainuoja mažiau."
+      },
+      "daily": {
+        "title": "Nuoma paromis",
+        "text": "Nuo 1 dienos iki mėnesio ir ilgiau. Kuo ilgiau nuomojatės, tuo pigesnė para."
       },
       "insurance": {
         "title": "Draudimas įskaičiuotas",
-        "text": "Privalomasis civilinės atsakomybės draudimas jau įskaičiuotas į nuomos kainą."
+        "text": "Privalomasis civilinės atsakomybės draudimas (TPVCAPD) jau įskaičiuotas į kainą."
       },
-      "maintained": {
-        "title": "Priežiūra mūsų sąskaita",
-        "text": "Planinė techninė priežiūra — mūsų rūpestis. Sugedus automobiliui ne dėl jūsų kaltės, duosime kitą arba grąžinsime pinigus už nepanaudotą laiką."
+      "deposit": {
+        "title": "Užstatas tik {deposit} €",
+        "text": "Grąžiname jį, kai automobilį grąžinate be naujų pažeidimų."
       },
-      "flexible": {
-        "title": "Lanksti nuomos trukmė",
-        "text": "Nuo savaitės iki kelių mėnesių — kuo ilgiau nuomojatės, tuo pigesnė savaitė."
+      "mileage": {
+        "title": "Neribota rida",
+        "text": "Važiuokite kiek reikia — po miestą ar per visą Lietuvą."
       },
       "fast": {
-        "title": "Pradėkite dirbti jau rytoj",
-        "text": "Užklausa internetu per kelias minutes, patvirtinimas — tą pačią darbo dieną, sutartis — per 15 minučių."
+        "title": "Greitas įforminimas",
+        "text": "Užklausa internetu per kelias minutes, sutartį pasirašome vietoje per 15 minučių."
       }
     }
   },
@@ -251,17 +250,17 @@
       },
       "confirm": {
         "title": "Vadybininkas patvirtina",
-        "text": "Susisieksime, patvirtinsime rezervaciją ir suderinsime susitikimo laiką bei vietą."
+        "text": "Susisieksime, patvirtinsime rezervaciją ir suderinsime, kur perduosime automobilį."
       },
       "handover": {
         "title": "Susitikimas ir automobilio perdavimas",
-        "text": "Susitikę pasirašome nuomos sutartį ir perduodame automobilį — po 15 minučių galite pradėti dirbti."
+        "text": "Susitikę pasirašome nuomos sutartį ir perduodame automobilį — po 15 minučių jau galite važiuoti."
       }
     }
   },
   "fleet": {
     "eyebrow": "Automobilių parkas",
-    "title": "Pasiruošę darbui jau šiandien",
+    "title": "Pasiruošę kelionei jau šiandien",
     "highlight": "šiandien",
     "all": "Visi automobiliai",
     "empty": "Automobilių sąrašas netrukus bus papildytas. Susisiekite su mumis — padėsime išsirinkti."
@@ -287,7 +286,7 @@
       "text": "Grąžinamas grąžinus automobilį be naujų pažeidimų."
     },
     "help": {
-      "title": "Norite pradėti dirbti?",
+      "title": "Turite klausimų?",
       "text": "Paskambinkite — padėsime išsirinkti automobilį ir atsakysime į klausimus apie sąlygas ar užstatą.",
       "cta": "Skambinti {phone}"
     }
@@ -297,61 +296,41 @@
     "title": "Dažniausi klausimai",
     "description": "Neradote atsakymo? Parašykite mums — atsakome greitai.",
     "items": {
-      "bolt": {
-        "q": "Ar automobiliai tinka darbui su Bolt?",
-        "a": "Taip. Mūsų automobiliai atitinka Bolt reikalavimus automobiliams, o nuomos sutartis leidžia jais vežti keleivius per Bolt."
-      },
       "included": {
         "q": "Kas įskaičiuota į nuomos kainą?",
-        "a": "Privalomasis civilinės atsakomybės draudimas ir planinė techninė priežiūra. Rida neribojama. Degalus apmoka nuomininkas."
+        "a": "Privalomasis civilinės atsakomybės draudimas (TPVCAPD), planinė techninė priežiūra ir neribota rida. Degalus apmoka nuomininkas."
+      },
+      "insurance": {
+        "q": "Ką dengia TPVCAPD draudimas, o ko — ne?",
+        "a": "Privalomasis civilinės atsakomybės draudimas (TPVCAPD) atlygina žalą, kurią eismo įvykio metu padarote kitiems — jų automobiliams, turtui ar sveikatai. Paties nuomojamo automobilio žalos jis nedengia: už ją pagal nuomos sutartį atsako nuomininkas. Todėl apie bet kokį įvykį praneškite mums iš karto."
       },
       "deposit": {
         "q": "Kaip grąžinamas užstatas?",
         "a": "{deposit} € užstatas grąžinamas grąžinus automobilį. Apžiūrime jį kartu su jumis ir, jei naujų pažeidimų ar baudų nėra, užstatą grąžiname per 1–3 dienas. Baudos už vėlavimą ir, pavyzdžiui, cheminio valymo ar serviso išlaidos išskaičiuojamos iš užstato."
       },
-      "breakdown": {
-        "q": "Kas bus, jei automobilis sugenda?",
-        "a": "Praneškite mums iš karto. Jei automobilis sugedo ne dėl jūsų kaltės, duosime kitą, o jei laisvo nėra — grąžinsime pinigus už nepanaudotą laiką ir savo sąskaita evakuosime automobilį."
-      },
-      "maintenance": {
-        "q": "Kas moka už techninę priežiūrą?",
-        "a": "Planinę techninę priežiūrą apmokame mes. Ilgalaikės nuomos atveju automobilį į servisą atvežate jūs mūsų nurodytu laiku. Sugadintų padangų, ratlankių ar kitų dalių remontą apmoka nuomininkas."
-      },
-      "payment": {
-        "q": "Kaip atsiskaityti? Ar išrašote sąskaitas faktūras?",
-        "a": "Atsiskaityti galima kortele arba grynaisiais. Iki 2 mėnesių nuoma apmokama perduodant automobilį, ilgesnė — už 2 mėnesius iš anksto, vėliau kas mėnesį. Pageidaujant išrašome sąskaitą faktūrą."
-      },
-      "extend": {
-        "q": "Kaip pratęsti nuomą?",
-        "a": "Susisiekite su mumis prieš baigiantis nuomos laikotarpiui. Jei automobilis laisvas, pratęsime nuomą dar savaitei ar ilgiau ir perskaičiuosime kainą pagal palankiausią tarifą."
-      },
-      "personalUse": {
-        "q": "Ar automobiliu galima naudotis ir asmeniniams reikalams?",
-        "a": "Taip. Rida neribojama, tad automobiliu galite naudotis ir po darbo. Vairuoti gali tik sutartyje nurodyti vairuotojai."
-      },
-      "fines": {
-        "q": "Kaip tvarkomos baudos?",
-        "a": "Nuomos laikotarpiu gautas baudas (greičio kameros, parkavimas ir kt.) apmoka nuomininkas. Už kiekvienos baudos administravimą taikomas 30 € mokestis."
-      },
       "accident": {
         "q": "Kas daryti įvykus eismo įvykiui?",
-        "a": "Nedelsdami iškvieskite policiją (112) ir paskambinkite mums. Nufotografuokite vietą ir, jei reikia, užpildykite eismo įvykio deklaraciją. Automobiliai apdrausti privalomuoju civilinės atsakomybės draudimu; atsakomybė už paties automobilio žalą nustatoma pagal nuomos sutartį."
-      },
-      "platforms": {
-        "q": "Ar galima dirbti ir su kitomis platformomis?",
-        "a": "Nuomos sutartis leidžia vežti keleivius per Bolt. Jei norite dirbti ir su kita platforma, suderinkite tai su mumis iš anksto."
+        "a": "Nedelsdami iškvieskite policiją (112) ir paskambinkite mums. Nufotografuokite vietą ir, jei reikia, užpildykite eismo įvykio deklaraciją. TPVCAPD draudimas atlygina žalą kitiems; atsakomybė už paties automobilio žalą nustatoma pagal nuomos sutartį."
       },
       "abroad": {
         "q": "Ar galima išvažiuoti už Lietuvos ribų?",
         "a": "Tik iš anksto raštu suderinus su mumis. Išvykus be sutikimo, užstatas negrąžinamas."
       },
-      "requirements": {
-        "q": "Kokie reikalavimai vairuotojui?",
-        "a": "Vairavimo stažas nuo {years} metų, amžius nuo {age} metų, asmens dokumentas, vairuotojo pažymėjimas ir {deposit} € užstatas."
+      "minimum": {
+        "q": "Kokia trumpiausia nuoma? Ar galima nuomotis valandomis?",
+        "a": "Trumpiausia nuoma — 1 para: automobilį paimate {time} ir grąžinate kitą dieną iki {time}. Valandinės nuomos neteikiame."
       },
-      "documents": {
-        "q": "Ką atsinešti atsiimant automobilį?",
-        "a": "Asmens tapatybės kortelę arba pasą, vairuotojo pažymėjimą ir užstatą. Sutartį pasirašome susitikimo metu — tai užtrunka apie 15 minučių."
+      "extend": {
+        "q": "Kaip pratęsti nuomą?",
+        "a": "Susisiekite su mumis prieš baigiantis nuomos laikotarpiui. Jei automobilis laisvas, pratęsime nuomą dar dienai ar ilgiau ir perskaičiuosime kainą pagal palankiausią tarifą."
+      },
+      "discounts": {
+        "q": "Ar ilgesnė nuoma pigesnė?",
+        "a": "Taip. Para kainuoja {daily} €, nuo 7 dienų taikoma savaitės kaina — {weekly} € už savaitę, o nuo {longTermDays} dienų — mėnesio kaina, {longTerm} € už savaitę. Kainą apskaičiuojame automatiškai pagal palankiausią tarifą."
+      },
+      "payment": {
+        "q": "Kaip atsiskaityti? Ar išrašote sąskaitas faktūras?",
+        "a": "Atsiskaityti galima kortele arba grynaisiais. Iki 2 mėnesių nuoma apmokama perduodant automobilį, ilgesnė — už 2 mėnesius iš anksto, vėliau kas mėnesį. Pageidaujant išrašome sąskaitą faktūrą."
       }
     }
   },
@@ -372,12 +351,12 @@
   },
   "catalog": {
     "filters": "Automobilių filtrai",
-    "category": "Klasė",
+    "category": "Karta",
     "allCategories": "Visi",
     "dates": "Laisvi nuo–iki",
     "from": "Nuo",
     "to": "Iki",
-    "price": "Kaina per savaitę",
+    "price": "Kaina per parą",
     "upTo": "iki {price} €",
     "sort": "Rikiavimas",
     "sorts": {
@@ -402,19 +381,15 @@
     "features": "Įranga",
     "requirements": "Reikalavimai vairuotojui",
     "others": "Kiti automobiliai",
-    "metaTitle": "{title} nuoma Bolt vairuotojams",
-    "metaDescription": "{title} nuoma darbui su Bolt Klaipėdoje: neribota rida, draudimas ir priežiūra įskaičiuoti. Rezervuokite internetu."
+    "metaTitle": "{title} nuoma Klaipėdoje",
+    "metaDescription": "{title} nuoma Klaipėdoje nuo 1 dienos: draudimas įskaičiuotas, rida neribojama. Rezervuokite internetu."
   },
   "booking": {
     "title": "Rezervacija",
-    "intro": "Pasirinkite pirmą ir paskutinę nuomos dieną — nuomojama visomis savaitėmis, kaina apskaičiuojama iš karto.",
-    "modeLabel": "Nuomos būdas",
-    "modeDays": "Paromis",
-    "modeHourly": "Valandomis",
+    "intro": "Pasirinkite pirmą ir paskutinę nuomos dieną — kainą matysite iš karto.",
     "legend": {
       "free": "Laisva",
       "busy": "Užimta",
-      "partial": "Dalinai užimta",
       "selected": "Pasirinkta"
     },
     "calendar": {
@@ -426,26 +401,16 @@
       "retry": "Bandyti dar kartą",
       "dayFree": "laisva",
       "dayBusy": "užimta",
-      "dayPartial": "dalinai užimta",
       "dayUnavailable": "negalima rinktis"
     },
-    "hintStart": "Pasirinkite pirmą nuomos dieną.",
-    "hintEnd": "Pasirinkite paskutinę dieną — trukmė suapvalinama iki visų savaičių. Spustelėkite tą pačią dieną — vienai savaitei.",
-    "hintDay": "Pasirinkite dieną.",
+    "hintStart": "Pasirinkite pirmą nuomos dieną — automobilį perduodame {time}.",
+    "hintEnd": "Pasirinkite paskutinę dieną. Vienai parai — spustelėkite tą pačią dieną dar kartą.",
     "rangeBusy": "Šiuo laikotarpiu automobilis jau užimtas. Pasirinkite kitas datas.",
     "clear": "Išvalyti",
-    "startHour": "Pradžia",
-    "hoursCount": "Trukmė",
-    "hoursOption": "{count} val.",
-    "noSlots": "Šią dieną tokios trukmės laisvo laiko nėra. Pasirinkite kitą dieną ar trukmę.",
-    "freeSlots": "Laisvi pradžios laikai",
     "duration": {
-      "days": "{count, plural, one {# para} few {# paros} other {# parų}}",
-      "hours": "{count, plural, one {# valanda} few {# valandos} other {# valandų}}",
-      "weeks": "{count, plural, one {# savaitė} few {# savaitės} other {# savaičių}}"
+      "days": "{count, plural, one {# para} few {# paros} other {# parų}}"
     },
     "lines": {
-      "hours": "{count} val. × {price}",
       "days": "{count, plural, one {# para} few {# paros} other {# parų}} × {price}",
       "weeks": "{count, plural, one {# savaitė} few {# savaitės} other {# savaičių}} × {price}",
       "extraWeek": "Papildoma savaitė likusioms dienoms",
@@ -453,6 +418,9 @@
       "longTermDays": "{count, plural, one {# para} few {# paros} other {# parų}} × {price} (ilgalaikė nuoma)"
     },
     "period": "Laikotarpis",
+    "pickup": "Paėmimas",
+    "return": "Grąžinimas",
+    "handoverShort": "Paėmimas {pickup} · grąžinimas {return}",
     "tariff": "Tarifas",
     "total": "Iš viso",
     "deposit": "Užstatas (grąžinamas)",
@@ -469,7 +437,7 @@
       "licenseYearPlaceholder": "Pasirinkite metus",
       "experience": "Man yra ne mažiau kaip {age} metų ir vairuoju ne mažiau kaip {years} m.",
       "comment": "Komentaras",
-      "commentPlaceholder": "Pageidaujamas perdavimo laikas, papildomi pageidavimai…",
+      "commentPlaceholder": "Pageidaujama perdavimo vieta, papildomi pageidavimai…",
       "optional": "neprivaloma",
       "consent": "Sutinku su <terms>nuomos sąlygomis</terms> ir <privacy>privatumo politika</privacy>.",
       "honeypot": "Nepildykite šio laukelio",
@@ -490,19 +458,16 @@
     "problems": {
       "invalid": "Patikrinkite pažymėtus laukelius.",
       "rate_limited": "Per daug užklausų iš eilės. Pabandykite vėliau arba paskambinkite mums.",
-      "period_unavailable": "Deja, šis laikas ką tik buvo užimtas. Pasirinkite kitą.",
-      "not_available": "Šis nuomos būdas šiam automobiliui negalimas.",
+      "period_unavailable": "Deja, šios datos ką tik buvo užimtos. Pasirinkite kitas.",
+      "not_available": "Šio automobilio internetu rezervuoti negalima. Paskambinkite mums.",
       "min_days": "Mažiausias nuomos laikotarpis — {min, plural, one {# para} few {# paros} other {# parų}}.",
-      "min_hours": "Mažiausia valandinės nuomos trukmė — {min} val.",
       "too_long": "Internetu galima rezervuoti iki {max} d. Dėl ilgesnės nuomos susisiekite su mumis.",
-      "past": "Pasirinktas laikas jau praėjo. Pasirinkite kitą.",
+      "past": "Pasirinktos datos jau praėjo. Pasirinkite kitas.",
       "too_far": "Rezervuoti galima ne daugiau kaip metus į priekį.",
-      "hours_range": "Valandinė nuoma galima nuo 7:00 iki 24:00.",
       "license": "Šiam automobiliui reikalingas ne mažesnis kaip {min} m. vairavimo stažas.",
       "car_not_found": "Šis automobilis šiuo metu nerezervuojamas.",
       "unavailable": "Internetinė rezervacija laikinai neveikia. Paskambinkite arba parašykite mums.",
-      "network": "Nepavyko išsiųsti. Patikrinkite ryšį ir bandykite dar kartą.",
-      "whole_weeks": "Automobiliai nuomojami tik visomis savaitėmis. Pasirinkite trukmę savaitėmis."
+      "network": "Nepavyko išsiųsti. Patikrinkite ryšį ir bandykite dar kartą."
     },
     "success": {
       "title": "Užklausa išsiųsta!",
@@ -514,7 +479,7 @@
     "contactAlt": "Norite greičiau? Paskambinkite:"
   },
   "emails": {
-    "brandTagline": "Automobilių nuoma Bolt vairuotojams",
+    "brandTagline": "Ekonomiškų automobilių nuoma Klaipėdoje",
     "summary": {
       "number": "Užklausos nr.",
       "car": "Automobilis",
@@ -541,7 +506,7 @@
       "subject": "Rezervacija patvirtinta — {number}",
       "preview": "{car}, {period} — rezervacija patvirtinta.",
       "title": "Rezervacija patvirtinta",
-      "text": "Jūsų rezervacija patvirtinta. Vadybininkas susisieks su jumis dėl automobilio perdavimo laiko.",
+      "text": "Jūsų rezervacija patvirtinta. Vadybininkas susisieks su jumis dėl automobilio perdavimo vietos.",
       "note": "Atsiimdami automobilį turėkite asmens dokumentą ir vairuotojo pažymėjimą."
     },
     "rejected": {

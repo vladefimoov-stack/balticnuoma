@@ -27,7 +27,7 @@ export default async function SettingsPage() {
       whatsapp_url: "",
       telegram_username: site.telegramUsername,
       email: "",
-      address: DEFAULT_CONTACTS.address,
+      office_address: "",
       office_open: false,
     }),
     opening_hours: read("opening_hours", DEFAULT_OPENING_HOURS),

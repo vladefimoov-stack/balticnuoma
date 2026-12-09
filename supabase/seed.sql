@@ -10,24 +10,24 @@
 insert into public.settings (key, value, is_public, description) values
   ('pricing', '{
      "currency": "EUR",
-     "hourly":    {"enabled": true, "price": 6, "min_hours": 3},
      "daily":     {"enabled": true, "price": 18},
      "weekly":    {"enabled": true, "price": 115},
      "long_term": {"enabled": true, "price_per_week": 105, "min_weeks": 4},
-     "deposit": 500
+     "deposit": 200
    }', true, 'Bendri tarifai (EUR). Kategorijos ir automobiliai gali juos perrašyti.'),
   ('rental_rules', '{
      "min_age": 21,
      "min_license_years": 2,
      "min_rental_days": null,
-     "mileage_limit_km_per_day": null
-   }', true, 'Bendri reikalavimai vairuotojui ir nuomos sąlygos.'),
+     "mileage_limit_km_per_day": null,
+     "handover_time": "10:00"
+   }', true, 'Bendri reikalavimai vairuotojui ir nuomos sąlygos (perdavimo laikas — Europe/Vilnius).'),
   ('contacts', '{
      "phone": "+370 654 37549",
      "whatsapp_url": "https://wa.me/37065437549",
      "telegram_username": "",
      "email": "baltra.econuom@gmail.com",
-     "address": "Birutės g. 14, Klaipėda",
+     "office_address": "Birutės g. 14, Klaipėda",
      "office_open": true
    }', true, 'Kontaktai, rodomi svetainėje.'),
   ('opening_hours', '[
@@ -55,32 +55,16 @@ insert into public.settings (key, value, is_public, description) values
 on conflict (key) do nothing;
 
 -- ── Categories ──────────────────────────────────────────────────────────────
--- Economy inherits the global tariffs ({}); premium & luxury override them.
+-- Two Prius generations; both inherit the global tariffs and deposit ({}).
 insert into public.categories (slug, name_lt, name_en, description_lt, description_en, icon, default_pricing, default_rental_rules, sort) values
-  ('ekonomine', 'Ekonominė', 'Economy',
-   'Taupūs ir patogūs automobiliai kasdienai ir kelionėms.',
-   'Fuel-efficient, comfortable cars for everyday driving and trips.',
+  ('prius-2-karta', 'Prius 2 karta', 'Prius 2nd generation',
+   'Antrosios kartos Toyota Prius hibridai: patikimi, taupūs ir paprasti vairuoti.',
+   'Second-generation Toyota Prius hybrids: reliable, economical and easy to drive.',
    'leaf', '{}', '{}', 10),
-  ('premium', 'Premium', 'Premium',
-   'Komfortiški verslo klasės automobiliai.',
-   'Comfortable business-class cars.',
-   'gem',
-   '{"hourly": {"enabled": false},
-     "daily": {"enabled": true, "price": 69},
-     "weekly": {"enabled": true, "price": 420},
-     "long_term": {"enabled": true, "price_per_week": 380, "min_weeks": 4},
-     "deposit": 1000}',
-   '{"min_age": 23, "min_license_years": 3, "mileage_limit_km_per_day": 300}', 20),
-  ('prabangi', 'Prabangi', 'Luxury',
-   'Prabangos klasės automobiliai ypatingoms progoms.',
-   'Luxury cars for special occasions.',
-   'crown',
-   '{"hourly": {"enabled": false},
-     "daily": {"enabled": true, "price": 189},
-     "weekly": {"enabled": true, "price": 1150},
-     "long_term": {"enabled": false},
-     "deposit": 3000}',
-   '{"min_age": 25, "min_license_years": 5, "mileage_limit_km_per_day": 250}', 30)
+  ('prius-3-karta', 'Prius 3 karta', 'Prius 3rd generation',
+   'Trečiosios kartos Toyota Prius hibridai: dar mažesnės sąnaudos ir daugiau komforto.',
+   'Third-generation Toyota Prius hybrids: even lower consumption and more comfort.',
+   'leaf', '{}', '{}', 20)
 on conflict (slug) do nothing;
 
 -- ── Makes ───────────────────────────────────────────────────────────────────
@@ -132,7 +116,7 @@ from (values
 join public.makes mk on mk.name = v.make
 on conflict do nothing;
 
--- ── Fleet: 5 × Toyota Prius 2009 (economy) ──────────────────────────────────
+-- ── Fleet: 5 × Toyota Prius 2009 (3rd generation) ──────────────────────────────────
 -- 3D: model_source = none — the owner generates models from real photos in /admin.
 insert into public.cars (
   slug, category_id, make_id, vehicle_model_id, year, body_type,
@@ -141,7 +125,7 @@ insert into public.cars (
 )
 select
   'toyota-prius-' || n,
-  (select id from public.categories where slug = 'ekonomine'),
+  (select id from public.categories where slug = 'prius-3-karta'),
   mk.id,
   vm.id,
   2009,
@@ -171,59 +155,13 @@ join public.makes mk on mk.slug = 'toyota'
 join public.vehicle_models vm on vm.make_id = mk.id and vm.slug = 'prius'
 on conflict (slug) do nothing;
 
--- ── Demo luxury car (draft, no photos) — shows how a luxury card looks ──────
-insert into public.cars (
-  slug, category_id, make_id, vehicle_model_id, year, body_type,
-  title_lt, title_en, description_lt, description_en,
-  specs, custom_specs, features, rental_rules, deposit, color, status, sort, model_source
-)
-select
-  'porsche-panamera-demo',
-  (select id from public.categories where slug = 'prabangi'),
-  mk.id,
-  vm.id,
-  2025,
-  'sedan',
-  'Porsche Panamera 4 E-Hybrid',
-  'Porsche Panamera 4 E-Hybrid',
-  '<p><strong>Demonstracinis įrašas.</strong> Taip atrodys prabangos klasės automobilio kortelė: galingas įkraunamas hibridas, keturios komfortiškos sėdynės ir aukščiausio lygio įranga.</p>',
-  '<p><strong>Demo entry.</strong> This is how a luxury-class car card will look: a powerful plug-in hybrid, four comfortable seats and top-tier equipment.</p>',
-  '{
-     "fuel": "plug_in_hybrid",
-     "transmission": "automatic",
-     "drive": "awd",
-     "power_hp": 470,
-     "acceleration_0_100_s": 4.1,
-     "seats": 4,
-     "doors": 5,
-     "range_km": 90,
-     "trunk_l": 421
-   }'::jsonb,
-  '[
-     {"label_lt": "Masažinės sėdynės", "label_en": "Massage seats", "value_lt": "Taip", "value_en": "Yes"},
-     {"label_lt": "Garso sistema", "label_en": "Sound system", "value_lt": "Bose® Surround", "value_en": "Bose® Surround"}
-   ]'::jsonb,
-  '[{"key": "climate_control"}, {"key": "navigation"}, {"key": "heated_seats"}, {"key": "ventilated_seats"},
-    {"key": "apple_carplay"}, {"key": "panoramic_roof"}, {"key": "adaptive_cruise"}, {"key": "parking_camera"}]'::jsonb,
-  '{"min_age": 25, "min_license_years": 5, "min_rental_days": 1, "mileage_limit_km_per_day": 250,
-    "allowed_rental_types": ["daily", "weekly"]}'::jsonb,
-  3000,
-  '#1C1F24',
-  'draft',
-  1000,
-  'none'
-from public.makes mk
-join public.vehicle_models vm on vm.make_id = mk.id and vm.slug = 'panamera'
-where mk.slug = 'porsche'
-on conflict (slug) do nothing;
-
 -- ── Summary — shown as the result in the Supabase SQL Editor ───────────────
--- Expected after a fresh install: settings 6, categories 3, makes 35, vehicle_models 87,
--- cars 6, storage_buckets 3, rls_policies 47, storage_policies 4, realtime_tables 2.
+-- Expected after a fresh install: settings 6, categories 2, makes 35, vehicle_models 87,
+-- cars 5, storage_buckets 3, rls_policies 47, storage_policies 4, realtime_tables 2.
 select
   case
-    when (select count(*) from public.cars) >= 6
-     and (select count(*) from public.categories) >= 3
+    when (select count(*) from public.cars) >= 5
+     and (select count(*) from public.categories) >= 2
      and (select count(*) from public.settings) >= 6
      and (select count(*) from storage.buckets where id in ('car-images', 'models', 'model-inputs')) = 3
     then 'OK' else 'CHECK'

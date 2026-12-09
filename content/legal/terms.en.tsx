@@ -13,7 +13,8 @@ const terms: LegalDocument = (ctx) => [
           These terms apply to car rental from <strong>{ctx.company.name}</strong> (company code{" "}
           <Req value={ctx.company.code} />
           {ctx.company.vat && <>, VAT code {ctx.company.vat}</>}, registered address <Req value={ctx.company.address} />
-          ; the “Lessor”). Cars are rented to individuals and companies.
+          ; the “Lessor”). Economical cars are rented by the day to individuals and companies — for trips in the city
+          and around Lithuania.
         </p>
         <p>
           {ctx.officeOpen
@@ -84,12 +85,15 @@ const terms: LegalDocument = (ctx) => [
     body: (
       <>
         <p>
-          Cars are rented by whole weeks, from one week. The price is calculated from the weekly and long-term tariffs
-          shown on the car’s page; when several tariffs fit the rental period, the most favourable one is applied.
+          Cars are rented by the day, from 1 day; there are no hourly rentals. A day is 24 hours: you pick the car up on
+          the first rental day at {ctx.handoverTime} and return it on the day after the last rental day by{" "}
+          {ctx.handoverTime} unless agreed otherwise. The price is calculated from the daily, weekly and monthly
+          (long-term) tariffs shown on the car’s page; when several tariffs fit the rental period, the most favourable
+          one is applied.
         </p>
         <p>
-          The price includes compulsory motor third-party liability insurance and scheduled maintenance. There is no
-          mileage limit unless one is shown on the car’s page. Fuel is paid by the renter.
+          The price includes compulsory motor third-party liability insurance (TPVCAPD) and scheduled maintenance.
+          Mileage is unlimited unless a limit is shown on the car’s page. Fuel is paid by the renter.
         </p>
         <ul>
           <li>If the rental is 2 months or shorter, the full price is paid at handover.</li>
@@ -108,7 +112,9 @@ const terms: LegalDocument = (ctx) => [
     title: "Deposit",
     body: (
       <>
-        <p>A deposit is paid at handover. Its amount is shown on each car’s page.</p>
+        <p>
+          A deposit of <strong>€{ctx.deposit}</strong> is paid at handover unless the car’s page says otherwise.
+        </p>
         <p>
           When you return the car, we inspect it together with you. If the agreement has not been breached and there are
           no debts, the deposit is returned within 1–3 days by the same method it was paid.
@@ -143,8 +149,8 @@ const terms: LegalDocument = (ctx) => [
       <ul>
         <li>
           {ctx.officeOpen
-            ? `The car is handed over and returned at ${ctx.office} during opening hours unless agreed otherwise.`
-            : "The time and place of handover and return are agreed when the booking is confirmed."}{" "}
+            ? `The car is handed over and returned at ${ctx.office}, normally at ${ctx.handoverTime}, unless agreed otherwise.`
+            : `The place of handover and return is agreed when the booking is confirmed; the usual time is ${ctx.handoverTime}.`}{" "}
           Delivery to another place is possible by agreement; the price depends on the distance.
         </li>
         <li>
@@ -186,16 +192,11 @@ const terms: LegalDocument = (ctx) => [
           </li>
           <li>sublet the car or let persons not named in the agreement drive it;</li>
           <li>
-            use the car for courier services or other commercial activities without the Lessor’s written consent
-            (carrying passengers via Bolt is allowed — see below);
+            use the car for commercial activities (such as paid transport or courier services) without the Lessor’s
+            written consent;
           </li>
           <li>take the car outside Lithuania without a separate written agreement with the Lessor.</li>
         </ul>
-        <p>
-          The car may be used to carry passengers via the Bolt platform. The renter is responsible for the taxes and
-          fines related to this activity and for following the platform’s rules. Working with other platforms is allowed
-          only by prior agreement with the Lessor.
-        </p>
         <p>
           If a warning light comes on or a fault appears, tell us immediately and stop driving if continuing could
           damage the car. Repairing the car without the Lessor’s consent is prohibited. For long-term rentals, the
@@ -214,8 +215,9 @@ const terms: LegalDocument = (ctx) => [
     body: (
       <>
         <p>
-          The cars are covered only by compulsory motor third-party liability insurance, which compensates damage caused
-          to third parties. Damage to the car itself is not insured (no comprehensive cover).
+          The rental price includes compulsory motor third-party liability insurance (TPVCAPD). It covers the damage you
+          cause to others in a traffic accident: their cars, other property or health. TPVCAPD does not cover damage to,
+          theft or loss of the rented car itself — there is no comprehensive (KASKO) cover.
         </p>
         <p>
           The renter is therefore liable for loss of or damage to the car during the rental and compensates the Lessor’s

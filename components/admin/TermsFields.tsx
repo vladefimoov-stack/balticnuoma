@@ -1,7 +1,7 @@
 "use client";
 
 import type { Pricing, PricingOverride, RentalRules, RentalRulesOverride } from "@/lib/db/json";
-import { RENTAL_TYPES } from "@/lib/db/json";
+import { DEFAULT_HANDOVER_TIME, RENTAL_TYPES, TIME_PATTERN } from "@/lib/db/json";
 import { cn } from "@/lib/utils/cn";
 import { adminInput, adminLabel } from "./ui";
 
@@ -10,7 +10,7 @@ import { adminInput, adminLabel } from "./ui";
  * Empty field = inherit (the inherited value is shown as the placeholder).
  */
 
-const TARIFF_LABEL = { hourly: "Valandinė", daily: "Paros", weekly: "Savaitės", long_term: "Ilgalaikė" } as const;
+const TARIFF_LABEL = { daily: "Paros", weekly: "Savaitės", long_term: "Mėnesio (ilgalaikė)" } as const;
 type TariffKey = keyof typeof TARIFF_LABEL;
 
 const num = (v: string) => (v.trim() === "" ? undefined : Number(v.replace(",", ".")));
@@ -52,12 +52,12 @@ function NumberInput(props: {
   );
 }
 
-/** The public site rents by whole weeks only (lib/config/rentals.ts) — say so wherever tariffs are edited. */
+/** How the tariffs combine — shown wherever they are edited. */
 function PublicTariffsNote() {
   return (
     <p className="rounded-xl border border-amber/30 bg-amber/8 px-3 py-2 text-sm">
-      Svetainėje klientams siūloma tik <strong>savaitės</strong> ir <strong>ilgalaikė</strong> nuoma. Valandos ir paros
-      tarifai taikomi tik rankinėms rezervacijoms administravime.
+      Nuomojama <strong>paromis</strong>, nuo 1 dienos. Nuo 7 dienų taikoma savaitės kaina, nuo nurodyto savaičių
+      skaičiaus — mėnesio (ilgalaikė); kaina visada skaičiuojama pagal pigiausią tarifą.
     </p>
   );
 }
@@ -102,21 +102,13 @@ export function PricingFields({ value, onChange }: { value: Pricing; onChange: (
           ) : (
             <>
               <NumberInput
-                label={key === "hourly" ? "Kaina už valandą" : key === "daily" ? "Kaina už parą" : "Kaina už savaitę"}
+                label={key === "daily" ? "Kaina už parą" : "Kaina už savaitę"}
                 suffix="€"
                 step="0.01"
                 value={value[key].price}
                 onChange={(v) => set(key, { price: v ?? 0 } as Partial<Pricing[typeof key]>)}
               />
-              {key === "hourly" ? (
-                <NumberInput
-                  label="Mažiausiai valandų"
-                  value={value.hourly.min_hours}
-                  onChange={(v) => set("hourly", { min_hours: v ?? 1 })}
-                />
-              ) : (
-                <span className="hidden sm:block" />
-              )}
+              <span className="hidden sm:block" />
             </>
           )}
         </div>
@@ -201,23 +193,14 @@ export function PricingOverrideFields(props: {
             ) : (
               <>
                 <NumberInput
-                  label={key === "hourly" ? "Kaina už valandą" : key === "daily" ? "Kaina už parą" : "Kaina už savaitę"}
+                  label={key === "daily" ? "Kaina už parą" : "Kaina už savaitę"}
                   suffix="€"
                   step="0.01"
                   placeholder={inherited[key].price}
                   value={value[key]?.price}
                   onChange={(v) => set(key, { price: v })}
                 />
-                {key === "hourly" ? (
-                  <NumberInput
-                    label="Mažiausiai valandų"
-                    placeholder={inherited.hourly.min_hours}
-                    value={value.hourly?.min_hours}
-                    onChange={(v) => set("hourly", { min_hours: v })}
-                  />
-                ) : (
-                  <span className="hidden sm:block" />
-                )}
+                <span className="hidden sm:block" />
               </>
             )}
           </div>
@@ -268,6 +251,25 @@ export function RulesFields({ value, onChange }: { value: RentalRules; onChange:
         value={value.mileage_limit_km_per_day}
         onChange={(v) => onChange({ ...value, mileage_limit_km_per_day: v ?? null })}
       />
+      <label className="flex flex-col gap-1.5">
+        <span className={adminLabel}>Automobilio perdavimo ir grąžinimo laikas</span>
+        <input
+          type="time"
+          step={900}
+          required
+          value={value.handover_time}
+          onChange={(e) =>
+            onChange({
+              ...value,
+              handover_time: TIME_PATTERN.test(e.target.value) ? e.target.value : DEFAULT_HANDOVER_TIME,
+            })
+          }
+          className={adminInput}
+        />
+        <span className="text-xs text-muted">
+          Para = 24 val.: automobilis paimamas pirmą dieną šiuo laiku ir grąžinamas kitą dieną po paskutinės.
+        </span>
+      </label>
     </div>
   );
 }

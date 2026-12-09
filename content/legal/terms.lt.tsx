@@ -13,8 +13,8 @@ const terms: LegalDocument = (ctx) => [
           Šios sąlygos taikomos automobilių nuomai iš <strong>{ctx.company.name}</strong> (įmonės kodas{" "}
           <Req value={ctx.company.code} />
           {ctx.company.vat && <>, PVM mokėtojo kodas {ctx.company.vat}</>}, buveinės adresas{" "}
-          <Req value={ctx.company.address} />; toliau — Nuomotojas). Automobiliai išnuomojami fiziniams ir juridiniams
-          asmenims.
+          <Req value={ctx.company.address} />; toliau — Nuomotojas). Ekonomiški automobiliai išnuomojami paromis
+          fiziniams ir juridiniams asmenims — kelionėms mieste ir po Lietuvą.
         </p>
         <p>
           {ctx.officeOpen
@@ -86,13 +86,15 @@ const terms: LegalDocument = (ctx) => [
     body: (
       <>
         <p>
-          Automobiliai nuomojami visomis savaitėmis — nuo vienos savaitės. Kaina skaičiuojama pagal prie automobilio
-          nurodytus savaitės ir ilgalaikės nuomos tarifus; kai nuomos trukmei tinka keli tarifai, taikomas
+          Automobiliai nuomojami paromis — nuo 1 paros, valandinė nuoma neteikiama. Para — 24 valandos: automobilis
+          paimamas pirmąją nuomos dieną {ctx.handoverTime} ir grąžinamas kitą dieną po paskutinės nuomos dienos iki{" "}
+          {ctx.handoverTime}, jei nesusitarta kitaip. Kaina skaičiuojama pagal prie automobilio nurodytus paros,
+          savaitės ir mėnesio (ilgalaikės) nuomos tarifus; kai nuomos trukmei tinka keli tarifai, taikomas
           palankiausias.
         </p>
         <p>
-          Į kainą įskaičiuotas privalomasis transporto priemonių valdytojų civilinės atsakomybės draudimas ir planinė
-          techninė priežiūra. Ridos limitas netaikomas, nebent jis nurodytas prie automobilio. Degalus apmoka
+          Į kainą įskaičiuotas transporto priemonių valdytojų civilinės atsakomybės privalomasis draudimas (TPVCAPD) ir
+          planinė techninė priežiūra. Rida neribojama, nebent ridos limitas nurodytas prie automobilio. Degalus apmoka
           nuomininkas.
         </p>
         <ul>
@@ -115,7 +117,10 @@ const terms: LegalDocument = (ctx) => [
     title: "Užstatas",
     body: (
       <>
-        <p>Perduodant automobilį sumokamas užstatas. Jo dydis nurodytas prie kiekvieno automobilio.</p>
+        <p>
+          Perduodant automobilį sumokamas <strong>{ctx.deposit} €</strong> užstatas, jei prie automobilio nenurodyta
+          kitaip.
+        </p>
         <p>
           Grąžinimo metu automobilį apžiūrime kartu su jumis. Jei sutartis nepažeista ir įsiskolinimų nėra, užstatą
           grąžiname per 1–3 dienas tuo pačiu būdu, kuriuo jis buvo sumokėtas.
@@ -150,8 +155,8 @@ const terms: LegalDocument = (ctx) => [
       <ul>
         <li>
           {ctx.officeOpen
-            ? `Automobilis perduodamas ir grąžinamas adresu ${ctx.office} darbo laiku, jei nesusitarta kitaip.`
-            : "Automobilio perdavimo ir grąžinimo laikas bei vieta suderinami patvirtinant rezervaciją."}{" "}
+            ? `Automobilis perduodamas ir grąžinamas adresu ${ctx.office}, įprastai ${ctx.handoverTime}, jei nesusitarta kitaip.`
+            : `Automobilio perdavimo ir grąžinimo vieta suderinama patvirtinant rezervaciją; įprastas laikas — ${ctx.handoverTime}.`}{" "}
           Automobilį galima pristatyti į kitą vietą susitarus; kaina priklauso nuo atstumo.
         </li>
         <li>
@@ -193,16 +198,11 @@ const terms: LegalDocument = (ctx) => [
           </li>
           <li>subnuomoti automobilį ar leisti jį vairuoti sutartyje nenurodytiems asmenims;</li>
           <li>
-            naudoti automobilį kurjerių paslaugoms ar kitai komercinei veiklai be raštiško Nuomotojo sutikimo (keleivių
-            vežimas per Bolt leidžiamas — žr. žemiau);
+            naudoti automobilį komercinei veiklai (pvz., mokamam vežimui ar kurjerių paslaugoms) be raštiško Nuomotojo
+            sutikimo;
           </li>
           <li>išvykti už Lietuvos ribų be atskiro rašytinio susitarimo su Nuomotoju.</li>
         </ul>
-        <p>
-          Automobilį leidžiama naudoti keleiviams vežti per Bolt platformą. Už su šia veikla susijusius mokesčius,
-          baudas ir platformos taisyklių laikymąsi atsako nuomininkas. Dirbti su kitomis platformomis galima tik iš
-          anksto suderinus su Nuomotoju.
-        </p>
         <p>
           Užsidegus įspėjamajai lemputei ar pastebėjus gedimą, nedelsdami praneškite mums ir nevažiuokite toliau, jei
           tai gali pakenkti automobiliui. Remontuoti automobilį be Nuomotojo sutikimo draudžiama. Ilgalaikės nuomos
@@ -223,8 +223,10 @@ const terms: LegalDocument = (ctx) => [
     body: (
       <>
         <p>
-          Automobiliai apdrausti tik privalomuoju transporto priemonių valdytojų civilinės atsakomybės draudimu, kuris
-          atlygina tretiesiems asmenims padarytą žalą. Paties automobilio sugadinimai (KASKO) neapdrausti.
+          Į nuomos kainą įskaičiuotas transporto priemonių valdytojų civilinės atsakomybės privalomasis draudimas
+          (TPVCAPD). Jis atlygina žalą, kurią eismo įvykio metu padarote kitiems: jų automobiliams, kitam turtui ar
+          sveikatai. TPVCAPD neapima paties nuomojamo automobilio sugadinimų, vagystės ar praradimo — KASKO draudimo
+          nėra.
         </p>
         <p>
           Todėl nuomininkas atsako už automobilio praradimą ar sugadinimą nuomos laikotarpiu ir atlygina Nuomotojo

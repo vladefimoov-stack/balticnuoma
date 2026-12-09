@@ -1,32 +1,32 @@
 # econuom — architecture & conventions
 
 Car rental website **econuom** (owner, 2026-12-08: marketing name; legal entity **MB Baltra**, formerly MB Baltic
-Nuoma; domain moving to **econuom.lt**). Office: Birutės g. 14, LT-91204 Klaipėda, Lithuania. Use `site.name` in
+Nuoma, įmonės kodas 308190608; domain moving to **econuom.lt**), Klaipėda, Lithuania. Use `site.name` in
 code, "econuom" (lower case) in copy, "MB Baltra" only where the legal entity is meant (requisites, legal pages).
 Booking references are `EC-000123` (old emails say `BN-…`; admin search accepts both).
-**Positioning (owner, 2026-11-29): car rental for Bolt drivers in Klaipėda.** Copy rules:
+**Positioning (owner, 2026-12-09): daily rental of economical Toyota Prius hybrids for private clients in
+Klaipėda** (city driving and trips around Lithuania). Copy rules:
 
-- "Bolt" only descriptively ("automobilių nuoma Bolt vairuotojams", "darbui su Bolt") — no Bolt logo,
-  no Bolt brand green, never "oficialus partneris" (no such agreement).
-- Never name the car model or year in marketing copy (the fleet may change): "taupūs automobiliai".
-  Car titles / specs come from the database and are fine.
-- Nothing about driver permits (LTSA, individuali veikla, licence country) or how the driver works with
-  Bolt (own account vs fleet) — that's between the driver and Bolt.
-- **Website rentals are whole weeks only** (owner, 2026-11-29): `publicPricing()` (`lib/config/rentals.ts`)
-  switches the hourly and daily tariffs off for visitors — car data (`lib/data/cars.ts`), the widget, the
-  tariff list and `submitBooking` (rejects anything but N × 7 days → `whole_weeks`). The headline price is
-  per week (`fromPerWeek`). Staff manual bookings keep every tariff; admin tariff editors say so.
-- Every data model, filter and UI still supports all car classes.
+- Friendly, simple tone, no luxury pathos. Toyota Prius may be named in copy and SEO.
+- **No taxi / ride-hailing anywhere** (pages, SEO, FAQ, forms, emails, seed): no Bolt, Uber, pavežėjai,
+  passenger transport, carrier licence, taxi livery. The terms only forbid paid transport without consent.
+  No earnings promises.
+- **Rentals are whole days, from 1 day, no hourly** (the `hourly` tariff, slots, half days and the enum
+  value were removed by migration `20261209100000`). The visitor clicks the first and the last day (same day
+  = 1 day); the price is the cheapest of daily (18 €, 1–6 days) / weekly (115 €, from 7) / long-term
+  (105 €/week, from 28). Headline price is per day (`fromPerDay`). Deposit default 200 €.
+- **Handover time** `rental_rules.handover_time` (default "10:00", global only — admin → Nustatymai):
+  pickup on the first day, return on the day after the last day at that time (a day = 24 h). It's shown in
+  the widget, FAQ and terms; emails show dates only. DB periods stay whole Vilnius days.
+- Categories are Prius generations (`prius-2-karta`, `prius-3-karta`); the catalog filters by them.
+  Every data model, filter and UI still supports any category / body type.
 
 **Contacts (owner, 2026-11):** no WhatsApp as a company contact anywhere on the site (phone, email,
-optional Telegram only). The office at **Birutės g. 14** is open (owner, 2026-11-29). The switch
-`settings.contacts.office_open` (missing = closed, admin → Nustatymai → Kontaktai) shows the address,
-directions and a map pin; when off, the site says "Biuras laikinai uždarytas", the terms say "handover at
-an agreed place" and the map shows the city without a pin.
-
-**Passenger transport:** the terms and the rental agreement allow carrying passengers via Bolt (other
-platforms by prior agreement). No earnings promises anywhere (misleading-advertising risk).
-`bookings.platform_driver` (nullable) is unused.
+optional Telegram only). **The office address is never hard-coded:** `settings.contacts.office_address`
+(admin → Nustatymai → Kontaktai; the map and directions use it). Read it through `officeOf(contacts)`
+(`lib/data/defaults.ts`): `open` (address + `office_open`) → address, directions, map pin; `closed` →
+"Biuras laikinai uždarytas", terms say "handover at an agreed place", map shows the city; `none` (empty
+address) → no address row and **no map block**.
 
 **Requests don't hold the car (owner's decision, overrides the brief):** a booking sent from the
 website is only a request (`pending`). Its dates stay free in the public calendar and other visitors
@@ -128,8 +128,8 @@ content/legal/          terms / privacy / cookies × lt / en (JSX, interpolate L
 i18n/                   routing.ts (locales + localized pathnames), navigation.ts, request.ts
 messages/               lt.json (source of truth), en.json
 lib/
-  config/site.ts        compile-time fallbacks (phone, address, geo, site URL); requisites live in settings.company
-  config/rentals.ts     publicPricing() (website = weekly + long-term only), wholeWeeksEnd() (last day → whole weeks)
+  config/site.ts        compile-time fallbacks (phone, city, site URL), mapsDirectionsUrl(address); requisites live in
+                        settings.company, the office address in settings.contacts
   seo/                  urls.ts (localizedPath, absoluteUrl, alternatesFor), metadata.ts (pageMetadata, OG
                         sizes), schema.ts (AutoRental / Car + Offer / BreadcrumbList JSON-LD), og-image.tsx
                         (next/og cards; fonts/ = merged Manrope WOFF, OFL; the logo is an SVG image)
@@ -144,11 +144,12 @@ lib/
   db/json.ts            zod contracts for JSONB columns + resolvePricing / resolveRentalRules
   data/                 server-only cached reads: settings.ts (getPublicSettings), cars.ts
                         (getPublishedCars, getCarBySlug, getCategories, pick()), defaults.ts, cache.ts
-  pricing/display.ts    "from" price per day / per week (headline), per-day equivalent, savings %
-  pricing/calculate.ts  booking quote: quoteDays (cheapest of daily / weekly / long-term), quoteHours
+  pricing/display.ts    fromPricePerDay (headline "nuo X € / parą")
+  pricing/calculate.ts  booking quote: quoteDays (cheapest of daily / weekly / long-term), isBookable
   booking/              schema.ts (zod: selection + customer, error codes), selection.ts (interval,
-                        quote, timing checks), availability.ts (Vilnius day maths, free hourly slots),
-                        format.ts (BN-000123, LT/EN date ranges, €), server.ts (server-only: car terms,
+                        quote, handoverDates, timing checks), availability.ts (Vilnius day maths, day status),
+                        format.ts (EC-000123, LT/EN date ranges, handover "gruodžio 3 d., 10:00", €),
+                        server.ts (server-only: car terms,
                         IP hash, rate limit), actions.ts ("use server" submitBooking)
   dates.ts              Europe/Vilnius day helpers (vilniusDayStart, vilniusToday, addDaysIso)
   format/hours.ts       opening hours → "I–V 9:00–18:00" / "Mon–Fri 9:00–18:00"
@@ -168,7 +169,7 @@ lib/
 supabase/
   config.toml           local stack config (sign-up disabled)
   migrations/           ordered SQL migrations (foundation, core, bookings, rls, storage)
-  seed.sql              idempotent seed: settings, categories, makes/models, 5 Prius, luxury draft
+  seed.sql              idempotent seed: settings, 2 Prius categories, makes/models, 5 Prius
   production-setup.sql  GENERATED: migrations + seed in one transaction for the SQL Editor
   tests/database/       pgTAP tests
 public/brand/           logo(-on-dark|-compact|-vertical-on-dark|-mark|-mark-dark|-mono-dark|-mono-light).svg — see README
@@ -249,14 +250,15 @@ middleware.ts           /admin → Supabase session refresh + login gate (X-Robo
   (`lib/seo/metadata.ts`): canonical + hreflang (lt / en / x-default) from `i18n/routing`, OG + Twitter
   with the site card `/api/og/{locale}` (car pages: `/api/og/{locale}/cars/{slug}`). New public routes:
   add them to `routing.ts`, `app/sitemap.ts` and give them `pageMetadata`.
-- JSON-LD: `AutoRental` (home + contacts, `@id` `/#business`), `Car` + weekly `Offer` + `BreadcrumbList`
+- JSON-LD: `AutoRental` (home + contacts, `@id` `/#business`), `Car` + daily `Offer` (unitCode DAY) + `BreadcrumbList`
   (car page), `BreadcrumbList` (catalog) — builders in `lib/seo/schema.ts`, rendered with `<JsonLd>`.
 - OG cards are rendered by `next/og` (Satori): it can't read WebP, so the car cover goes through `sharp`
   (explicit dependency). Fonts are read from `lib/seo/fonts` (listed in `outputFileTracingIncludes`);
   one merged file per weight — Satori doesn't fall back between files of one family.
 - `robots.ts`: preview deployments (`VERCEL_ENV != production`) disallow everything. `/api/og/` stays
   crawlable for link previews. Search Console: `GOOGLE_SITE_VERIFICATION` (or DNS, `docs/SEO_SETUP.md`).
-- Keywords target Bolt drivers in Klaipėda («automobilių nuoma Bolt vairuotojams»); `priceRange` / meta use the weekly price.
+- Keywords: «automobilių nuoma Klaipėda», «pigi automobilių nuoma Klaipėdoje», «Toyota Prius nuoma», «automobilio
+  nuoma parai», «car rental Klaipeda»; `priceRange` / meta use the daily price.
 - Legal texts are drafts (`<!-- ЧЕРНОВИК: требует юридической проверки -->` is emitted on each page).
   Edit `content/legal/*.{lt,en}.tsx`, then bump `LEGAL_UPDATED`. Requisites come from admin →
   Nustatymai → Įmonės rekvizitai; empty ones render as amber `[…]` placeholders (footer hides them).
@@ -283,13 +285,12 @@ middleware.ts           /admin → Supabase session refresh + login gate (X-Robo
   `lib/booking/schema` (or `lib/db/json`) statically in public client components — types only.
 - Success is shown in a popup (`SuccessDialog`, native modal `<dialog>`); the widget goes back to the
   calendar. The manager email says how many other pending requests overlap the dates.
-- Website rentals: the visitor clicks the first and the last day; the last day is rounded UP to whole weeks
-  (`wholeWeeksEnd`, also used for the hover preview; same day = 1 week). No length picker (owner's request).
-  Days mode, first..last day inclusive, period `[first 00:00, last+1 00:00)` Vilnius.
-  Hourly rentals (staff-only): one day, start 7:00…, end ≤ 24:00, start ≥ now + 1 h. A day with hourly
-  bookings is `partial` (half red) and can't be part of a day rental.
+- Rentals: the visitor clicks the first and the last day (same day = 1 day; hover previews the range). No
+  length picker (owner's request). First..last day inclusive, period `[first 00:00, last+1 00:00)` Vilnius;
+  any overlap makes a day busy. Pickup / return = first day / last day + 1 at `handover_time`.
 - `price_breakdown` stores `{ version: 1, currency, selection, quote }` — enough to rebuild emails
-  and the admin view later. Booking reference = `bookingNumber(number)` → `BN-000123`.
+  and the admin view later. Booking reference = `bookingNumber(number)` → `EC-000123`. Old rows may hold an
+  hourly selection — admin code falls back to day bounds (`dayBoundsOf`).
 - Rate limit: `public.consume_rate_limit(key, max, window)` (service role only, counters in
   `private.rate_limit_hits`, key = `booking:<HMAC(IP)>`), `BOOKING_RATE_LIMIT_PER_HOUR` (default 5).
   The limiter fails open (logs) so bookings never break because of it.
@@ -371,8 +372,8 @@ utilities and as CSS variables (read them from JS/WebGL with `getComputedStyle`)
   `text-gradient`, `hairline-accent`, `eyebrow`, `bg-aurora`.
 - **Light theme with an amber accent #F2A900** (owner, 2026-12-08; the light layout was chosen 2026-11-29).
   Amber is a fill colour — on a light page it is ≈ 2:1 as text. **Accent text is always `text-amber-ink`**
-  (5.4:1), never `text-amber`; `text-gradient` (amber-ink → silver) is for large headings only. No Bolt brand
-  colours or logos (trademark) unless the owner becomes an official Bolt partner and provides their brand rules.
+  (5.4:1), never `text-amber`; `text-gradient` (amber-ink → silver) is for large headings only. No third-party
+  brand logos (Toyota included) — cars are photos or the neutral hatchback (liftback) silhouette.
 - Contrast: text ≥ 4.5:1 on bg / surface / surface-2 — never `text-muted/70` or translucent accent on text (axe
   fails); opacity is fine on icons and decoration. Focus ring = amber-ink.
 - Glassmorphism only on the navbar, floating contacts and small overlays (badges on photos).
@@ -429,7 +430,7 @@ utilities and as CSS variables (read them from JS/WebGL with `getComputedStyle`)
 - [x] 3 — Public pages: home sections, catalog with filters, car page, contacts; data
       layer with ISR + tags; LT/EN copy (legal pages → phase 7)
 - [—] 4 — 3D & motion — **dropped by the owner** (no 3D on the site)
-- [x] 5 — Booking: calendar, pricing, form (no ride-hailing question), server action, emails
+- [x] 5 — Booking: calendar, pricing, form, server action, emails (daily rental since 2026-12-09)
 - [x] 6 — Admin panel: login, dashboard, bookings (+ CSV, emails), fleet calendar + blocks, car
       editor (3 steps, autosave, photos, duplicate), categories, settings, users / my account
 - [—] 6b — 3D generation from photos — **dropped by the owner**

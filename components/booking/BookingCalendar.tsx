@@ -20,8 +20,6 @@ type Props = {
   end: string | null;
   /** Show a hover preview of the range while choosing its last day. */
   rangePreview: boolean;
-  /** Turns the hovered day into the real last day of the range (e.g. rounded up to whole weeks). */
-  snapEnd?: (start: string, hovered: string) => string;
   onSelect: (iso: string) => void;
 };
 
@@ -37,11 +35,10 @@ const weekday = (date: string) => (utc(date).getUTCDay() + 6) % 7;
 /**
  * Accessible availability calendar (APG grid pattern): one tab stop, arrow keys move
  * by day / week, Home / End to the week's edges, PageUp / PageDown by month,
- * Enter / Space selects. Busy days are red + struck through (not colour alone),
- * partly booked days are half red.
+ * Enter / Space selects. Busy days are red + struck through (not colour alone).
  */
 export function BookingCalendar(props: Props) {
-  const { locale, minDate, maxDate, statusOf, isSelectable, start, end, rangePreview, snapEnd, onSelect } = props;
+  const { locale, minDate, maxDate, statusOf, isSelectable, start, end, rangePreview, onSelect } = props;
   const t = useTranslations("booking");
   const [month, setMonth] = useState(() => monthOf(start ?? minDate));
   const [focused, setFocused] = useState(start ?? minDate);
@@ -122,14 +119,7 @@ export function BookingCalendar(props: Props) {
       ? focused
       : (cells.find((c) => c && c >= minDate && c <= maxDate) ?? null);
 
-  const previewEnd =
-    rangePreview && start && !end && hovered && hovered >= start
-      ? snapEnd
-        ? snapEnd(start, hovered)
-        : hovered > start
-          ? hovered
-          : null
-      : null;
+  const previewEnd = rangePreview && start && !end && hovered && hovered > start ? hovered : null;
   const rangeEnd = end ?? previewEnd;
 
   const weekdayHeaders = Array.from({ length: 7 }, (_, i) => utc(addDaysIso("2024-01-01", i))); // a Monday
@@ -204,11 +194,9 @@ export function BookingCalendar(props: Props) {
                   ? t("calendar.dayUnavailable")
                   : status === "busy"
                     ? t("calendar.dayBusy")
-                    : status === "partial"
-                      ? t("calendar.dayPartial")
-                      : status === "free"
-                        ? t("calendar.dayFree")
-                        : t("calendar.loading");
+                    : status === "free"
+                      ? t("calendar.dayFree")
+                      : t("calendar.loading");
 
                 return (
                   <td key={date} role="gridcell" aria-selected={isEdge || inRange}>
@@ -238,7 +226,6 @@ export function BookingCalendar(props: Props) {
                         !highlighted &&
                           status === "busy" &&
                           "cursor-not-allowed bg-busy/20 text-muted line-through decoration-busy/70",
-                        !highlighted && status === "partial" && "calendar-partial text-fg",
                         inBounds && status && !selectable && status !== "busy" && "cursor-not-allowed opacity-60",
                         inRange && "bg-amber/25 text-fg",
                         isPreviewEdge && "bg-amber/40 text-fg",

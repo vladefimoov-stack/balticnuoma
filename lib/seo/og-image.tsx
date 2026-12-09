@@ -70,7 +70,7 @@ const LOGO = svgUri(
 
 /** The same line-art silhouette as <CarPlaceholder>, with literal colors (no CSS variables here). */
 function silhouette(bodyType: BodyType | null) {
-  const shape = SHAPE_BY_BODY[bodyType ?? "sedan"];
+  const shape = SHAPE_BY_BODY[bodyType ?? "hatchback"];
   const wheels = [96, 306]
     .map(
       (cx) =>
@@ -155,8 +155,9 @@ export async function renderSiteOgImage(locale: Locale) {
           <div style={{ fontSize: 29, fontWeight: 500, color: COLORS.muted, lineHeight: 1.35, maxWidth: 560 }}>
             {t("ogTagline")}
           </div>
+          {/* The fleet: a compact hybrid hatchback (no logos). */}
           {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain <img> */}
-          <img src={silhouette("sedan")} width={440} height={176} alt="" />
+          <img src={silhouette("hatchback")} width={440} height={176} alt="" />
         </div>
       </div>
       <div
@@ -172,7 +173,7 @@ export async function renderSiteOgImage(locale: Locale) {
         }}
       >
         <span>
-          {contacts.officeOpen ? contacts.address : site.address.city} · {contacts.phone}
+          {contacts.officeOpen && contacts.officeAddress ? contacts.officeAddress : site.city} · {contacts.phone}
         </span>
         <span style={{ color: COLORS.ink, fontWeight: 700 }}>{host}</span>
       </div>
@@ -268,11 +269,11 @@ export async function renderCarOgImage(car: CarListItem, locale: Locale) {
             paddingTop: 24,
           }}
         >
-          {car.fromPerWeek !== null ? (
+          {car.fromPerDay !== null ? (
             <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
               <span style={{ fontSize: 26, color: COLORS.muted }}>{t("from")}</span>
-              <span style={{ fontSize: 60, fontWeight: 700 }}>{car.fromPerWeek} €</span>
-              <span style={{ fontSize: 26, color: COLORS.muted }}>/ {t("week")}</span>
+              <span style={{ fontSize: 60, fontWeight: 700 }}>{car.fromPerDay} €</span>
+              <span style={{ fontSize: 26, color: COLORS.muted }}>/ {t("day")}</span>
             </div>
           ) : (
             <span style={{ fontSize: 26, color: COLORS.muted }}>{t("priceOnRequest")}</span>

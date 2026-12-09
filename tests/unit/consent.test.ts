@@ -44,7 +44,7 @@ describe("company requisites setting", () => {
         legal_name: "MB „Baltra“",
         company_code: "305000000",
         vat_code: "LT100000000000",
-        registered_address: "Birutės g. 21, Klaipėda",
+        registered_address: "Gatvė 1, LT-00000 Klaipėda",
         privacy_email: "info@econuom.lt",
       }).success,
     );

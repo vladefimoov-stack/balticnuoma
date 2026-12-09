@@ -5,11 +5,14 @@ import { ButtonAnchor, ButtonLink } from "@/components/ui/Button";
 /**
  * Home hero with a lightweight SVG backdrop (accent light trails).
  * The H1 is plain server HTML (no reveal animation) — it is the LCP element.
- * `priceFrom` = cheapest weekly price (hidden when nothing is priced); `phone` = E.164 for the call button.
+ * `priceFrom` = cheapest daily price (hidden when nothing is priced); `phone` = E.164 for the call button.
+ * The `highlight` words of the title get the accent gradient.
  */
 export async function Hero({ priceFrom, phone }: { priceFrom: number | null; phone: string }) {
   const t = await getTranslations("home");
-  const [first, ...rest] = t("title").split(". ");
+  const title = t("title");
+  const highlight = t("highlight");
+  const at = highlight ? title.indexOf(highlight) : -1;
 
   return (
     <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden pb-24 bg-aurora md:items-center md:pb-0">
@@ -17,11 +20,13 @@ export async function Hero({ priceFrom, phone }: { priceFrom: number | null; pho
       <div className="container-site pt-(--nav-height)">
         <p className="eyebrow">{t("eyebrow")}</p>
         <h1 className="mt-5 max-w-5xl text-display-xl font-extrabold">
-          {first}
-          {rest.length > 0 && (
+          {at < 0 ? (
+            title
+          ) : (
             <>
-              .<br />
-              <span className="text-gradient">{rest.join(". ")}</span>
+              {title.slice(0, at)}
+              <span className="text-gradient">{highlight}</span>
+              {title.slice(at + highlight.length)}
             </>
           )}
         </h1>

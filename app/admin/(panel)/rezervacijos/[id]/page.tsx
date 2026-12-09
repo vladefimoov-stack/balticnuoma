@@ -9,7 +9,7 @@ import { BookingStatusBadge, Card, CardTitle, Notice, PageHeader } from "@/compo
 import { requireStaff } from "@/lib/admin/auth";
 import { emailInputFromBooking } from "@/lib/admin/booking-email";
 import { getBooking } from "@/lib/admin/bookings";
-import { formatDateTime, formatDuration, formatMoney, formatRange, RENTAL_TYPE_LABEL } from "@/lib/admin/format";
+import { formatDateTime, formatDuration, formatMoney, formatRange, rentalTypeLabel } from "@/lib/admin/format";
 import { bookingNumber, formatPrice } from "@/lib/booking/format";
 import lt from "@/messages/lt.json";
 
@@ -108,7 +108,7 @@ export default async function BookingPage({ params, searchParams }: Params) {
                 <span className="font-medium">{formatRange(b.range)}</span>
               </Row>
               <Row label="Trukmė">{formatDuration(b.range)}</Row>
-              <Row label="Tarifas">{RENTAL_TYPE_LABEL[b.rental_type]}</Row>
+              <Row label="Tarifas">{rentalTypeLabel(b.rental_type)}</Row>
               {lines.map((line, i) => (
                 <Row key={i} label={t(line.kind, { count: line.quantity, price: formatPrice(line.unitPrice, "lt") })}>
                   {formatMoney(line.total)}

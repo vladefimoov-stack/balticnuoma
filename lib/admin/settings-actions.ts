@@ -13,8 +13,8 @@ const EDITABLE = ["pricing", "rental_rules", "contacts", "opening_hours", "notif
 type EditableKey = (typeof EDITABLE)[number];
 
 const MESSAGES: Record<EditableKey, string> = {
-  pricing: "Patikrinkite tarifus (teigiami skaičiai, valandų 1–24, savaičių 2–104).",
-  rental_rules: "Patikrinkite reikalavimus (amžius 18–99, stažas 0–60).",
+  pricing: "Patikrinkite tarifus (teigiami skaičiai, savaičių 2–104).",
+  rental_rules: "Patikrinkite reikalavimus (amžius 18–99, stažas 0–60, perdavimo laikas, pvz., 10:00).",
   contacts: "Patikrinkite kontaktus: telefonas ir el. paštas.",
   opening_hours: "Patikrinkite darbo laiką (formatas 09:00, bent viena diena).",
   notifications: "Neteisingas el. pašto adresas.",

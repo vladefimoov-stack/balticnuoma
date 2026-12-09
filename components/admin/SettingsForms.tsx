@@ -15,7 +15,7 @@ type Contacts = {
   whatsapp_url: string;
   telegram_username: string;
   email: string;
-  address: string;
+  office_address: string;
   office_open: boolean;
 };
 type Hours = Array<{ days: number[]; opens: string; closes: string }>;
@@ -129,8 +129,8 @@ export function SettingsForms({ initial }: { initial: SettingsValues }) {
       </Section>
 
       <Section
-        title="Reikalavimai vairuotojui"
-        description="Bendri visiems automobiliams (kategorija ar automobilis gali griežtinti)."
+        title="Reikalavimai vairuotojui ir perdavimo laikas"
+        description="Bendri visiems automobiliams (kategorija ar automobilis gali griežtinti reikalavimus). Perdavimo laikas rodomas rezervacijos lange, DUK ir sąlygose."
         settingKey="rental_rules"
         value={() => rules}
       >
@@ -148,7 +148,13 @@ export function SettingsForms({ initial }: { initial: SettingsValues }) {
           {contactField("telegram_username", "Telegram vardas (be @)", { placeholder: "econuom" })}
           {contactField("email", "El. paštas klientams", { type: "email", placeholder: "info@econuom.lt" })}
           <div className="sm:col-span-2">
-            {contactField("address", "Adresas", { placeholder: "Birutės g. 14, Klaipėda" })}
+            {contactField("office_address", "Biuro adresas", {
+              placeholder: "Gatvė ir numeris, Klaipėda",
+              maxLength: 200,
+            })}
+            <span className="mt-1 block text-xs text-muted">
+              Rodomas svetainėje ir naudojamas žemėlapiui. Tuščias — adresas ir žemėlapis nerodomi.
+            </span>
           </div>
           <label className="flex items-start gap-3 sm:col-span-2">
             <input
@@ -160,8 +166,9 @@ export function SettingsForms({ initial }: { initial: SettingsValues }) {
             <span className="flex flex-col">
               <span className="text-sm font-semibold">Biuras atidarytas lankytojams</span>
               <span className="text-xs text-muted">
-                Pažymėjus — svetainėje rodomas adresas, maršrutas ir sąlygose nurodoma perdavimo vieta. Nepažymėjus —
-                rašoma „Biuras laikinai uždarytas“, o automobilis perduodamas suderintoje vietoje.
+                Pažymėjus (ir įrašius adresą) — svetainėje rodomas adresas, maršrutas, žemėlapis ir sąlygose nurodoma
+                perdavimo vieta. Nepažymėjus — rašoma „Biuras laikinai uždarytas“, o automobilis perduodamas suderintoje
+                vietoje.
               </span>
             </span>
           </label>
@@ -184,7 +191,7 @@ export function SettingsForms({ initial }: { initial: SettingsValues }) {
           })}
           <div className="sm:col-span-2">
             {companyField("registered_address", "Buveinės (juridinis) adresas", {
-              placeholder: "Birutės g. 21, LT-00000 Klaipėda",
+              placeholder: "Gatvė ir numeris, LT-00000 Klaipėda",
               maxLength: 200,
             })}
           </div>

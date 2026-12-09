@@ -8,16 +8,11 @@ import { isIsoDate } from "@/lib/dates";
 
 const isoDate = z.string().refine(isIsoDate, { error: "date" });
 
-/** What is being booked: whole days (first..last day, inclusive) or hours on one day. */
-export const selectionSchema = z.discriminatedUnion("mode", [
-  z.object({ mode: z.literal("days"), startDate: isoDate, endDate: isoDate }),
-  z.object({
-    mode: z.literal("hourly"),
-    date: isoDate,
-    startHour: z.number().int().min(0).max(23),
-    hours: z.number().int().min(1).max(24),
-  }),
-]);
+/**
+ * What is being booked: whole days, first..last day inclusive (minimum 1 day). `mode` stays in the
+ * contract because it is stored in bookings.price_breakdown (old rows may say "hourly").
+ */
+export const selectionSchema = z.object({ mode: z.literal("days"), startDate: isoDate, endDate: isoDate });
 export type Selection = z.infer<typeof selectionSchema>;
 
 const name = z.string().trim().min(1, { error: "required" }).max(80, { error: "tooLong" });
@@ -82,13 +77,10 @@ export type BookingErrorCode =
   | "rate_limited"
   | "period_unavailable"
   | "not_available"
-  | "whole_weeks"
   | "min_days"
-  | "min_hours"
   | "too_long"
   | "past"
   | "too_far"
-  | "hours_range"
   | "license"
   | "car_not_found"
   | "unavailable";

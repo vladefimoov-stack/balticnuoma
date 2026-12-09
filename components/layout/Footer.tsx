@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { mapsDirectionsUrl, site } from "@/lib/config/site";
 import { CookieSettingsButton } from "@/components/consent/CookieBanner";
+import { officeOf } from "@/lib/data/defaults";
 import { getPublicSettings } from "@/lib/data/settings";
 import { formatOpeningHours } from "@/lib/format/hours";
 import { navItems } from "./nav-items";
@@ -17,6 +18,7 @@ export async function Footer() {
   const tc = await getTranslations("contact");
   const locale = await getLocale();
   const { contacts, openingHours, company } = await getPublicSettings();
+  const office = officeOf(contacts);
   const year = new Date().getFullYear();
 
   return (
@@ -47,28 +49,28 @@ export async function Footer() {
         <div>
           <h2 className="mb-5 eyebrow font-sans">{t("contacts")}</h2>
           <address className="flex flex-col gap-3 not-italic">
-            {contacts.officeOpen ? (
+            {office.state === "open" ? (
               <a
-                href={mapsDirectionsUrl}
+                href={mapsDirectionsUrl(office.address)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`${linkClass} group inline-flex items-start gap-2.5`}
               >
                 <MapPin className="mt-0.5 size-4 shrink-0 text-amber-ink" aria-hidden />
                 <span>
-                  {contacts.address}
+                  {office.address}
                   <span className="ml-1.5 inline-flex items-center gap-0.5 text-xs text-amber-ink group-hover:text-amber-ink">
                     {tc("directions")}
                     <ArrowUpRight className="size-3" aria-hidden />
                   </span>
                 </span>
               </a>
-            ) : (
+            ) : office.state === "closed" ? (
               <p className="inline-flex items-start gap-2.5 text-sm text-muted">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-amber-ink" aria-hidden />
                 {tc("officeClosed")}
               </p>
-            )}
+            ) : null}
             <a href={`tel:${contacts.phoneE164}`} className={`${linkClass} inline-flex items-center gap-2.5`}>
               <Phone className="size-4 shrink-0 text-amber-ink" aria-hidden />
               {contacts.phone}

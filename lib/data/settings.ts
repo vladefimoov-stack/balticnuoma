@@ -97,7 +97,7 @@ async function fetchPublicSettings(): Promise<PublicSettings> {
             // Telegram set in admin wins; otherwise the env fallback.
             telegramUrl: telegram ? `https://t.me/${telegram}` : DEFAULT_CONTACTS.telegramUrl,
             email: c.email || DEFAULT_CONTACTS.email,
-            address: c.address || DEFAULT_CONTACTS.address,
+            officeAddress: c.office_address || null,
             officeOpen: c.office_open,
           }
         : DEFAULT_CONTACTS,

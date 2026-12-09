@@ -16,20 +16,13 @@ import { useForm, type Resolver } from "react-hook-form";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { submitBooking } from "@/lib/booking/actions";
-import {
-  dayStatus,
-  freeStartHours,
-  HOURLY_FIRST_START,
-  HOURLY_LAST_END,
-  type Interval,
-} from "@/lib/booking/availability";
-import { formatPrice, formatSelection } from "@/lib/booking/format";
+import { dayStatus, type Interval } from "@/lib/booking/availability";
+import { formatHandover, formatPrice, formatSelection } from "@/lib/booking/format";
 import type { BookingErrorCode, Customer, CustomerField, CustomerInput, Selection } from "@/lib/booking/schema";
-import { BOOKING_HORIZON_DAYS, quoteSelection } from "@/lib/booking/selection";
+import { BOOKING_HORIZON_DAYS, handoverDates, quoteSelection } from "@/lib/booking/selection";
 import { addDaysIso, vilniusToday } from "@/lib/dates";
 import type { Pricing, RentalRules } from "@/lib/db/json";
-import { wholeWeeksEnd } from "@/lib/config/rentals";
-import { availableModes, type QuoteResult } from "@/lib/pricing/calculate";
+import { isBookable, type QuoteResult } from "@/lib/pricing/calculate";
 import { getLenis } from "@/lib/motion/lenis";
 import { cn } from "@/lib/utils/cn";
 import { BookingCalendar } from "./BookingCalendar";
@@ -41,16 +34,14 @@ type Props = {
   contacts: { phone: string; phoneE164: string };
 };
 
-type Mode = "days" | "hourly";
 type Step = "select" | "form";
 type Problem = { code: BookingErrorCode | "network"; min?: number; max?: number };
 
-const MAX_HOURLY_OPTIONS = 12;
 const ERROR_KEYS = ["required", "tooLong", "phone", "email", "licenseYear", "confirm", "consent", "date"] as const;
 type ErrorKey = (typeof ERROR_KEYS)[number];
 const isErrorKey = (key: unknown): key is ErrorKey => ERROR_KEYS.includes(key as ErrorKey);
 
-const TARIFF_KEY = { hourly: "hourly", daily: "daily", weekly: "weekly", long_term: "longTerm" } as const;
+const TARIFF_KEY = { daily: "daily", weekly: "weekly", long_term: "longTerm" } as const;
 
 // "Today" only exists in the browser: the page is static (ISR) and may be older than today.
 const noop = () => () => {};
@@ -78,23 +69,14 @@ export function BookingWidget({ locale, car, contacts }: Props) {
   const tt = useTranslations("tariffs");
   const today = useVilniusToday();
   const maxDate = today ? addDaysIso(today, BOOKING_HORIZON_DAYS) : null;
-  // car.pricing is already the public one (lib/config/rentals.ts): weeks and months only.
-  const modes = availableModes(car.pricing, car.rules);
-
-  const [mode, setMode] = useState<Mode>(modes.days ? "days" : "hourly");
-  /** No tariff enabled (settings / category / car): don't offer a mode the server would reject. */
-  const bookable = modes.days || modes.hourly;
+  /** No tariff enabled (settings / category / car): don't offer what the server would reject. */
+  const bookable = isBookable(car.pricing, car.rules);
   const [step, setStep] = useState<Step>("select");
   const [busy, setBusy] = useState<Interval[] | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
-  // Day rentals: first day, then the last one — rounded up to whole weeks (wholeWeeksEnd).
+  // First day, then the last one (inclusive); the same day twice = one day.
   const [range, setRange] = useState<{ start: string | null; end: string | null }>({ start: null, end: null });
   const [rangeError, setRangeError] = useState(false);
-  const [hourly, setHourly] = useState<{ date: string | null; hours: number; startHour: number | null }>({
-    date: null,
-    hours: car.pricing.hourly.min_hours,
-    startHour: null,
-  });
   const [problem, setProblem] = useState<Problem | null>(null);
   const [result, setResult] = useState<BookingSuccess | null>(null);
   const rootRef = useRef<HTMLElement>(null);
@@ -125,62 +107,32 @@ export function BookingWidget({ locale, car, contacts }: Props) {
   const statusOf = useMemo(() => (busy ? (date: string) => dayStatus(date, busy) : null), [busy]);
 
   // ── Selection ─────────────────────────────────────────────────────────────
-  const hourOptions = useMemo(() => {
-    const min = car.pricing.hourly.min_hours;
-    const max = Math.min(MAX_HOURLY_OPTIONS, HOURLY_LAST_END - HOURLY_FIRST_START);
-    return Array.from({ length: Math.max(0, max - min + 1) }, (_, i) => min + i);
-  }, [car.pricing.hourly.min_hours]);
-
-  const freeHours = useMemo(
-    () => (busy && hourly.date ? freeStartHours(hourly.date, hourly.hours, busy) : []),
-    [busy, hourly.date, hourly.hours],
-  );
-
   const selection: Selection | null =
-    mode === "days"
-      ? range.start && range.end
-        ? { mode: "days", startDate: range.start, endDate: range.end }
-        : null
-      : hourly.date && hourly.startHour !== null
-        ? { mode: "hourly", date: hourly.date, startHour: hourly.startHour, hours: hourly.hours }
-        : null;
+    range.start && range.end ? { mode: "days", startDate: range.start, endDate: range.end } : null;
 
   const quote: QuoteResult | null = selection ? quoteSelection(car.pricing, car.rules, selection) : null;
+  const handoverTime = car.rules.handover_time;
 
   function isSelectable(date: string) {
-    if (!statusOf || !busy) return false;
-    const status = statusOf(date);
-    if (mode === "days") return status === "free";
-    return status !== "busy" && freeStartHours(date, car.pricing.hourly.min_hours, busy).length > 0;
+    return Boolean(statusOf && busy) && statusOf?.(date) === "free";
   }
 
   function selectDay(date: string) {
     setProblem(null);
-    if (mode === "hourly") {
-      setHourly((h) => ({ ...h, date, startHour: null }));
-      return;
-    }
     setRangeError(false);
     if (!range.start || range.end || date < range.start) {
       setRange({ start: date, end: null });
       return;
     }
-    // The clicked day decides the length, rounded up to whole weeks; every day of them must be free.
-    const end = wholeWeeksEnd(range.start, date);
-    for (let d = range.start; d <= end; d = addDaysIso(d, 1)) {
+    // Every day from the first to the clicked one must be free.
+    for (let d = range.start; d <= date; d = addDaysIso(d, 1)) {
       if (statusOf?.(d) !== "free") {
         setRangeError(true);
         setRange({ start: date, end: null });
         return;
       }
     }
-    setRange({ start: range.start, end });
-  }
-
-  function switchMode(next: Mode) {
-    setMode(next);
-    setProblem(null);
-    setRangeError(false);
+    setRange({ start: range.start, end: date });
   }
 
   function scrollToWidget() {
@@ -242,7 +194,6 @@ export function BookingWidget({ locale, car, contacts }: Props) {
         setStep("select");
         form.reset();
         setRange({ start: null, end: null });
-        setHourly((h) => ({ ...h, date: null, startHour: null }));
         void loadBusy();
         return;
       }
@@ -262,8 +213,6 @@ export function BookingWidget({ locale, car, contacts }: Props) {
     switch (p.code) {
       case "min_days":
         return t("problems.min_days", { min: p.min ?? 1 });
-      case "min_hours":
-        return t("problems.min_hours", { min: p.min ?? car.pricing.hourly.min_hours });
       case "too_long":
         return t("problems.too_long", { max: p.max ?? 365 });
       case "license":
@@ -274,7 +223,7 @@ export function BookingWidget({ locale, car, contacts }: Props) {
   }
 
   const price = (n: number) => formatPrice(n, locale);
-  const periodBack = problem && ["period_unavailable", "past", "min_days", "min_hours"].includes(problem.code);
+  const periodBack = problem && ["period_unavailable", "past", "min_days"].includes(problem.code);
 
   // ── Render ────────────────────────────────────────────────────────────────
   return (
@@ -301,49 +250,23 @@ export function BookingWidget({ locale, car, contacts }: Props) {
 
         {bookable && step === "select" && (
           <div className="mt-5 flex flex-col gap-5">
-            {modes.days && modes.hourly && (
-              <div
-                role="radiogroup"
-                aria-label={t("modeLabel")}
-                className="grid grid-cols-2 gap-1 rounded-pill border border-line bg-bg/60 p-1"
-              >
-                {(["days", "hourly"] as const).map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    role="radio"
-                    aria-checked={mode === m}
-                    onClick={() => switchMode(m)}
-                    className={cn(
-                      "h-9 rounded-pill text-sm font-semibold transition-colors",
-                      mode === m ? "bg-amber text-on-amber" : "text-muted hover:text-fg",
-                    )}
-                  >
-                    {m === "days" ? t("modeDays") : t("modeHourly")}
-                  </button>
-                ))}
-              </div>
-            )}
-
             {today && maxDate ? (
               <BookingCalendar
-                key={mode}
                 locale={locale}
                 minDate={today}
                 maxDate={maxDate}
                 statusOf={statusOf}
                 isSelectable={isSelectable}
-                start={mode === "days" ? range.start : hourly.date}
-                end={mode === "days" ? range.end : null}
-                rangePreview={mode === "days"}
-                snapEnd={wholeWeeksEnd}
+                start={range.start}
+                end={range.end}
+                rangePreview
                 onSelect={selectDay}
               />
             ) : (
               <div className="h-[22rem] animate-pulse rounded-xl bg-fg/[0.04]" aria-hidden />
             )}
 
-            <Legend hourly={modes.hourly} />
+            <Legend />
 
             {loadFailed && (
               <p className="flex flex-wrap items-center gap-3 text-sm text-busy-ink" role="alert">
@@ -364,70 +287,28 @@ export function BookingWidget({ locale, car, contacts }: Props) {
                 <span className="text-busy-ink" role="alert">
                   {t("rangeBusy")}
                 </span>
-              ) : mode === "days" ? (
-                !range.start ? (
-                  t("hintStart")
-                ) : !range.end ? (
-                  t("hintEnd")
-                ) : null
-              ) : !hourly.date ? (
-                t("hintDay")
+              ) : !range.start ? (
+                t("hintStart", { time: handoverTime })
+              ) : !range.end ? (
+                t("hintEnd")
               ) : null}
             </p>
-
-            {mode === "hourly" && hourly.date && (
-              <div className="flex flex-col gap-4">
-                <label className="flex flex-col gap-2">
-                  <span className="text-sm text-muted">{t("hoursCount")}</span>
-                  <select
-                    className={inputClass}
-                    value={hourly.hours}
-                    onChange={(e) => setHourly((h) => ({ ...h, hours: Number(e.target.value), startHour: null }))}
-                  >
-                    {hourOptions.map((n) => (
-                      <option key={n} value={n}>
-                        {t("hoursOption", { count: n })}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <fieldset className="flex flex-col gap-2">
-                  <legend className="mb-2 text-sm text-muted">{t("freeSlots")}</legend>
-                  {freeHours.length > 0 ? (
-                    <div className="grid grid-cols-4 gap-2">
-                      {freeHours.map((h) => (
-                        <button
-                          key={h}
-                          type="button"
-                          aria-pressed={hourly.startHour === h}
-                          onClick={() => setHourly((s) => ({ ...s, startHour: h }))}
-                          className={cn(
-                            "h-10 rounded-lg border text-sm tabular-nums transition-colors",
-                            hourly.startHour === h
-                              ? "border-amber bg-amber font-semibold text-on-amber"
-                              : "border-line bg-free/10 hover:border-amber/60",
-                          )}
-                        >
-                          {String(h).padStart(2, "0")}:00
-                        </button>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-sm text-busy-ink">{t("noSlots")}</p>
-                  )}
-                </fieldset>
-              </div>
-            )}
 
             {selection && quote && (
               <QuoteSummary
                 period={formatSelection(selection, locale)}
+                handover={{
+                  pickup: formatHandover(handoverDates(selection).pickup, handoverTime, locale),
+                  return: formatHandover(handoverDates(selection).return, handoverTime, locale),
+                }}
                 quote={quote}
                 deposit={car.deposit}
                 price={price}
                 problem={quote.ok ? null : problemText({ code: quote.reason, min: quote.min, max: quote.max })}
                 labels={{
                   period: t("period"),
+                  pickup: t("pickup"),
+                  return: t("return"),
                   tariff: t("tariff"),
                   total: t("total"),
                   deposit: t("deposit"),
@@ -460,12 +341,13 @@ export function BookingWidget({ locale, car, contacts }: Props) {
                 <div className="flex flex-col">
                   <span className="text-sm font-semibold">{formatSelection(selection, locale)}</span>
                   <span className="text-xs text-muted">
-                    {selection.mode === "days"
-                      ? (quote.quote.days ?? 0) % 7 === 0
-                        ? t("duration.weeks", { count: (quote.quote.days ?? 0) / 7 })
-                        : t("duration.days", { count: quote.quote.days ?? 0 })
-                      : t("duration.hours", { count: selection.hours })}{" "}
-                    · {tt(TARIFF_KEY[quote.quote.rentalType])}
+                    {t("duration.days", { count: quote.quote.days })} · {tt(TARIFF_KEY[quote.quote.rentalType])}
+                  </span>
+                  <span className="text-xs text-muted">
+                    {t("handoverShort", {
+                      pickup: formatHandover(handoverDates(selection).pickup, handoverTime, locale),
+                      return: formatHandover(handoverDates(selection).return, handoverTime, locale),
+                    })}
                   </span>
                 </div>
                 <span className="font-display text-lg font-semibold whitespace-nowrap">{price(quote.quote.total)}</span>
@@ -658,12 +540,11 @@ export function BookingWidget({ locale, car, contacts }: Props) {
   );
 }
 
-function Legend({ hourly }: { hourly: boolean }) {
+function Legend() {
   const t = useTranslations("booking.legend");
-  const items: { key: "free" | "busy" | "partial" | "selected"; className: string }[] = [
+  const items: { key: "free" | "busy" | "selected"; className: string }[] = [
     { key: "free", className: "bg-free/40" },
     { key: "busy", className: "bg-busy/60" },
-    ...(hourly ? [{ key: "partial" as const, className: "calendar-partial" }] : []),
     { key: "selected", className: "bg-amber" },
   ];
   return (
@@ -680,11 +561,21 @@ function Legend({ hourly }: { hourly: boolean }) {
 
 function QuoteSummary(props: {
   period: string;
+  handover: { pickup: string; return: string };
   quote: QuoteResult;
   deposit: number;
   price: (n: number) => string;
   problem: string | null;
-  labels: { period: string; tariff: string; total: string; deposit: string; tariffName: string; lines: string[] };
+  labels: {
+    period: string;
+    pickup: string;
+    return: string;
+    tariff: string;
+    total: string;
+    deposit: string;
+    tariffName: string;
+    lines: string[];
+  };
 }) {
   const { quote, labels, price } = props;
   return (
@@ -692,6 +583,14 @@ function QuoteSummary(props: {
       <div className="flex justify-between gap-3 text-sm">
         <span className="text-muted">{labels.period}</span>
         <span className="text-right font-medium">{props.period}</span>
+      </div>
+      <div className="flex justify-between gap-3 text-sm">
+        <span className="text-muted">{labels.pickup}</span>
+        <span className="text-right">{props.handover.pickup}</span>
+      </div>
+      <div className="flex justify-between gap-3 text-sm">
+        <span className="text-muted">{labels.return}</span>
+        <span className="text-right">{props.handover.return}</span>
       </div>
       {quote.ok ? (
         <>

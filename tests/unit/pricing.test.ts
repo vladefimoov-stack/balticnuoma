@@ -1,28 +1,20 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { DEFAULT_PRICING, DEFAULT_RENTAL_RULES } from "@/lib/data/defaults";
-import { resolvePricing, resolveRentalRules } from "@/lib/db/json";
-import { availableModes, quoteDays, quoteHours, type QuoteResult } from "@/lib/pricing/calculate";
-import { publicPricing, wholeWeeksEnd } from "@/lib/config/rentals";
-import { fromPricePerWeek } from "@/lib/pricing/display";
+import { pricingSchema, rentalRulesSchema, resolvePricing, resolveRentalRules } from "@/lib/db/json";
+import { isBookable, quoteDays, type QuoteResult } from "@/lib/pricing/calculate";
+import { fromPricePerDay } from "@/lib/pricing/display";
 
 const economy = { pricing: DEFAULT_PRICING, rules: DEFAULT_RENTAL_RULES };
 
-// Seeded "prabangi" category: no hourly, no long-term, min 1 day, daily/weekly only.
-const luxury = {
+// A category with a dearer car: daily + weekly only, no long-term tariff.
+const noLongTerm = {
   pricing: resolvePricing(DEFAULT_PRICING, {
-    hourly: { enabled: false },
-    daily: { enabled: true, price: 189 },
-    weekly: { enabled: true, price: 1150 },
+    daily: { enabled: true, price: 25 },
+    weekly: { enabled: true, price: 150 },
     long_term: { enabled: false },
-    deposit: 3000,
   }),
-  rules: resolveRentalRules(DEFAULT_RENTAL_RULES, {
-    min_age: 25,
-    min_license_years: 5,
-    min_rental_days: 1,
-    allowed_rental_types: ["daily", "weekly"],
-  }),
+  rules: resolveRentalRules(DEFAULT_RENTAL_RULES, { allowed_rental_types: ["daily", "weekly"] }),
 };
 
 function total(result: QuoteResult) {
@@ -30,8 +22,10 @@ function total(result: QuoteResult) {
   return { total: result.quote.total, type: result.quote.rentalType, lines: result.quote.lines };
 }
 
-describe("quoteDays — economy defaults (18 €/day, 115 €/week, 105 €/week from 4 weeks)", () => {
-  it("1 day = 18 €", () => assert.deepEqual(total(quoteDays(economy.pricing, economy.rules, 1)).total, 18));
+describe("quoteDays — defaults (18 €/day for 1–6 days, 115 €/week from 7, 105 €/week from 28)", () => {
+  it("1–6 days are charged per day (18 € × n)", () => {
+    for (let n = 1; n <= 6; n++) assert.equal(total(quoteDays(economy.pricing, economy.rules, n)).total, 18 * n);
+  });
   it("6 days stay daily (108 € < 115 € week)", () => {
     const q = total(quoteDays(economy.pricing, economy.rules, 6));
     assert.equal(q.total, 108);
@@ -83,24 +77,44 @@ describe("quoteDays — economy defaults (18 €/day, 115 €/week, 105 €/week
   });
 });
 
-describe("quoteHours", () => {
-  it("enforces the minimum hours", () => {
-    assert.deepEqual(quoteHours(economy.pricing, economy.rules, 2), { ok: false, reason: "min_hours", min: 3 });
-  });
-  it("3 h = 18 €, 5 h = 30 €", () => {
-    assert.equal(total(quoteHours(economy.pricing, economy.rules, 3)).total, 18);
-    assert.equal(total(quoteHours(economy.pricing, economy.rules, 5)).total, 30);
+describe("a category without the long-term tariff", () => {
+  it("is bookable", () => assert.equal(isBookable(noLongTerm.pricing, noLongTerm.rules), true));
+  it("10 days = 150 € + 3 × 25 € = 225 €", () =>
+    assert.equal(total(quoteDays(noLongTerm.pricing, noLongTerm.rules, 10)).total, 225));
+  it("35 days never uses the disabled long-term tariff", () => {
+    assert.equal(total(quoteDays(noLongTerm.pricing, noLongTerm.rules, 35)).type, "weekly");
   });
 });
 
-describe("luxury class (no hourly, no long-term)", () => {
-  it("offers only day rentals", () =>
-    assert.deepEqual(availableModes(luxury.pricing, luxury.rules), { hourly: false, days: true }));
-  it("hourly is not available", () => assert.equal(quoteHours(luxury.pricing, luxury.rules, 4).ok, false));
-  it("10 days = 1150 € + 3 × 189 € = 1717 €", () =>
-    assert.equal(total(quoteDays(luxury.pricing, luxury.rules, 10)).total, 1717));
-  it("35 days never uses the disabled long-term tariff", () => {
-    assert.equal(total(quoteDays(luxury.pricing, luxury.rules, 35)).type, "weekly");
+describe("isBookable", () => {
+  it("needs at least one enabled and allowed tariff", () => {
+    const none = resolvePricing(DEFAULT_PRICING, {
+      daily: { enabled: false },
+      weekly: { enabled: false },
+      long_term: { enabled: false },
+    });
+    assert.equal(isBookable(none, economy.rules), false);
+    assert.equal(isBookable(economy.pricing, economy.rules), true);
+  });
+});
+
+describe("defaults and legacy data", () => {
+  it("deposit is 200 € and the handover time 10:00", () => {
+    assert.equal(DEFAULT_PRICING.deposit, 200);
+    assert.equal(DEFAULT_RENTAL_RULES.handover_time, "10:00");
+  });
+  it("an old hourly tariff in stored JSON is ignored", () => {
+    const pricing = pricingSchema.parse({ ...DEFAULT_PRICING, hourly: { enabled: true, price: 6 } });
+    assert.equal("hourly" in pricing, false);
+  });
+  it("an old hourly rental type is dropped; a list with nothing left means no restriction", () => {
+    const rules = rentalRulesSchema.parse({ ...DEFAULT_RENTAL_RULES, allowed_rental_types: ["hourly", "daily"] });
+    assert.deepEqual(rules.allowed_rental_types, ["daily"]);
+    const onlyHourly = rentalRulesSchema.parse({ ...DEFAULT_RENTAL_RULES, allowed_rental_types: ["hourly"] });
+    assert.equal(onlyHourly.allowed_rental_types, undefined);
+  });
+  it("rejects a malformed handover time", () => {
+    assert.equal(rentalRulesSchema.safeParse({ ...DEFAULT_RENTAL_RULES, handover_time: "25:00" }).success, false);
   });
 });
 
@@ -125,45 +139,20 @@ describe("rental rules inheritance", () => {
   });
 });
 
-describe("fromPricePerWeek — the drivers' headline price", () => {
-  it("uses the weekly tariff (115 €)", () => assert.equal(fromPricePerWeek(economy.pricing), 115));
-  it("falls back to long-term, then to 7 × daily", () => {
-    const noWeekly = resolvePricing(DEFAULT_PRICING, { weekly: { enabled: false } });
-    assert.equal(fromPricePerWeek(noWeekly), 105);
-    const dailyOnly = resolvePricing(DEFAULT_PRICING, { weekly: { enabled: false }, long_term: { enabled: false } });
-    assert.equal(fromPricePerWeek(dailyOnly), 126);
+describe("fromPricePerDay — the headline price", () => {
+  it("uses the daily tariff (18 €)", () => assert.equal(fromPricePerDay(economy.pricing), 18));
+  it("falls back to weekly / 7, then long-term / 7", () => {
+    const noDaily = resolvePricing(DEFAULT_PRICING, { daily: { enabled: false } });
+    assert.equal(fromPricePerDay(noDaily), 16);
+    const longOnly = resolvePricing(DEFAULT_PRICING, { daily: { enabled: false }, weekly: { enabled: false } });
+    assert.equal(fromPricePerDay(longOnly), 15);
   });
-  it("is null when only hourly (or nothing) is enabled", () => {
-    const hourlyOnly = resolvePricing(DEFAULT_PRICING, {
+  it("is null when nothing is enabled", () => {
+    const none = resolvePricing(DEFAULT_PRICING, {
       daily: { enabled: false },
       weekly: { enabled: false },
       long_term: { enabled: false },
     });
-    assert.equal(fromPricePerWeek(hourlyOnly), null);
+    assert.equal(fromPricePerDay(none), null);
   });
-});
-
-describe("publicPricing — the website rents by whole weeks only", () => {
-  const site = publicPricing(DEFAULT_PRICING);
-  it("switches hourly and daily off, keeps weekly and long-term", () => {
-    assert.equal(site.hourly.enabled, false);
-    assert.equal(site.daily.enabled, false);
-    assert.equal(site.weekly.enabled, true);
-    assert.equal(site.long_term.enabled, true);
-    assert.deepEqual(availableModes(site, economy.rules), { hourly: false, days: true });
-  });
-  it("1 week = 115 €, 2 weeks = 230 €, 4 weeks = long-term 4 × 105 €", () => {
-    assert.equal(total(quoteDays(site, economy.rules, 7)).total, 115);
-    assert.equal(total(quoteDays(site, economy.rules, 14)).total, 230);
-    const month = total(quoteDays(site, economy.rules, 28));
-    assert.equal(month.total, 420);
-    assert.equal(month.type, "long_term");
-  });
-  it("the from-price is the weekly tariff", () => assert.equal(fromPricePerWeek(site), 115));
-});
-
-describe("wholeWeeksEnd — picked last day rounded up to whole weeks", () => {
-  it("same day = one week", () => assert.equal(wholeWeeksEnd("2026-12-29", "2026-12-29"), "2027-01-04"));
-  it("13 days = two weeks", () => assert.equal(wholeWeeksEnd("2026-12-29", "2027-01-10"), "2027-01-11"));
-  it("exactly 4 weeks stays 4 weeks", () => assert.equal(wholeWeeksEnd("2026-12-01", "2026-12-28"), "2026-12-28"));
 });

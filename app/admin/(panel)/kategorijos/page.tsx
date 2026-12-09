@@ -23,7 +23,7 @@ export default async function CategoriesPage({
     <>
       <PageHeader
         title="Kategorijos"
-        description="Automobilių klasės ir jų kainos bei reikalavimai pagal nutylėjimą."
+        description="Automobilių grupės (pvz., Prius kartos): kainos, užstatas ir reikalavimai pagal nutylėjimą."
         actions={
           <Link href="/admin/kategorijos/nauja" className={buttonClasses({ size: "sm" })}>
             <Plus className="size-4" aria-hidden /> Nauja kategorija
