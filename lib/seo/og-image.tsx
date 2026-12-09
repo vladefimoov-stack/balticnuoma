@@ -1,4 +1,4 @@
-import { E_GLYPH, WORDMARK } from "@/components/brand/logo-paths";
+import { MARK, WORDMARK } from "@/components/brand/logo-paths";
 import "server-only";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -63,9 +63,9 @@ function loadFonts() {
 
 const svgUri = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 
-/** The compact logo (amber tile + black E + ECONUOM), same outlines as <Logo>. */
+/** The compact logo (amber tile, black e, white leaf + econuom), same outlines as <Logo>. */
 const LOGO = svgUri(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WORDMARK.width} 100"><rect width="100" height="100" rx="20" fill="${COLORS.amber}"/><path d="${E_GLYPH}" fill="#111111"/><path d="${WORDMARK.d}" fill="${COLORS.fg}"/></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WORDMARK.width} 100"><rect width="100" height="100" rx="20" fill="${COLORS.amber}"/><path d="${MARK.e}" fill="#111111"/><path d="${MARK.leaf}" fill="#FFFFFF"/><path d="${WORDMARK.d}" fill="${COLORS.fg}"/></svg>`,
 );
 
 /** The same line-art silhouette as <CarPlaceholder>, with literal colors (no CSS variables here). */

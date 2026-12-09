@@ -1,5 +1,6 @@
-import { Body, Button, Container, Head, Hr, Html, Link, Preview, Section, Text } from "@react-email/components";
+import { Body, Button, Container, Head, Hr, Html, Img, Link, Preview, Section, Text } from "@react-email/components";
 import type { CSSProperties, ReactNode } from "react";
+import { site } from "@/lib/config/site";
 
 /**
  * Transactional emails (react-email). Light layout with the site's amber brand —
@@ -29,26 +30,17 @@ const s = {
     borderRadius: "14px 14px 0 0",
     padding: "22px 28px",
   } satisfies CSSProperties,
+  /** The logo is a PNG (public/brand/logo-email.png, made by scripts/build-logo-png.mjs): email clients
+   *  don't render SVG. The alt text keeps the name readable when images are blocked. */
   brand: {
-    margin: 0,
+    display: "block",
+    border: 0,
     color: "#FFFFFF",
     fontSize: "20px",
-    fontWeight: 900,
-    letterSpacing: "0.04em",
+    fontWeight: 800,
     lineHeight: "28px",
   } satisfies CSSProperties,
-  brandTile: {
-    display: "inline-block",
-    width: "28px",
-    height: "28px",
-    marginRight: "3px",
-    borderRadius: "6px",
-    backgroundColor: color.accent,
-    color: "#111111",
-    textAlign: "center",
-    verticalAlign: "top",
-  } satisfies CSSProperties,
-  tagline: { margin: "4px 0 0", color: "#ABA697", fontSize: "12px" } satisfies CSSProperties,
+  tagline: { margin: "8px 0 0", color: "#ABA697", fontSize: "12px" } satisfies CSSProperties,
   card: { backgroundColor: color.card, borderRadius: "0 0 14px 14px", padding: "28px" } satisfies CSSProperties,
   h1: {
     margin: "0 0 16px",
@@ -123,9 +115,7 @@ function Layout(props: { lang: string; preview: string; tagline: string; footer:
       <Body style={s.body}>
         <Container style={s.container}>
           <Section style={s.header}>
-            <Text style={s.brand}>
-              <span style={s.brandTile}>E</span>CONUOM
-            </Text>
+            <Img src={`${site.url}/brand/logo-email.png`} width="166" height="28" alt="econuom" style={s.brand} />
             <Text style={s.tagline}>{props.tagline}</Text>
           </Section>
           <Section style={s.card}>{props.children}</Section>
