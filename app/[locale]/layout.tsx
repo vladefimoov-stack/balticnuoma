@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { Providers } from "@/components/providers/Providers";
 import { routing } from "@/i18n/routing";
+import { getPublicSettings } from "@/lib/data/settings";
 import { site } from "@/lib/config/site";
 import { CONSENT_COOKIE } from "@/lib/consent";
 import { fontVariables } from "@/lib/fonts";
@@ -74,7 +75,7 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const messages = await getMessages();
+  const [messages, { contacts }] = await Promise.all([getMessages(), getPublicSettings()]);
   const t = await getTranslations("common");
   const clientMessages = Object.fromEntries(CLIENT_NAMESPACES.map((ns) => [ns, messages[ns]]));
 
@@ -93,7 +94,7 @@ export default async function LocaleLayout({
             >
               {t("skipToContent")}
             </a>
-            <Navbar />
+            <Navbar phone={{ display: contacts.phone, e164: contacts.phoneE164 }} />
             <main id="main" tabIndex={-1} className="outline-none">
               {children}
             </main>

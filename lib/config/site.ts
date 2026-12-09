@@ -9,8 +9,8 @@ export const site = {
   name: "econuom",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").trim().replace(/\/+$/, ""),
   phone: {
-    display: "+370 654 37549",
-    e164: "+37065437549",
+    display: "+370 624 82 315",
+    e164: "+37062482315",
   },
   /** Telegram username without `@`. Empty → the Telegram button is hidden. */
   telegramUsername: (process.env.NEXT_PUBLIC_TELEGRAM_USERNAME ?? "").replace(/^@/, ""),

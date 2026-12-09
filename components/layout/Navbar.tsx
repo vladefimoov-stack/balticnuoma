@@ -13,7 +13,8 @@ import { cn } from "@/lib/utils/cn";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { isActivePath, navItems } from "./nav-items";
 
-export function Navbar() {
+/** `phone` comes from settings (admin → Nustatymai → Kontaktai) via the layout. */
+export function Navbar({ phone }: { phone: { display: string; e164: string } }) {
   const t = useTranslations("nav");
   const tc = useTranslations("contact");
   const pathname = usePathname();
@@ -185,12 +186,12 @@ export function Navbar() {
                 </ButtonLink>
                 <div className="flex items-center justify-between">
                   <a
-                    href={`tel:${site.phone.e164}`}
+                    href={`tel:${phone.e164}`}
                     className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg"
-                    aria-label={tc("call", { phone: site.phone.display })}
+                    aria-label={tc("call", { phone: phone.display })}
                   >
                     <Phone className="size-4" aria-hidden />
-                    {site.phone.display}
+                    {phone.display}
                   </a>
                   <LanguageSwitcher className="flex" onNavigate={close} />
                 </div>

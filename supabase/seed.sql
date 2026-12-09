@@ -23,8 +23,8 @@ insert into public.settings (key, value, is_public, description) values
      "handover_time": "10:00"
    }', true, 'Bendri reikalavimai vairuotojui ir nuomos sąlygos (perdavimo laikas — Europe/Vilnius).'),
   ('contacts', '{
-     "phone": "+370 654 37549",
-     "whatsapp_url": "https://wa.me/37065437549",
+     "phone": "+370 624 82 315",
+     "whatsapp_url": "https://wa.me/37062482315",
      "telegram_username": "",
      "email": "baltra.econuom@gmail.com",
      "office_address": "Birutės g. 14, Klaipėda",
