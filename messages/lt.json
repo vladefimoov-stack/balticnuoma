@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "title": "econuom — pigi automobilių nuoma Klaipėdoje, Toyota Prius parai",
+    "title": "econuom — ekonomiška automobilių nuoma Klaipėdoje, Toyota Prius parai",
     "titleTemplate": "%s | econuom",
-    "description": "Pigi automobilių nuoma Klaipėdoje — Toyota Prius hibridai nuo 1 paros. Automobilio nuoma parai su privalomuoju draudimu ir neribota rida. Rezervuokite internetu.",
-    "descriptionFrom": "Pigi automobilių nuoma Klaipėdoje — Toyota Prius hibridai nuo {price} € parai. Privalomasis draudimas įskaičiuotas, rida neribojama. Rezervuokite internetu.",
+    "description": "Ekonomiška automobilių nuoma Klaipėdoje — Toyota Prius hibridai nuo 1 paros. Automobilio nuoma parai su privalomuoju draudimu ir neribota rida. Rezervuokite internetu.",
+    "descriptionFrom": "Ekonomiška automobilių nuoma Klaipėdoje — Toyota Prius hibridai nuo {price} € parai. Privalomasis draudimas įskaičiuotas, rida neribojama. Rezervuokite internetu.",
     "ogHeadline": "Toyota Prius nuoma Klaipėdoje",
     "ogTagline": "Ekonomiškas automobilis jūsų dienai: nuo 1 dienos, draudimas įskaičiuotas, rida neribojama."
   },
@@ -208,7 +208,7 @@
   },
   "advantages": {
     "eyebrow": "Kodėl econuom",
-    "title": "Paprasta, pigu ir be rūpesčių",
+    "title": "Paprasta, ekonomiška ir be rūpesčių",
     "highlight": "be rūpesčių",
     "description": "Jūs keliaujate — draudimu ir priežiūra pasirūpiname mes.",
     "items": {

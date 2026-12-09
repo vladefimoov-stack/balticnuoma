@@ -257,7 +257,7 @@ middleware.ts           /admin → Supabase session refresh + login gate (X-Robo
   one merged file per weight — Satori doesn't fall back between files of one family.
 - `robots.ts`: preview deployments (`VERCEL_ENV != production`) disallow everything. `/api/og/` stays
   crawlable for link previews. Search Console: `GOOGLE_SITE_VERIFICATION` (or DNS, `docs/SEO_SETUP.md`).
-- Keywords: «automobilių nuoma Klaipėda», «pigi automobilių nuoma Klaipėdoje», «Toyota Prius nuoma», «automobilio
+- Keywords: «automobilių nuoma Klaipėda», «ekonomiška automobilių nuoma Klaipėdoje», «Toyota Prius nuoma», «automobilio
   nuoma parai», «car rental Klaipeda»; `priceRange` / meta use the daily price.
 - Legal texts are drafts (`<!-- ЧЕРНОВИК: требует юридической проверки -->` is emitted on each page).
   Edit `content/legal/*.{lt,en}.tsx`, then bump `LEGAL_UPDATED`. Requisites come from admin →

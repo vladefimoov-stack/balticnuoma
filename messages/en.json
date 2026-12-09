@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "title": "econuom — cheap car rental Klaipeda, Toyota Prius by the day",
+    "title": "econuom — economical car rental Klaipeda, Toyota Prius by the day",
     "titleTemplate": "%s | econuom",
-    "description": "Car rental in Klaipeda: cheap Toyota Prius hybrids by the day, from 1 day. Compulsory insurance included, unlimited mileage. Book online.",
-    "descriptionFrom": "Car rental in Klaipeda: cheap Toyota Prius hybrids from €{price} a day. Compulsory insurance included, unlimited mileage. Book online.",
+    "description": "Car rental in Klaipeda: economical Toyota Prius hybrids by the day, from 1 day. Compulsory insurance included, unlimited mileage. Book online.",
+    "descriptionFrom": "Car rental in Klaipeda: economical Toyota Prius hybrids from €{price} a day. Compulsory insurance included, unlimited mileage. Book online.",
     "ogHeadline": "Toyota Prius rental in Klaipėda",
     "ogTagline": "An economical car for your day: from 1 day, insurance included, unlimited mileage."
   },
@@ -208,7 +208,7 @@
   },
   "advantages": {
     "eyebrow": "Why econuom",
-    "title": "Simple, affordable and hassle-free",
+    "title": "Simple, economical and hassle-free",
     "highlight": "hassle-free",
     "description": "You drive — we take care of the insurance and maintenance.",
     "items": {
